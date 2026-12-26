@@ -378,6 +378,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
       <button id="btnIcs" class="btn btn-green btn-big" type="button">📅 캘린더 파일(.ics) 받기</button>
       <div id="icsStatus" class="ics-status" hidden></div>
       <div class="tip">💡 받은 <b>.ics 파일을 눌러 [모두 추가]</b> 하면 끝!<br>
+      환갑·칠순·팔순·구순·백수는 <b>30일 전 · 7일 전 · 하루 전</b> 오전 9시 알림 3개가 자동으로 들어가요.<br>
       이미 한 번 넣었다면 다시 넣지 마세요(같은 일정이 두 개 생겨요).</div>
     </div>
 
@@ -1190,9 +1191,23 @@ function buildICS(){
       lines.push(foldICS('DESCRIPTION:' + icsEsc(icsDescription(e, o))));
       lines.push('TRANSP:TRANSPARENT');
       lines.push('CATEGORIES:가족');
+      var ai = ageInfo(e, o);
+      if (ai && ai.tag){
+        var p = ai.tag === '백수' ? '예요' : '이에요';
+        lines.push('BEGIN:VALARM');
+        lines.push('ACTION:DISPLAY');
+        lines.push(foldICS('DESCRIPTION:' + icsEsc('30일 뒤는 ' + nm + ' ' + ai.tag + p + ' (식당·모임 미리 준비!)')));
+        lines.push('TRIGGER:-P29DT15H');
+        lines.push('END:VALARM');
+        lines.push('BEGIN:VALARM');
+        lines.push('ACTION:DISPLAY');
+        lines.push(foldICS('DESCRIPTION:' + icsEsc('일주일 뒤는 ' + nm + ' ' + ai.tag + p)));
+        lines.push('TRIGGER:-P6DT15H');
+        lines.push('END:VALARM');
+      }
       lines.push('BEGIN:VALARM');
       lines.push('ACTION:DISPLAY');
-      lines.push(foldICS('DESCRIPTION:' + icsEsc('내일은 ' + nm + ' ' + honorific(e) + '이에요')));
+      lines.push(foldICS('DESCRIPTION:' + icsEsc('내일은 ' + nm + ' ' + (ai && ai.tag ? ai.tag + ' ' : '') + honorific(e) + '이에요')));
       lines.push('TRIGGER:-PT15H');
       lines.push('END:VALARM');
       lines.push('END:VEVENT');
