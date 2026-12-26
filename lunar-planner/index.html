@@ -90,7 +90,8 @@ ul{margin:0;padding:0;list-style:none}
 .ev-card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:13px 13px 11px}
 .ev-card.is-today{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
 .ev-top{display:flex;gap:12px;align-items:flex-start}
-.dday{flex:0 0 auto;min-width:88px;padding:9px 8px;border-radius:14px;text-align:center;color:#fff;
+.ev-left{flex:0 0 auto;width:96px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.dday{width:100%;padding:9px 6px;border-radius:14px;text-align:center;color:#fff;
   background:var(--birth);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12}
 .ev-card.memorial .dday{background:var(--mem)}
 .ev-card.far .dday{background:var(--primary-soft);color:var(--primary);border:2px solid #F1B58C}
@@ -104,10 +105,11 @@ ul{margin:0;padding:0;list-style:none}
 .ev-note{font-size:.88rem;color:#92400E;font-weight:700;margin-top:3px}
 .ev-memo{font-size:.93rem;margin-top:5px;background:#FAF3E8;border-radius:10px;padding:6px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ev-after{font-size:.84rem;color:var(--muted);font-weight:600;margin-top:7px}
-.ms-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.ms-chip{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:800;
-  padding:3px 9px;border-radius:10px;background:#FFF2E6;border:1.5px solid #F1B58C;color:#9A3412}
+.ms-col{display:flex;flex-direction:column;gap:3px}
+.ms-chip{display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:.66rem;font-weight:800;
+  padding:2px 6px;border-radius:8px;background:#FFF2E6;border:1px solid #F1B58C;color:#9A3412;line-height:1.25;white-space:nowrap}
 .ms-chip.approx{background:#F5F2EC;border-color:#DDD5C7;color:#5A5560}
+.ms-chip span{font-weight:700;font-variant-numeric:tabular-nums}
 .ev-actions{display:flex;gap:8px;margin-top:10px}
 .ev-actions .btn{flex:1}
 
@@ -744,10 +746,10 @@ function milestoneChips(e, t){
     }
     var diff = Math.round((u - t) / DAY);
     if (diff < 0) continue;
-    var txt = ms.label + ' ' + (diff === 0 ? '오늘!' : (approx ? '약 D-' + diff : 'D-' + diff));
-    html += '<span class="ms-chip' + (approx ? ' approx' : '') + '">' + txt + '</span>';
+    var val = diff === 0 ? '오늘!' : (approx ? '약' + diff : 'D-' + diff);
+    html += '<div class="ms-chip' + (approx ? ' approx' : '') + '"><b>' + ms.label + '</b><span>' + val + '</span></div>';
   }
-  return html ? '<div class="ms-row">' + html + '</div>' : '';
+  return html ? '<div class="ms-col">' + html + '</div>' : '';
 }
 
 function nextOccurrences(e, count){
@@ -840,7 +842,10 @@ function renderUpcoming(){
     if (e.year && e.kind === 'birth') src += ' · ' + e.year + '년생';
     html += '<article class="' + cls + '" data-id="' + esc(e.id) + '">' +
       '<div class="ev-top">' +
-        '<div class="dday"><span class="dday-main">' + dd.main + '</span><span class="dday-sub">' + dd.sub + '</span></div>' +
+        '<div class="ev-left">' +
+          '<div class="dday"><span class="dday-main">' + dd.main + '</span><span class="dday-sub">' + dd.sub + '</span></div>' +
+          milestoneChips(e, t) +
+        '</div>' +
         '<div class="ev-main">' +
           '<h3 class="ev-title">' + title + tags + '</h3>' +
           '<p class="ev-date">' + fmtFull(o.u) + '</p>' +
@@ -854,7 +859,6 @@ function renderUpcoming(){
         '<button class="btn btn-mid btn-danger" type="button" data-act="del" data-id="' + esc(e.id) + '">🗑 삭제</button>' +
       '</div>' +
       (it.after ? '<p class="ev-after">그다음: ' + fmtFull(it.after.u) + (it.after.note ? ' ※ ' + esc(it.after.note) : '') + '</p>' : '') +
-      milestoneChips(e, t) +
     '</article>';
   });
   list.innerHTML = html;
