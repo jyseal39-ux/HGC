@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF7EA">
-<title>가족 음력 생일·기일 플래너</title>
+<title>챙김이 — 음력·양력 가족 플래너</title>
 <!--
   가족 음력 생일·기일 플래너 v1.0 — 행복결 쉬운생활
   · 개인 사용은 무료입니다. 파일을 그대로 팔거나 다시 배포(재판매)하지 마세요. © 2026 행복결 쉬운생활
@@ -291,7 +291,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
 
   <header class="topbar">
     <div class="title-wrap">
-      <h1>가족 음력 생일·기일 플래너</h1>
+      <h1>챙김이 — 음력·양력 가족 플래너</h1>
       <p class="sub">내 폰에만 저장돼요 · 인터넷 필요 없어요</p>
     </div>
     <button id="btnAdd" class="btn btn-primary btn-big" type="button">＋ 가족 추가하기</button>
@@ -1278,7 +1278,7 @@ function icsDescription(e, o){
   if (e.year && e.kind === 'birth') lines.push('출생 ' + e.year + '년');
   if (o.note) lines.push('※ ' + o.note);
   if (e.memo) lines.push('메모: ' + e.memo);
-  lines.push('가족 음력 생일·기일 플래너에서 만든 일정이에요.');
+  lines.push('챙김이 — 음력·양력 가족 플래너에서 만든 일정이에요.');
   return lines.join('\n');
 }
 function buildICS(){
@@ -1293,7 +1293,7 @@ function buildICS(){
     'PRODID:-//HGC Easy Life//Family Lunar Planner 1.0//KO',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:가족 생일·기일'
+    'X-WR-CALNAME:챙김이 가족·일정'
   ];
   var count = 0, firstU = null, lastU = null;
   active.forEach(function(e){
@@ -1443,8 +1443,8 @@ function onBackupFileChosen(ev){
 /* ---------------- 인쇄 ---------------- */
 function buildPrintSheet(){
   var t = todayU();
-  var html = '<h1>우리 가족 음력 생일·기일</h1>' +
-    '<p class="pmeta">인쇄일 ' + fmtFull(t) + ' · 가족 음력 생일·기일 플래너 (2026~2035년 평달 기준)</p>';
+  var html = '<h1>챙김이 — 우리 가족 소중한 날·일정</h1>' +
+    '<p class="pmeta">인쇄일 ' + fmtFull(t) + ' · 챙김이 — 음력·양력 가족 플래너 (2026~2035년 평달 기준)</p>';
 
   var act = entries.filter(function(e){ return !e.sample; }).slice().sort(function(a,b){
     return a.kind.localeCompare(b.kind) || a.month - b.month || a.day - b.day;
@@ -1492,7 +1492,7 @@ function buildPrintSheet(){
     html += '</tr>';
   });
   html += '</tbody></table>';
-  html += '<p class="small">※ 음력 11~12월 생일은 양력으로 바뀌면 이듬해 1~2월에 들어가요. 윤달은 평달 기준이에요.<br>※ 음력→양력: 한국천문연구원 음양력 기준 (korean-lunar-calendar, MIT License, Copyright © 2018-2026 Jinil Lee)<br>※ 가족 음력 생일·기일 플래너 · 행복결 쉬운생활 · 개인 사용 무료, 파일 재판매·재배포 금지</p>';
+  html += '<p class="small">※ 음력 11~12월 생일은 양력으로 바뀌면 이듬해 1~2월에 들어가요. 윤달은 평달 기준이에요.<br>※ 음력→양력: 한국천문연구원 음양력 기준 (korean-lunar-calendar, MIT License, Copyright © 2018-2026 Jinil Lee)<br>※ 챙김이 — 음력·양력 가족 플래너 · 행복결 쉬운생활 · 개인 사용 무료, 파일 재판매·재배포 금지</p>';
   document.getElementById('printSheet').innerHTML = html;
 }
 function onPrint(){
