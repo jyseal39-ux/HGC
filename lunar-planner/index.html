@@ -100,8 +100,9 @@ ul{margin:0;padding:0;list-style:none}
 .dday .dday-sub{font-size:.72rem;font-weight:700;opacity:.95;margin-top:2px}
 .ev-main{min-width:0;flex:1}
 .ev-title{font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
-.ev-date{font-size:1.04rem;font-weight:800;margin-top:3px}
-.ev-src{font-size:.9rem;color:var(--muted);font-weight:600;margin-top:1px}
+.ev-date{font-size:1rem;font-weight:800;margin-top:3px;white-space:nowrap}
+.ev-src{font-size:.88rem;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.35}
+.nowrap{white-space:nowrap}
 .ev-note{font-size:.88rem;color:#92400E;font-weight:700;margin-top:3px}
 .ev-memo{font-size:.93rem;margin-top:5px;background:#FAF3E8;border-radius:10px;padding:6px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ev-after{font-size:.84rem;color:var(--muted);font-weight:600;margin-top:7px}
@@ -839,7 +840,7 @@ function renderUpcoming(){
     if (ai) tags += '<span class="tag">만 ' + ai.man + '세</span>';
     if (diff === 0) tags += '<span class="tag tag-now">오늘 ' + hw + '이에요</span>';
     var src = (e.cal === 'lunar' ? '음력 ' : '양력 ') + e.month + '월 ' + e.day + '일';
-    if (e.year && e.kind === 'birth') src += ' · ' + e.year + '년생';
+    if (e.year && e.kind === 'birth') src += ' · <span class="nowrap">' + e.year + '년생</span>';
     html += '<article class="' + cls + '" data-id="' + esc(e.id) + '">' +
       '<div class="ev-top">' +
         '<div class="ev-left">' +
