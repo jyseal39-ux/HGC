@@ -73,7 +73,8 @@ ul{margin:0;padding:0;list-style:none}
 .banner-info .btn{margin-left:auto;display:block;margin-top:8px;margin-left:auto}
 
 .tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  background:linear-gradient(var(--bg) 88%,rgba(255,247,234,0));padding:8px 0 10px;margin:0 -2px}
+  background:var(--bg);padding:max(8px,env(safe-area-inset-top)) 0 10px;margin:0 -2px 6px;
+  border-bottom:1.5px solid var(--line)}
 .tab{min-height:52px;border:2px solid var(--line-strong);border-radius:14px;background:#fff;
   font-size:.9rem;font-weight:800;color:var(--ink);cursor:pointer;padding:6px 2px;line-height:1.2;
   letter-spacing:-.03em;white-space:nowrap}
@@ -361,6 +362,16 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
   <section id="viewTools" class="view" role="tabpanel" hidden>
 
     <div class="tool-card">
+      <h3>👤 0. 내 출생연도 <span style="font-weight:600;font-size:.9rem;color:var(--muted)">(선택)</span></h3>
+      <p class="desc">내 출생연도를 넣어 두면, <b>나보다 10살 이상 위</b>인 어르신은 자동으로 <b>‘생신’</b>, 배우자·자녀·동기는 <b>‘생일’</b>로 표시돼요. (각 가족 화면에서 직접 바꿀 수도 있어요)</p>
+      <div class="tool-row" style="align-items:center">
+        <input id="myBirthYearInput" class="input" type="number" inputmode="numeric" min="1900" max="2026" step="1" placeholder="예: 1973" style="flex:1 1 120px">
+        <button id="btnSaveMyYear" class="btn btn-primary" type="button" style="flex:0 0 auto;min-width:96px">저장</button>
+        <button id="btnClearMyYear" class="btn btn-ghost" type="button" style="flex:0 0 auto;min-width:76px">지우기</button>
+      </div>
+    </div>
+
+    <div class="tool-card">
       <h3>📅 1. 캘린더에 한 번에 넣기 (.ics 파일)</h3>
       <p class="desc">가족 생일·기일을 <b>아이폰·갤럭시·구글 캘린더</b>에 <b>'하루 종일'</b> 일정으로 한 번에 넣어요.<br>
       <b>양력 날짜</b>로 넣어요. 연락처에 음력 생일을 넣었을 때 애플워치에 이름이 안 뜨는 사례가 있어서, 캘린더에 양력 날짜로 따로 넣어 두는 방식이 더 깔끔해요. (예시 2건은 빼고 넣어요)</p>
@@ -461,6 +472,16 @@ SOFTWARE.</pre>
           <button type="button" class="seg-btn" data-v="birth" aria-pressed="true">🎂 생일</button>
           <button type="button" class="seg-btn" data-v="memorial" aria-pressed="false">🕯 기일</button>
         </div>
+      </div>
+
+      <div class="field" id="birthLabelField">
+        <span class="flabel">호칭 <span style="font-weight:600;color:var(--muted)">(생일 / 생신)</span></span>
+        <div class="seg" id="segLabel" style="grid-template-columns:repeat(3,1fr)">
+          <button type="button" class="seg-btn" data-v="auto" aria-pressed="true">자동</button>
+          <button type="button" class="seg-btn" data-v="생일" aria-pressed="false">생일</button>
+          <button type="button" class="seg-btn" data-v="생신" aria-pressed="false">생신</button>
+        </div>
+        <p class="help">‘자동’은 내 나이보다 10살 이상 위(또는 만 60세 이상)일 때 <b>생신</b>, 그 외는 <b>생일</b>로 표시해요.</p>
       </div>
 
       <div class="field">
@@ -591,9 +612,10 @@ function solarToLunar(u){
 
 /* ---------------- 상태 ---------------- */
 var entries = [];
+var myBirthYear = null;
 var storageOK = true;
 var state = { tab:'upcoming', calYear: Math.min(RANGE_END, Math.max(RANGE_START, new Date().getFullYear())) };
-var form = { id:null, kind:'birth', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
+var form = { id:null, kind:'birth', label:'auto', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
 
 function genId(){ return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 
@@ -617,7 +639,8 @@ function sanitize(e){
   var day = parseInt(e.day,10); if (!(day>=1 && day<=maxd)) return null;
   var year = e.year ? parseInt(e.year,10) : null;
   if (year && (year < 1900 || year > 2026)) year = null;
-  return { id: String(e.id || genId()), name:name, kind:kind, cal:cal, year:year, month:month, day:day,
+  var label = (e.label === '생일' || e.label === '생신') ? e.label : 'auto';
+  return { id: String(e.id || genId()), name:name, kind:kind, label:label, cal:cal, year:year, month:month, day:day,
     memo: String(e.memo == null ? '' : e.memo).slice(0,200), sample: !!e.sample };
 }
 function daysInSolarMonthMax(m){ return [31,29,31,30,31,30,31,31,30,31,30,31][m-1]; }
@@ -632,6 +655,7 @@ function loadStore(){
     if (raw === null) return null;
     var obj = JSON.parse(raw);
     if (!obj || !Array.isArray(obj.entries)) return null;
+    if (obj.myBirthYear && obj.myBirthYear >= 1900 && obj.myBirthYear <= 2026) myBirthYear = parseInt(obj.myBirthYear, 10);
     var out = [];
     for (var i=0;i<obj.entries.length;i++){ var s = sanitize(obj.entries[i]); if (s) out.push(s); }
     return out;
@@ -640,7 +664,7 @@ function loadStore(){
 function persist(){
   if (!storageOK) return;
   try {
-    window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, savedAt:new Date().toISOString(), entries:entries }));
+    window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, savedAt:new Date().toISOString(), myBirthYear:myBirthYear, entries:entries }));
   } catch(err){
     storageOK = false;
     document.getElementById('storageWarn').hidden = false;
@@ -690,6 +714,15 @@ function nextOccurrences(e, count){
 }
 
 function kindWord(e){ return e.kind === 'birth' ? '생일' : '기일'; }
+function honorific(e){
+  if (e.kind === 'memorial') return '기일';
+  if (e.label === '생일' || e.label === '생신') return e.label;
+  if (e.year){
+    if (myBirthYear) return (myBirthYear - e.year >= 10) ? '생신' : '생일';
+    return (new Date().getFullYear() - e.year >= 60) ? '생신' : '생일';
+  }
+  return '생일';
+}
 function shortName(e){ return e.name.replace(/\s*(생신|생일|기일|제사)$/,'').trim() || e.name; }
 
 /* ---------------- 토스트 / 확인 상자 ---------------- */
@@ -753,12 +786,13 @@ function renderUpcoming(){
     else if (diff === 1) dd = { main:'내일', sub: fmtShort(o.u) };
     else dd = { main:'D-'+diff, sub: fmtShort(o.u) };
     var cls = 'ev-card ' + (e.kind === 'memorial' ? 'memorial ' : 'birth ') + (diff === 0 ? 'is-today ' : '') + (diff > 120 ? 'far' : '');
-    var title = (e.kind === 'birth' ? '🎂 ' : '🕯 ') + esc(e.name) + ' ' + (e.kind === 'birth' ? '생신' : '기일');
+    var hw = honorific(e);
+    var title = (e.kind === 'birth' ? '🎂 ' : '🕯 ') + esc(e.name) + ' ' + hw;
     var tags = '';
     if (e.sample) tags += '<span class="tag tag-sample">예시</span>';
     if (ai && ai.tag) tags += '<span class="tag tag-anniv">' + ai.tag + ' 🎉</span>';
     if (ai) tags += '<span class="tag">만 ' + ai.man + '세</span>';
-    if (diff === 0) tags += '<span class="tag tag-now">' + (e.kind === 'birth' ? '오늘 생신이에요' : '오늘 기일이에요') + '</span>';
+    if (diff === 0) tags += '<span class="tag tag-now">오늘 ' + hw + '이에요</span>';
     var src = (e.cal === 'lunar' ? '음력 ' : '양력 ') + e.month + '월 ' + e.day + '일';
     if (e.year && e.kind === 'birth') src += ' · ' + e.year + '년생';
     html += '<article class="' + cls + '" data-id="' + esc(e.id) + '">' +
@@ -844,7 +878,7 @@ function renderCalendar(){
           var ai = ageInfo(x.e, x.o);
           return '<li><button type="button" data-act="edit" data-id="' + esc(x.e.id) + '">' +
             '<span class="me-date">' + fromU(x.o.u).d + '일(' + WD[wdOf(x.o.u)] + ')</span>' +
-            (x.e.kind==='birth' ? '🎂 ' : '🕯 ') + esc(x.e.name) + ' ' + (x.e.kind==='birth' ? '생신' : '기일') +
+            (x.e.kind==='birth' ? '🎂 ' : '🕯 ') + esc(x.e.name) + ' ' + honorific(x.e) +
             (ai && ai.tag ? ' · ' + ai.tag : '') + (ai ? ' · 만 ' + ai.man + '세' : '') +
             (x.e.sample ? ' <span class="tag tag-sample">예시</span>' : '') + '</button></li>';
         }).join('') + '</ul>' : '') +
@@ -875,7 +909,7 @@ function renderFamily(){
     if (e.year) line += ' · ' + e.year + '년생';
     if (e.year && e.kind === 'birth' && nowY >= e.year) line += ' (만 ' + (nowY - e.year) + '세)';
     html += '<article class="fam-card" data-id="' + esc(e.id) + '">' +
-      '<h3>' + (e.kind === 'birth' ? '🎂 ' : '🕯 ') + esc(e.name) + ' ' + (e.kind === 'birth' ? '생신' : '기일') + tags + '</h3>' +
+      '<h3>' + (e.kind === 'birth' ? '🎂 ' : '🕯 ') + esc(e.name) + ' ' + honorific(e) + tags + '</h3>' +
       '<p class="f-line">' + line + '</p>' +
       (e.memo ? '<p class="f-memo">📝 ' + esc(e.memo) + '</p>' : '') +
       '<div class="fam-actions">' +
@@ -971,7 +1005,7 @@ function showFormErr(msg){
 }
 
 function snapshotForm(){
-  return [form.name, form.kind, form.cal, form.month, form.day, form.year, form.memo].join('|');
+  return [form.name, form.kind, form.label, form.cal, form.month, form.day, form.year, form.memo].join('|');
 }
 var initialSnap = '';
 
@@ -979,12 +1013,12 @@ function openModal(entry){
   modalPrevFocus = document.activeElement;
   showFormErr('');
   if (entry){
-    form = { id:entry.id, kind:entry.kind, cal:entry.cal, month:String(entry.month), day:String(entry.day),
+    form = { id:entry.id, kind:entry.kind, label:entry.label || 'auto', cal:entry.cal, month:String(entry.month), day:String(entry.day),
       year: entry.year ? String(entry.year) : '', memo:entry.memo || '', name:entry.name, dirty:false };
     document.getElementById('modalTitle').textContent = '가족 고치기';
     document.getElementById('btnDelete').hidden = false;
   } else {
-    form = { id:null, kind:'birth', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
+    form = { id:null, kind:'birth', label:'auto', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
     document.getElementById('modalTitle').textContent = '가족 추가하기';
     document.getElementById('btnDelete').hidden = true;
   }
@@ -993,6 +1027,8 @@ function openModal(entry){
   document.getElementById('fMemo').value = form.memo;
   document.getElementById('fMonth').value = form.month;
   setSeg('segKind', form.kind);
+  setSeg('segLabel', form.label);
+  document.getElementById('birthLabelField').hidden = form.kind !== 'birth';
   setSeg('segCal', form.cal);
   refreshDayOptions(false);
   if (form.day){ document.getElementById('fDay').value = form.day; }
@@ -1049,12 +1085,12 @@ function saveForm(){
   if (form.id){
     for (var i=0;i<entries.length;i++){
       if (entries[i].id === form.id){
-        entries[i] = { id:form.id, name:name, kind:form.kind, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false };
+        entries[i] = { id:form.id, name:name, kind:form.kind, label:form.label, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false };
         break;
       }
     }
   } else {
-    entries.push({ id:genId(), name:name, kind:form.kind, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false });
+    entries.push({ id:genId(), name:name, kind:form.kind, label:form.label, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false });
   }
   persist();
   closeModal();
@@ -1108,7 +1144,7 @@ function icsSummary(e, o){
   var nm = shortName(e);
   if (e.kind === 'birth'){
     var ai = ageInfo(e, o);
-    return '🎂 ' + nm + ' 생신' + (ai && ai.tag ? ' · ' + ai.tag : '');
+    return '🎂 ' + nm + ' ' + honorific(e) + (ai && ai.tag ? ' · ' + ai.tag : '');
   }
   return '🕯 ' + nm + ' 기일';
 }
@@ -1156,7 +1192,7 @@ function buildICS(){
       lines.push('CATEGORIES:가족');
       lines.push('BEGIN:VALARM');
       lines.push('ACTION:DISPLAY');
-      lines.push(foldICS('DESCRIPTION:' + icsEsc('내일은 ' + nm + (e.kind === 'birth' ? ' 생신이에요' : ' 기일이에요'))));
+      lines.push(foldICS('DESCRIPTION:' + icsEsc('내일은 ' + nm + ' ' + honorific(e) + '이에요')));
       lines.push('TRIGGER:-PT15H');
       lines.push('END:VALARM');
       lines.push('END:VEVENT');
@@ -1201,7 +1237,7 @@ function onIcs(){
 
 /* ---------------- 백업 ---------------- */
 function backupText(){
-  return JSON.stringify({ app:'family-lunar-planner', v:1, exportedAt:new Date().toISOString(), entries:entries }, null, 2);
+  return JSON.stringify({ app:'family-lunar-planner', v:1, myBirthYear:myBirthYear, exportedAt:new Date().toISOString(), entries:entries }, null, 2);
 }
 function onMakeBackup(){
   if (!entries.length){ toast('백업할 가족이 없어요'); return; }
@@ -1211,7 +1247,10 @@ function onMakeBackup(){
 }
 function onCopyBackup(){
   var ta = document.getElementById('backupOut');
-  if (!ta.value.trim()){ toast('먼저 [① 백업 글자 만들기]를 눌러 주세요'); return; }
+  if (!ta.value.trim()){
+    if (!entries.length){ toast('백업할 가족이 없어요'); return; }
+    ta.value = backupText();
+  }
   var done = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
@@ -1237,9 +1276,10 @@ function parseBackup(str){
   var arr = obj && Array.isArray(obj.entries) ? obj.entries : (Array.isArray(obj) ? obj : null);
   if (!arr) return { error:'백업 글자에서 가족 목록을 찾지 못했어요.' };
   var out = [];
-  for (var i=0;i<arr.length;i++){ var s = sanitize(arr[i]); if (s){ s.sample = false; s.id = genId() + '-' + i; out.push(s); } }
+  for (var i=0;i<arr.length;i++){ var s = sanitize(arr[i]); if (s){ s.sample = false; if (!s.id || s.id.indexOf('sample-') === 0) s.id = genId() + '-' + i; out.push(s); } }
   if (!out.length) return { error:'불러올 가족이 없어요.' };
-  return { entries: out };
+  var by = (obj && obj.myBirthYear >= 1900 && obj.myBirthYear <= 2026) ? parseInt(obj.myBirthYear, 10) : null;
+  return { entries: out, myBirthYear: by };
 }
 function applyBackupIn(){
   var res = parseBackup(document.getElementById('backupIn').value);
@@ -1248,7 +1288,7 @@ function applyBackupIn(){
     title: '불러올까요?',
     message: '지금 목록(' + entries.length + '건)이 백업의 ' + res.entries.length + '건으로 바뀌어요.',
     buttons: [
-      { label:'이 내용으로 불러오기', cls:'btn-primary', onClick: function(){ closeConfirm(); entries = res.entries; persist(); render(); document.getElementById('backupIn').value=''; toast('불러왔어요 ✅ ' + entries.length + '건'); } },
+      { label:'이 내용으로 불러오기', cls:'btn-primary', onClick: function(){ closeConfirm(); entries = res.entries; if (res.myBirthYear) myBirthYear = res.myBirthYear; persist(); render(); document.getElementById('myBirthYearInput').value = myBirthYear || ''; document.getElementById('backupIn').value=''; toast('불러왔어요 ✅ ' + entries.length + '건'); } },
       { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
     ]
   });
@@ -1269,11 +1309,11 @@ function buildPrintSheet(){
   var html = '<h1>우리 가족 음력 생일·기일</h1>' +
     '<p class="pmeta">인쇄일 ' + fmtFull(t) + ' · 가족 음력 생일·기일 플래너 (2026~2035년 평달 기준)</p>';
 
-  var act = entries.slice().sort(function(a,b){
+  var act = entries.filter(function(e){ return !e.sample; }).slice().sort(function(a,b){
     return a.kind.localeCompare(b.kind) || a.month - b.month || a.day - b.day;
   });
   if (!act.length){
-    html += '<p>아직 가족이 없어요.</p>';
+    html += '<p>인쇄할 가족이 없어요. (예시 2건은 뺐어요)</p>';
     document.getElementById('printSheet').innerHTML = html;
     return;
   }
@@ -1295,7 +1335,7 @@ function buildPrintSheet(){
     var diff = Math.round((it.o.u - t)/DAY);
     var dd = diff === 0 ? '오늘' : (diff === 1 ? '내일' : 'D-' + diff);
     var ai = ageInfo(it.e, it.o);
-    html += '<li><b>' + dd + '</b> · ' + fmtFull(it.o.u) + ' — ' + esc(it.e.name) + ' ' + (it.e.kind === 'birth' ? '생신' : '기일') +
+    html += '<li><b>' + dd + '</b> · ' + fmtFull(it.o.u) + ' — ' + esc(it.e.name) + ' ' + honorific(it.e) +
       (ai && ai.tag ? ' (' + ai.tag + ')' : '') + '</li>';
   });
   html += '</ul>';
@@ -1370,7 +1410,8 @@ document.addEventListener('click', function(ev){
   if (segBtn){
     var parentId = segBtn.parentNode.id;
     var v = segBtn.getAttribute('data-v');
-    if (parentId === 'segKind'){ form.kind = v; setSeg('segKind', v); }
+    if (parentId === 'segKind'){ form.kind = v; setSeg('segKind', v); document.getElementById('birthLabelField').hidden = v !== 'birth'; }
+    if (parentId === 'segLabel'){ form.label = v; setSeg('segLabel', v); }
     if (parentId === 'segCal'){ form.cal = v; setSeg('segCal', v); refreshDayOptions(true); }
     updatePreview();
     return;
@@ -1422,6 +1463,17 @@ document.getElementById('btnHideStandaloneTip').addEventListener('click', functi
 });
 
 document.getElementById('btnIcs').addEventListener('click', onIcs);
+document.getElementById('btnSaveMyYear').addEventListener('click', function(){
+  var raw = document.getElementById('myBirthYearInput').value.trim();
+  if (!raw){ myBirthYear = null; persist(); render(); toast('내 출생연도를 비웠어요 (만 60세 기준 적용)'); return; }
+  var yv = parseInt(raw, 10);
+  if (!(yv >= 1900 && yv <= 2026)){ toast('1900~2026 사이 숫자로 적어 주세요'); return; }
+  myBirthYear = yv; persist(); render(); toast('저장했어요 ✅ ' + yv + '년생 기준 적용');
+});
+document.getElementById('btnClearMyYear').addEventListener('click', function(){
+  document.getElementById('myBirthYearInput').value = '';
+  myBirthYear = null; persist(); render(); toast('내 출생연도를 지웠어요 (만 60세 기준)');
+});
 document.getElementById('btnMakeBackup').addEventListener('click', onMakeBackup);
 document.getElementById('btnCopyBackup').addEventListener('click', onCopyBackup);
 document.getElementById('btnSaveBackupFile').addEventListener('click', function(){
@@ -1479,6 +1531,7 @@ function init(){
     try { tipHidden = window.localStorage.getItem(TIP_KEY) === '1'; } catch(e){}
     document.getElementById('standaloneTip').hidden = tipHidden;
   }
+  document.getElementById('myBirthYearInput').value = myBirthYear || '';
   render();
 }
 
