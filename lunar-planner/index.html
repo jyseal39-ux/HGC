@@ -104,6 +104,10 @@ ul{margin:0;padding:0;list-style:none}
 .ev-note{font-size:.88rem;color:#92400E;font-weight:700;margin-top:3px}
 .ev-memo{font-size:.93rem;margin-top:5px;background:#FAF3E8;border-radius:10px;padding:6px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ev-after{font-size:.84rem;color:var(--muted);font-weight:600;margin-top:7px}
+.ms-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.ms-chip{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:800;
+  padding:3px 9px;border-radius:10px;background:#FFF2E6;border:1.5px solid #F1B58C;color:#9A3412}
+.ms-chip.approx{background:#F5F2EC;border-color:#DDD5C7;color:#5A5560}
 .ev-actions{display:flex;gap:8px;margin-top:10px}
 .ev-actions .btn{flex:1}
 
@@ -708,6 +712,44 @@ function ageInfo(e, occ){
   return { man:man, se:se, tag:tag };
 }
 
+function milestoneChips(e, t){
+  if (e.kind !== 'birth' || !e.year) return '';
+  var milestones = [
+    { se:61, label:'환갑' },
+    { se:70, label:'칠순' },
+    { se:80, label:'팔순' },
+    { se:90, label:'구순' },
+    { se:100, label:'백수' }
+  ];
+  var html = '';
+  for (var i=0; i<milestones.length; i++){
+    var ms = milestones[i];
+    var targetYear = e.year + ms.se - 1;
+    var u = null, approx = false;
+    if (e.cal === 'solar'){
+      var dim = daysInSolarMonth(targetYear, e.month);
+      var dd = e.day > dim ? 28 : e.day;
+      u = utcOf(targetYear, e.month, dd);
+    } else {
+      var tbl = TABLE.byYear[targetYear] && TABLE.byYear[targetYear][e.month];
+      if (tbl){
+        var d2 = e.day > tbl.days ? tbl.days : e.day;
+        u = tbl.startU + (d2 - 1) * DAY;
+      } else {
+        // 2036년 이후 음력표 미포함 → 약 +29일 양력 추정 (정직하게 '약' 표시)
+        var est = new Date(Date.UTC(targetYear, e.month - 1, Math.min(e.day, 28)));
+        u = est.getTime() + 29 * DAY;
+        approx = true;
+      }
+    }
+    var diff = Math.round((u - t) / DAY);
+    if (diff < 0) continue;
+    var txt = ms.label + ' ' + (diff === 0 ? '오늘!' : (approx ? '약 D-' + diff : 'D-' + diff));
+    html += '<span class="ms-chip' + (approx ? ' approx' : '') + '">' + txt + '</span>';
+  }
+  return html ? '<div class="ms-row">' + html + '</div>' : '';
+}
+
 function nextOccurrences(e, count){
   var t = todayU();
   var all = computeOccurrences(e).filter(function(o){ return o.u >= t; }).sort(function(a,b){ return a.u-b.u; });
@@ -812,6 +854,7 @@ function renderUpcoming(){
         '<button class="btn btn-mid btn-danger" type="button" data-act="del" data-id="' + esc(e.id) + '">🗑 삭제</button>' +
       '</div>' +
       (it.after ? '<p class="ev-after">그다음: ' + fmtFull(it.after.u) + (it.after.note ? ' ※ ' + esc(it.after.note) : '') + '</p>' : '') +
+      milestoneChips(e, t) +
     '</article>';
   });
   list.innerHTML = html;
