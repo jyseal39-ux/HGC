@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF7EA">
+<title>가족 음력 생일·기일 플래너</title>
+<!--
+  가족 음력 생일·기일 플래너 v1.0 — 행복결 쉬운생활
+  · 개인 사용은 무료입니다. 파일을 그대로 팔거나 다시 배포(재판매)하지 마세요. © 2026 행복결 쉬운생활
+  · 음력↔양력 변환 데이터: korean-lunar-calendar 0.4.0 — MIT License, Copyright (c) 2018-2026 Jinil Lee <usingsky@gmail.com>
+    (전체 라이선스 문구는 앱의 [보관·인쇄] 탭 → "음력 변환 데이터 출처 · 라이선스"를 펼치면 보입니다)
+-->
+<style>
+:root{
+  --bg:#FFF7EA; --card:#FFFFFF; --ink:#1B1B1F; --muted:#5A5560;
+  --line:#E4D6C4; --line-strong:#C9B79F;
+  --primary:#C2410C; --primary-ink:#FFFFFF; --primary-soft:#FFE7D3;
+  --green:#0F766E; --green-soft:#D8F1ED;
+  --birth:#B45309; --birth-bg:#FFEFB8; --birth-line:#D69E00;
+  --mem:#3B4758; --mem-bg:#E4E9F1; --mem-line:#93A2B8;
+  --danger:#B91C1C; --danger-soft:#FDE3E1;
+  --radius:16px;
+  --tap:52px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{font-size:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕","Segoe UI",Roboto,Arial,sans-serif}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+/* ---------- 공통 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--tap);padding:10px 16px;font-size:1.02rem;font-weight:700;
+  border:2px solid var(--line-strong);border-radius:14px;background:#fff;color:var(--ink);
+  cursor:pointer;text-align:center;line-height:1.25;touch-action:manipulation}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-danger{background:#fff;border-color:var(--danger);color:var(--danger)}
+.btn-ghost{background:#fff;border-color:var(--line-strong);color:var(--ink)}
+.btn-big{width:100%;min-height:58px;font-size:1.12rem;border-radius:16px}
+.btn-mid{min-height:48px;padding:8px 12px;font-size:.95rem;border-radius:12px}
+.btn:focus-visible,.tab:focus-visible,.seg-btn:focus-visible,.chip:focus-visible,
+.input:focus-visible,.linkbtn:focus-visible,summary:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+
+/* ---------- JS 미실행(미리보기) 안내 ---------- */
+#noJsNotice{padding:22px 18px;max-width:700px;margin:0 auto}
+#noJsNotice h1{font-size:1.45rem;line-height:1.3;margin-bottom:6px}
+#noJsNotice .nojs-sub{color:var(--muted);font-weight:600;margin-bottom:16px}
+#noJsNotice .nojs-box{background:#fff;border:2px solid var(--line-strong);border-radius:18px;padding:16px 18px}
+#noJsNotice .nojs-box strong{background:var(--primary-soft);padding:1px 6px;border-radius:6px}
+#noJsNotice ol{margin:10px 0 0;padding-left:1.35em}
+#noJsNotice li{margin:10px 0}
+#noJsNotice .nojs-warn{margin-top:14px;background:var(--danger-soft);border-radius:12px;padding:10px 12px;font-weight:700}
+
+/* ---------- 앱 껍데기 ---------- */
+#app{max-width:780px;margin:0 auto;padding:10px 14px 46px}
+.topbar{display:flex;flex-direction:column;gap:10px;padding:4px 0 8px}
+.topbar h1{font-size:1.42rem;line-height:1.25;letter-spacing:-.02em}
+.topbar .sub{color:var(--muted);font-size:.93rem;font-weight:600;margin-top:2px}
+
+.banner{border-radius:14px;padding:10px 12px;font-size:.95rem;font-weight:600;margin:8px 0;line-height:1.45}
+.banner-warn{background:var(--danger-soft);border:2px solid #E7A6A0;color:#7F1D1D}
+.banner-sample{background:#FFF2CC;border:2px solid #E4C35A;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.banner-sample .btn{margin-left:auto}
+.banner-info{background:var(--green-soft);border:2px solid #8FCBC2;color:#0B4F49}
+.banner-info .btn{margin-left:auto;display:block;margin-top:8px;margin-left:auto}
+
+.tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  background:linear-gradient(var(--bg) 88%,rgba(255,247,234,0));padding:8px 0 10px;margin:0 -2px}
+.tab{min-height:52px;border:2px solid var(--line-strong);border-radius:14px;background:#fff;
+  font-size:.9rem;font-weight:800;color:var(--ink);cursor:pointer;padding:6px 2px;line-height:1.2;
+  letter-spacing:-.03em;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.view{padding-top:6px}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:6px 2px 10px}
+.sec-head h2{font-size:1.15rem}
+.sec-head .today-txt{font-size:.93rem;font-weight:700;color:var(--muted)}
+
+/* ---------- 다가오는 날 카드 ---------- */
+.cards{display:flex;flex-direction:column;gap:12px}
+.ev-card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:13px 13px 11px}
+.ev-card.is-today{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.ev-top{display:flex;gap:12px;align-items:flex-start}
+.dday{flex:0 0 auto;min-width:88px;padding:9px 8px;border-radius:14px;text-align:center;color:#fff;
+  background:var(--birth);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12}
+.ev-card.memorial .dday{background:var(--mem)}
+.ev-card.far .dday{background:var(--primary-soft);color:var(--primary);border:2px solid #F1B58C}
+.ev-card.far.memorial .dday{background:var(--mem-bg);color:var(--mem);border-color:var(--mem-line)}
+.dday .dday-main{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
+.dday .dday-sub{font-size:.72rem;font-weight:700;opacity:.95;margin-top:2px}
+.ev-main{min-width:0;flex:1}
+.ev-title{font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ev-date{font-size:1.04rem;font-weight:800;margin-top:3px}
+.ev-src{font-size:.9rem;color:var(--muted);font-weight:600;margin-top:1px}
+.ev-note{font-size:.88rem;color:#92400E;font-weight:700;margin-top:3px}
+.ev-memo{font-size:.93rem;margin-top:5px;background:#FAF3E8;border-radius:10px;padding:6px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ev-after{font-size:.84rem;color:var(--muted);font-weight:600;margin-top:7px}
+.ev-actions{display:flex;gap:8px;margin-top:10px}
+.ev-actions .btn{flex:1}
+
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:1px 8px;border-radius:9px;
+  background:#EFE6D8;color:#3F3A33;vertical-align:middle;margin-left:5px;white-space:nowrap}
+.tag-anniv{background:var(--primary);color:#fff}
+.tag-lunar{background:var(--birth-bg);color:#7A4A06}
+.tag-solar{background:var(--green-soft);color:#0B4F49}
+.tag-sample{background:#E4E4E7;color:#3F3F46}
+.tag-now{background:var(--green);color:#fff}
+
+.empty{background:#fff;border:2px dashed var(--line-strong);border-radius:18px;padding:26px 16px;text-align:center}
+.empty .big{font-size:2rem}
+.empty p{font-size:1.02rem;margin-top:6px}
+.empty .btn{margin-top:14px}
+
+details.howto{background:#fff;border:2px solid var(--line);border-radius:14px;padding:0;margin:4px 0 12px}
+details.howto summary{cursor:pointer;font-weight:800;padding:12px 14px;min-height:48px;display:flex;align-items:center;gap:8px}
+details.howto .howto-body{padding:0 14px 12px;font-size:.95rem}
+details.howto ol{padding-left:1.3em;margin:6px 0}
+details.howto li{margin:6px 0}
+
+/* ---------- 달력 ---------- */
+.year-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chip{min-height:48px;min-width:74px;padding:6px 10px;border:2px solid var(--line-strong);border-radius:12px;
+  background:#fff;font-size:1.02rem;font-weight:800;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.cal-hint{font-size:.88rem;color:var(--muted);font-weight:600;margin-bottom:12px;line-height:1.5}
+.months{display:flex;flex-direction:column;gap:14px}
+.month{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 10px 12px}
+.month h3{font-size:1.14rem;display:flex;align-items:center;gap:8px;margin:2px 2px 6px}
+.month h3 .cnt{font-size:.82rem;font-weight:700;color:var(--muted)}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wk div{text-align:center;font-size:.8rem;font-weight:800;color:var(--muted);padding:2px 0}
+.wk .sun{color:#C81E1E}.wk .sat{color:#1D4ED8}
+.cell{min-height:60px;border-radius:10px;padding:3px 3px 2px;border:1.5px solid transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;position:relative;overflow:hidden}
+.cell.blank{visibility:hidden}
+.cell .d{font-size:1.04rem;font-weight:800;line-height:1.15}
+.cell.sun .d{color:#C81E1E}.cell.sat .d{color:#1D4ED8}
+.cell .lunar{font-size:.64rem;color:var(--muted);line-height:1.15;font-weight:600}
+.cell.today{border-color:var(--ink);background:#FFF2DD}
+.cell.has-birth{background:var(--birth-bg);border-color:var(--birth-line)}
+.cell.has-mem{background:var(--mem-bg);border-color:var(--mem-line)}
+.cell .evname{font-size:.6rem;font-weight:800;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cell.has-birth .evname{color:#7A4A06}
+.cell.has-mem .evname{color:var(--mem)}
+.m-events{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.m-events button{width:100%;min-height:48px;text-align:left;padding:8px 10px;border-radius:11px;border:2px solid var(--line);
+  background:#FBF7F0;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.m-events .me-date{font-weight:800}
+
+/* ---------- 가족 목록 ---------- */
+.fam-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 13px}
+.fam-card h3{font-size:1.1rem;font-weight:800;line-height:1.35}
+.fam-card .f-line{font-size:.96rem;font-weight:600;margin-top:3px}
+.fam-card .f-memo{font-size:.9rem;color:var(--muted);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fam-actions{display:flex;gap:8px;margin-top:9px}
+.fam-actions .btn{flex:1}
+
+/* ---------- 보관·인쇄 ---------- */
+.tool-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.tool-card h3{font-size:1.1rem;margin-bottom:6px}
+.tool-card p.desc{font-size:.93rem;color:#3E3A36;margin-bottom:10px;line-height:1.5}
+.tool-card .tip{background:#FFF6D9;border-radius:11px;padding:8px 10px;font-size:.88rem;font-weight:600;margin-top:10px;line-height:1.45}
+.tool-card textarea{width:100%;min-height:120px;font-size:.9rem;padding:10px;border-radius:12px;border:2px solid var(--line-strong);
+  background:#FCFAF6;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.tool-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tool-row .btn{flex:1 1 140px}
+.ics-status{margin-top:10px;font-weight:700;font-size:.95rem;line-height:1.5;background:var(--green-soft);border-radius:11px;padding:9px 11px}
+.danger-zone{border-color:#E7A6A0}
+.license{margin:0 0 10px;background:#fff;border:2px solid var(--line);border-radius:14px}
+.license summary{cursor:pointer;font-weight:800;padding:12px 14px;min-height:48px;display:flex;align-items:center;gap:8px;font-size:.93rem}
+.license .lic-body{padding:0 14px 12px;font-size:.84rem;line-height:1.55;color:#33302C}
+.license pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;background:#FBF7F0;border-radius:10px;padding:10px;margin:8px 0;border:1px solid var(--line)}
+
+/* ---------- 모달 ---------- */
+.backdrop{position:fixed;inset:0;z-index:100;background:rgba(24,18,12,.58);display:flex;align-items:flex-end;justify-content:center}
+.modal{width:100%;max-width:600px;max-height:93vh;max-height:93dvh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;
+  padding:14px 16px 0;-webkit-overflow-scrolling:touch}
+.modal-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.modal-top h2{font-size:1.25rem;flex:1}
+.x-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--line-strong);background:#fff;font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1}
+.modal form{padding-bottom:4px}
+.field{margin:12px 0}
+.field > label,.field > .flabel{display:block;font-weight:800;font-size:1rem;margin-bottom:6px}
+.field .help{font-size:.84rem;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.4}
+.input{width:100%;min-height:var(--tap);padding:10px 12px;font-size:1.06rem;font-weight:600;border:2px solid var(--line-strong);
+  border-radius:12px;background:#fff;color:var(--ink)}
+.input::placeholder{color:#9A9388;font-weight:500}
+textarea.input{min-height:84px;resize:vertical;line-height:1.45}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{min-height:var(--tap);font-size:1.06rem;font-weight:800;border:2px solid var(--line-strong);border-radius:12px;background:#fff;cursor:pointer}
+.seg-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+#segCal .seg-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview{background:var(--green-soft);border:2px solid #8FCBC2;border-radius:13px;padding:10px 12px;font-weight:800;font-size:1rem;line-height:1.45}
+.preview.dim{background:#F3EFE8;border-color:var(--line-strong);color:var(--muted);font-weight:700}
+.err{color:var(--danger);font-weight:800;font-size:.95rem;margin-top:6px}
+.modal-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));
+  border-top:2px solid var(--line);display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.modal-actions .row{display:flex;gap:8px}
+.modal-actions .row .btn{flex:1}
+
+/* ---------- 확인 상자 ---------- */
+#confirmBackdrop{z-index:200;align-items:center;padding:18px}
+.confirm-box{width:100%;max-width:430px;background:#fff;border-radius:20px;padding:18px 16px 14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.confirm-box h3{font-size:1.2rem;margin-bottom:6px;line-height:1.35}
+.confirm-box p{font-size:.98rem;line-height:1.5;color:#33302C;overflow-wrap:anywhere}
+.confirm-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.confirm-btns .btn{width:100%}
+
+/* ---------- 토스트 ---------- */
+#toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  z-index:300;background:#1F2937;color:#fff;font-weight:800;font-size:1rem;padding:12px 18px;border-radius:14px;
+  max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;line-height:1.4}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.foot{margin-top:26px;font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.6;text-align:center}
+
+/* ---------- 인쇄 ---------- */
+#printSheet{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html{font-size:11pt}
+  body{background:#fff}
+  #noJsNotice,#app,#toast,.backdrop{display:none !important}
+  #printSheet{display:block !important;color:#000}
+  #printSheet h1{font-size:20pt;margin-bottom:2mm}
+  #printSheet .pmeta{font-size:9pt;color:#444;margin-bottom:5mm}
+  #printSheet h2{font-size:13pt;margin:5mm 0 2mm;border-bottom:1.5pt solid #000;padding-bottom:1mm}
+  #printSheet table{width:100%;border-collapse:collapse;margin-bottom:3mm}
+  #printSheet th,#printSheet td{border:.6pt solid #777;padding:1.4mm 1.6mm;font-size:9pt;text-align:left;vertical-align:top}
+  #printSheet th{background:#eee;font-weight:800}
+  #printSheet td.c,#printSheet th.c{text-align:center;white-space:nowrap}
+  #printSheet .plist li{font-size:10.5pt;margin:1.4mm 0}
+  #printSheet .small{font-size:8pt;color:#555}
+  #printSheet .pbreak{page-break-inside:avoid}
+}
+@media (min-width:640px){
+  .backdrop{align-items:center;padding:22px}
+  .modal{border-radius:22px}
+  .topbar{flex-direction:row;align-items:center;justify-content:space-between}
+  #btnAdd{width:auto;flex:0 0 auto}
+  .topbar .title-wrap{flex:1}
+  .months{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+}
+@media (max-width:370px){
+  html{font-size:17px}
+  .tab{font-size:.86rem}
+  .dday{min-width:78px}
+}
+</style>
+</head>
+<body>
+
+<!-- ▼ 자바스크립트가 안 도는 '미리보기' 화면에서도 보이는 안내 (앱이 켜지면 자동으로 숨겨져요) -->
+<div id="noJsNotice">
+  <h1>가족 음력 생일·기일 플래너</h1>
+  <p class="nojs-sub">폰치·컴치도 3분이면 끝!</p>
+  <div class="nojs-box">
+    <p><strong>지금 화면은 '미리보기'예요.</strong> 미리보기에서는 버튼이 안 눌려요.</p>
+    <ol>
+      <li>카톡에서 <b>링크</b>로 여셨다면: <b>새로고침</b>(브라우저의 ↻ 버튼)을 한 번 눌러 보세요.</li>
+      <li><b>아이폰</b>: 꼭 <b>Safari(사파리)</b>에서 열어 주세요. 카톡 안 화면이면 아래 공유 버튼(↑) → <b>[Safari에서 열기]</b>.</li>
+      <li><b>갤럭시</b>: <b>Chrome(크롬)</b> 또는 <b>삼성 인터넷</b>으로 열어 주세요. 카톡 안 화면이면 오른쪽 아래 <b>[⋮]</b> → <b>[다른 브라우저로 열기]</b>.</li>
+    </ol>
+    <p class="nojs-warn">여는 방법이 헷갈리면 함께 보낸 '사용법 큰글씨 PDF'를 봐 주세요.</p>
+  </div>
+</div>
+
+<!-- ▼ 앱 본체 -->
+<div id="app" hidden>
+
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>가족 음력 생일·기일 플래너</h1>
+      <p class="sub">내 폰에만 저장돼요 · 인터넷 필요 없어요</p>
+    </div>
+    <button id="btnAdd" class="btn btn-primary btn-big" type="button">＋ 가족 추가하기</button>
+  </header>
+
+  <div id="storageWarn" class="banner banner-warn" hidden>
+    ⚠️ 지금 이 화면에서는 <b>자동 저장이 안 돼요</b>(브라우저 제한). Chrome(크롬)·삼성 인터넷·Safari로 열면 저장돼요.<br>
+    닫기 전에 <b>[보관·인쇄] → 백업 글자 복사</b>를 꼭 해 두세요.
+  </div>
+
+  <div id="standaloneTip" class="banner banner-info" hidden>
+    📱 <b>홈 화면 앱</b>으로 오셨네요. 아이폰은 홈 화면 앱과 사파리의 저장 내용이 <b>따로</b>예요.<br>
+    사파리에서 먼저 가족을 넣으셨다면 → <b>[보관·인쇄]</b>에서 <b>① 백업 글자 만들기 → ② 복사하기</b> → 여기 <b>불러오기</b>에 붙여넣으면 옮겨져요.
+    <button id="btnHideStandaloneTip" class="btn btn-mid" type="button">알겠어요</button>
+  </div>
+
+  <div id="sampleBanner" class="banner banner-sample" hidden>
+    <span>👉 지금 보이는 <b><span id="sampleCount">2</span>건은 예시</b>(가짜 가족)예요. 지우고 우리 가족을 넣어 보세요.</span>
+    <button id="btnClearSamples" class="btn btn-mid" type="button">예시 지우기</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="보기 전환">
+    <button class="tab" type="button" role="tab" data-tab="upcoming" aria-selected="true">다가오는 날</button>
+    <button class="tab" type="button" role="tab" data-tab="calendar" aria-selected="false">달력</button>
+    <button class="tab" type="button" role="tab" data-tab="family" aria-selected="false">가족 목록</button>
+    <button class="tab" type="button" role="tab" data-tab="tools" aria-selected="false">보관·인쇄</button>
+  </nav>
+
+  <!-- 다가오는 날 -->
+  <section id="viewUpcoming" class="view" role="tabpanel">
+    <details class="howto">
+      <summary>처음이세요? 3단계 사용법</summary>
+      <div class="howto-body">
+        <ol>
+          <li><b>＋ 가족 추가하기</b> → 이름·생일(음력/양력)·월·일 적고 <b>[저장하고 닫기]</b></li>
+          <li><b>[달력]</b>에서 2026~2035년 양력 날짜로 바뀐 것을 확인</li>
+          <li><b>[보관·인쇄] → 캘린더 파일(.ics) 받기</b> → 받은 파일을 눌러 <b>[모두 추가]</b></li>
+        </ol>
+      </div>
+    </details>
+    <div class="sec-head">
+      <h2>다가오는 생일·기일 순서</h2>
+      <span class="today-txt" id="todayTxt"></span>
+    </div>
+    <div id="upcomingList" class="cards"></div>
+    <div id="upcomingEmpty" class="empty" hidden>
+      <div class="big">🗓️</div>
+      <p><b>아직 가족이 없어요.</b></p>
+      <p>＋ 가족 추가하기를 눌러 첫 생일을 넣어 보세요.</p>
+      <button class="btn btn-primary btn-big" type="button" data-act="open-add">＋ 가족 추가하기</button>
+    </div>
+  </section>
+
+  <!-- 달력 -->
+  <section id="viewCalendar" class="view" role="tabpanel" hidden>
+    <div id="yearChips" class="year-chips"></div>
+    <p class="cal-hint">
+      생일·기일은 <b>양력으로 바꾼 날짜</b>에 표시돼요. 날짜 아래 작은 글씨는 그날의 <b>음력 날짜</b>예요.<br>
+      <span id="leapHint"></span>
+    </p>
+    <div id="calendarMonths" class="months"></div>
+  </section>
+
+  <!-- 가족 목록 -->
+  <section id="viewFamily" class="view" role="tabpanel" hidden>
+    <div class="sec-head">
+      <h2>우리 가족 목록 <span id="familyCount" class="today-txt"></span></h2>
+    </div>
+    <div id="familyList" class="cards"></div>
+    <div id="familyEmpty" class="empty" hidden>
+      <div class="big">👪</div>
+      <p><b>아직 가족이 없어요.</b></p>
+      <p>이름·생일(기일)을 넣으면 양력 날짜로 바꿔 드려요.</p>
+      <button class="btn btn-primary btn-big" type="button" data-act="open-add">＋ 가족 추가하기</button>
+    </div>
+  </section>
+
+  <!-- 보관·인쇄 -->
+  <section id="viewTools" class="view" role="tabpanel" hidden>
+
+    <div class="tool-card">
+      <h3>📅 1. 캘린더에 한 번에 넣기 (.ics 파일)</h3>
+      <p class="desc">가족 생일·기일을 <b>아이폰·갤럭시·구글 캘린더</b>에 <b>'하루 종일'</b> 일정으로 한 번에 넣어요.<br>
+      <b>양력 날짜</b>로 넣어요. 연락처에 음력 생일을 넣었을 때 애플워치에 이름이 안 뜨는 사례가 있어서, 캘린더에 양력 날짜로 따로 넣어 두는 방식이 더 깔끔해요. (예시 2건은 빼고 넣어요)</p>
+      <button id="btnIcs" class="btn btn-green btn-big" type="button">📅 캘린더 파일(.ics) 받기</button>
+      <div id="icsStatus" class="ics-status" hidden></div>
+      <div class="tip">💡 받은 <b>.ics 파일을 눌러 [모두 추가]</b> 하면 끝!<br>
+      이미 한 번 넣었다면 다시 넣지 마세요(같은 일정이 두 개 생겨요).</div>
+    </div>
+
+    <div class="tool-card">
+      <h3>💾 2. 백업 (카톡 '나에게 보내기' 용)</h3>
+      <p class="desc">폰을 바꾸거나 파일을 지울 때를 대비해 <b>글자로 복사</b>해 두세요. 카톡 <b>[나에게 보내기]</b>로 보내 두면 아주 안전해요.</p>
+      <div class="tool-row">
+        <button id="btnMakeBackup" class="btn btn-mid" type="button">① 백업 글자 만들기</button>
+        <button id="btnCopyBackup" class="btn btn-mid" type="button">② 복사하기</button>
+        <button id="btnSaveBackupFile" class="btn btn-mid" type="button">💾 파일로 저장</button>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <textarea id="backupOut" readonly placeholder="①을 누르면 여기에 백업 글자가 나와요." aria-label="백업 글자"></textarea>
+      </div>
+      <div class="field">
+        <label for="backupIn" style="font-size:.95rem">불러오기: 백업 글자를 붙여넣고 누르세요</label>
+        <textarea id="backupIn" placeholder="여기에 붙여넣기 (길게 눌러 '붙여넣기')" aria-label="붙여넣을 백업 글자"></textarea>
+        <div class="tool-row">
+          <button id="btnLoadBackup" class="btn btn-mid" type="button">이 내용으로 불러오기</button>
+          <button id="btnPickBackupFile" class="btn btn-mid" type="button">📂 백업 파일 고르기</button>
+          <input id="fileBackup" type="file" accept=".txt,.json,text/plain,application/json" hidden>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🖨 3. A4로 인쇄하기</h3>
+      <p class="desc">냉장고에 붙여 두기 좋게 <b>가족 목록 + 2026~2035년 날짜표</b>를 A4로 만들어요.</p>
+      <button id="btnPrint" class="btn btn-big" type="button">🖨 A4로 인쇄하기</button>
+    </div>
+
+    <div class="tool-card danger-zone">
+      <h3>🧹 4. 모두 지우기</h3>
+      <p class="desc">이 폰에 저장된 가족을 <b>전부</b> 지워요. 되돌릴 수 없으니 먼저 <b>백업 글자</b>를 복사해 두세요.</p>
+      <button id="btnClearAll" class="btn btn-danger btn-big" type="button">모든 가족 지우기</button>
+    </div>
+
+    <details class="license">
+      <summary>📄 음력 변환 데이터 출처 · 라이선스</summary>
+      <div class="lic-body">
+        <p><b>음력↔양력 변환 데이터</b>: korean-lunar-calendar 0.4.0 (MIT License)<br>
+        Copyright (c) 2018-2026 Jinil Lee &lt;usingsky@gmail.com&gt;<br>
+        기준: 한국천문연구원 음양력 · 2026~2035년 평달</p>
+        <pre>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+      </div>
+    </details>
+
+    <p class="foot">🔒 입력한 내용은 <b>이 폰의 브라우저에만</b> 저장돼요. 어디로도 보내지 않아요.</p>
+  </section>
+
+  <p class="foot">
+    가족 음력 생일·기일 플래너 · 행복결 쉬운생활<br>
+    개인 사용 무료 · 파일 재판매·재배포 금지 · © 2026 행복결 쉬운생활<br>
+    음력↔양력 변환: 한국천문연구원 음양력 기준 (2026~2035년, 평달) · 오프라인 단독 파일 v1.0<br>
+    음력 변환 데이터: korean-lunar-calendar (MIT License, © 2018-2026 Jinil Lee)
+  </p>
+</div>
+
+<!-- ▼ 추가 / 수정 모달 -->
+<div id="modalBackdrop" class="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-top">
+      <h2 id="modalTitle">가족 추가하기</h2>
+      <button id="modalClose" class="x-btn" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <form id="familyForm" novalidate autocomplete="off">
+      <div class="field">
+        <label for="fName">이름 (또는 호칭)</label>
+        <input id="fName" class="input" type="text" maxlength="24" placeholder="예: 어머니, 할머니, 큰아버지" enterkeyhint="done" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <span class="flabel">어떤 날인가요?</span>
+        <div class="seg" id="segKind">
+          <button type="button" class="seg-btn" data-v="birth" aria-pressed="true">🎂 생일</button>
+          <button type="button" class="seg-btn" data-v="memorial" aria-pressed="false">🕯 기일</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="flabel">음력인가요, 양력인가요?</span>
+        <div class="seg" id="segCal">
+          <button type="button" class="seg-btn" data-v="lunar" aria-pressed="true">음력</button>
+          <button type="button" class="seg-btn" data-v="solar" aria-pressed="false">양력</button>
+        </div>
+        <p class="help" id="calHelp">음력은 <b>평달</b> 기준이에요. 윤달(예: 2028년 윤5월)에 태어나셨다면 평달로 넣어 주세요.</p>
+      </div>
+
+      <div class="field">
+        <span class="flabel">몇 월 며칠?</span>
+        <div class="row2">
+          <select id="fMonth" class="input" aria-label="월"><option value="">월 고르기</option></select>
+          <select id="fDay" class="input" aria-label="일"><option value="">일 고르기</option></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fYear">출생연도 <span style="font-weight:600;color:var(--muted)">(선택 · 몰라도 돼요)</span></label>
+        <input id="fYear" class="input" type="number" inputmode="numeric" min="1900" max="2026" step="1" placeholder="예: 1955" enterkeyhint="done">
+        <p class="help" id="yearHelp">넣으면 <b>만 나이</b>와 <b>환갑·칠순·팔순</b>을 자동으로 알려드려요.</p>
+      </div>
+
+      <div class="field">
+        <label for="fMemo">메모 <span style="font-weight:600;color:var(--muted)">(선택)</span></label>
+        <textarea id="fMemo" class="input" rows="2" maxlength="200" placeholder="예: 좋아하시는 음식, 챙길 것"></textarea>
+        <div class="tool-row" style="margin-top:6px">
+          <button id="btnKbClose" class="btn btn-mid" type="button">⌨️ 키보드 닫기</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div id="fPreview" class="preview dim">월과 일을 고르면 양력 날짜를 바로 알려드려요.</div>
+        <div id="formErr" class="err" role="alert" hidden></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnSave" class="btn btn-primary btn-big" type="submit">저장하고 닫기</button>
+        <div class="row">
+          <button id="btnCancel" class="btn" type="button">취소</button>
+          <button id="btnDelete" class="btn btn-danger" type="button" hidden>삭제</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ▼ 확인 상자 (alert/confirm 대체) -->
+<div id="confirmBackdrop" class="backdrop" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmMsg"></p>
+    <div id="confirmBtns" class="confirm-btns"></div>
+  </div>
+</div>
+
+<!-- ▼ 토스트 -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ▼ 인쇄 용지 (화면에는 안 보이고 인쇄할 때만 나와요) -->
+<div id="printSheet" aria-hidden="true"></div>
+
+<script>
+/* ==== 음력↔양력 변환 표 (2025~2036년, 한국천문연구원 음양력 기준 · korean_lunar_calendar로 사전 생성) ====
+   months: [음력년, 월, 양력 시작일(YYYYMMDD, 그 음력달 1일), 그 달의 날수(29|30), 윤달여부(0|1)] */
+var LUNAR_TABLE = {"from":2025,"to":2036,"months":[[2025,1,20250129,30,0],[2025,2,20250228,29,0],[2025,3,20250329,30,0],[2025,4,20250428,29,0],[2025,5,20250527,29,0],[2025,6,20250625,30,0],[2025,6,20250725,29,1],[2025,7,20250823,30,0],[2025,8,20250922,29,0],[2025,9,20251021,30,0],[2025,10,20251120,30,0],[2025,11,20251220,30,0],[2025,12,20260119,29,0],[2026,1,20260217,30,0],[2026,2,20260319,29,0],[2026,3,20260417,30,0],[2026,4,20260517,29,0],[2026,5,20260615,29,0],[2026,6,20260714,30,0],[2026,7,20260813,29,0],[2026,8,20260911,30,0],[2026,9,20261011,29,0],[2026,10,20261109,30,0],[2026,11,20261209,30,0],[2026,12,20270108,30,0],[2027,1,20270207,29,0],[2027,2,20270308,30,0],[2027,3,20270407,29,0],[2027,4,20270506,30,0],[2027,5,20270605,29,0],[2027,6,20270704,29,0],[2027,7,20270802,30,0],[2027,8,20270901,29,0],[2027,9,20270930,29,0],[2027,10,20271029,30,0],[2027,11,20271128,30,0],[2027,12,20271228,30,0],[2028,1,20280127,29,0],[2028,2,20280225,30,0],[2028,3,20280326,30,0],[2028,4,20280425,29,0],[2028,5,20280524,30,0],[2028,5,20280623,29,1],[2028,6,20280722,29,0],[2028,7,20280820,30,0],[2028,8,20280919,29,0],[2028,9,20281018,29,0],[2028,10,20281116,30,0],[2028,11,20281216,30,0],[2028,12,20290115,29,0],[2029,1,20290213,30,0],[2029,2,20290315,30,0],[2029,3,20290414,29,0],[2029,4,20290513,30,0],[2029,5,20290612,30,0],[2029,6,20290712,29,0],[2029,7,20290810,29,0],[2029,8,20290908,30,0],[2029,9,20291008,29,0],[2029,10,20291106,29,0],[2029,11,20291205,30,0],[2029,12,20300104,30,0],[2030,1,20300203,29,0],[2030,2,20300304,30,0],[2030,3,20300403,29,0],[2030,4,20300502,30,0],[2030,5,20300601,30,0],[2030,6,20300701,29,0],[2030,7,20300730,30,0],[2030,8,20300829,29,0],[2030,9,20300927,30,0],[2030,10,20301027,29,0],[2030,11,20301125,30,0],[2030,12,20301225,29,0],[2031,1,20310123,30,0],[2031,2,20310222,29,0],[2031,3,20310323,30,0],[2031,3,20310422,29,1],[2031,4,20310521,30,0],[2031,5,20310620,29,0],[2031,6,20310719,30,0],[2031,7,20310818,30,0],[2031,8,20310917,29,0],[2031,9,20311016,30,0],[2031,10,20311115,29,0],[2031,11,20311214,30,0],[2031,12,20320113,29,0],[2032,1,20320211,30,0],[2032,2,20320312,29,0],[2032,3,20320410,29,0],[2032,4,20320509,30,0],[2032,5,20320608,29,0],[2032,6,20320707,30,0],[2032,7,20320806,30,0],[2032,8,20320905,29,0],[2032,9,20321004,30,0],[2032,10,20321103,30,0],[2032,11,20321203,29,0],[2032,12,20330101,30,0],[2033,1,20330131,29,0],[2033,2,20330301,30,0],[2033,3,20330331,29,0],[2033,4,20330429,29,0],[2033,5,20330528,30,0],[2033,6,20330627,29,0],[2033,7,20330726,30,0],[2033,8,20330825,29,0],[2033,9,20330923,30,0],[2033,10,20331023,30,0],[2033,11,20331122,30,0],[2033,11,20331222,29,1],[2033,12,20340120,30,0],[2034,1,20340219,29,0],[2034,2,20340320,30,0],[2034,3,20340419,29,0],[2034,4,20340518,29,0],[2034,5,20340616,30,0],[2034,6,20340716,29,0],[2034,7,20340814,30,0],[2034,8,20340913,29,0],[2034,9,20341012,30,0],[2034,10,20341111,30,0],[2034,11,20341211,30,0],[2034,12,20350110,29,0],[2035,1,20350208,30,0],[2035,2,20350310,29,0],[2035,3,20350408,30,0],[2035,4,20350508,29,0],[2035,5,20350606,29,0],[2035,6,20350705,30,0],[2035,7,20350804,29,0],[2035,8,20350902,29,0],[2035,9,20351001,30,0],[2035,10,20351031,30,0],[2035,11,20351130,29,0],[2035,12,20351229,30,0],[2036,1,20360128,30,0],[2036,2,20360227,30,0],[2036,3,20360328,29,0],[2036,4,20360426,30,0],[2036,5,20360526,29,0],[2036,6,20360624,29,0],[2036,6,20360723,30,1],[2036,7,20360822,29,0],[2036,8,20360920,29,0],[2036,9,20361019,30,0],[2036,10,20361118,30,0],[2036,11,20361218,29,0],[2036,12,20370116,30,0]],"leap":{"2025":6,"2026":0,"2027":0,"2028":5,"2029":0,"2030":0,"2031":3,"2032":0,"2033":11,"2034":0,"2035":0,"2036":6}};
+
+(function(){
+'use strict';
+
+/* ---------------- 날짜 도우미 ---------------- */
+var DAY = 86400000;
+var WD = ['일','월','화','수','목','금','토'];
+var RANGE_START = 2026, RANGE_END = 2035;
+var STORE_KEY = 'family-lunar-planner-v1';
+var TIP_KEY = 'family-lunar-planner-tip1';
+var IS_IOS = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/.test(navigator.userAgent || '');
+function isStandalone(){
+  return (window.navigator.standalone === true) ||
+    !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+
+function utcOf(y,m,d){ return Date.UTC(y,m-1,d); }
+function fromU(u){ var dt=new Date(u); return {y:dt.getUTCFullYear(), m:dt.getUTCMonth()+1, d:dt.getUTCDate()}; }
+function wdOf(u){ return new Date(u).getUTCDay(); }
+function todayU(){ var n=new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+function daysInSolarMonth(y,m){ return new Date(Date.UTC(y,m,0)).getUTCDate(); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function fmtFull(u){ var d=fromU(u); return d.y+'년 '+d.m+'월 '+d.d+'일 ('+WD[wdOf(u)]+')'; }
+function fmtShort(u){ var d=fromU(u); return d.m+'월 '+d.d+'일'; }
+function ymdInt(u){ var d=fromU(u); return d.y*10000+d.m*100+d.d; }
+function ymdStr(u){ var d=fromU(u); return ''+d.y+pad2(d.m)+pad2(d.d); }
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+/* ---------------- 음력 표 준비 ---------------- */
+var TABLE = (function(){
+  var byYear = {};        // y -> { m: {startU, days} }  (평달만)
+  var intervals = [];     // 모든 달(윤달 포함), 시작일 순
+  var leapByYear = {};
+  for (var i=0; i<LUNAR_TABLE.months.length; i++) {
+    var row = LUNAR_TABLE.months[i];
+    var y=row[0], m=row[1], s=row[2], days=row[3], leap=row[4];
+    var sy=Math.floor(s/10000), sm=Math.floor(s/100)%100, sd=s%100;
+    var startU = Date.UTC(sy, sm-1, sd);
+    intervals.push({y:y, m:m, leap:!!leap, startU:startU, days:days});
+    if (leap) { leapByYear[y] = m; }
+    else {
+      if (!byYear[y]) byYear[y] = {};
+      byYear[y][m] = {startU:startU, days:days};
+    }
+  }
+  intervals.sort(function(a,b){ return a.startU-b.startU; });
+  return {byYear:byYear, intervals:intervals, leapByYear:leapByYear};
+})();
+
+function solarToLunar(u){
+  var lo=0, hi=TABLE.intervals.length-1, ans=-1;
+  while(lo<=hi){ var mid=(lo+hi)>>1; if (TABLE.intervals[mid].startU<=u){ ans=mid; lo=mid+1; } else hi=mid-1; }
+  if (ans<0) return null;
+  var it = TABLE.intervals[ans];
+  var day = Math.round((u - it.startU)/DAY) + 1;
+  if (day > it.days) return null;
+  return {y:it.y, m:it.m, d:day, leap:it.leap};
+}
+
+/* ---------------- 상태 ---------------- */
+var entries = [];
+var storageOK = true;
+var state = { tab:'upcoming', calYear: Math.min(RANGE_END, Math.max(RANGE_START, new Date().getFullYear())) };
+var form = { id:null, kind:'birth', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
+
+function genId(){ return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function sampleEntries(){
+  return [
+    { id:'sample-1', name:'아버지 (예시)', kind:'birth', cal:'lunar', year:1957, month:3, day:15,
+      memo:'예시예요. 지우고 우리 가족을 넣어 보세요.', sample:true },
+    { id:'sample-2', name:'할머니 (예시)', kind:'memorial', cal:'lunar', year:null, month:10, day:5,
+      memo:'기일은 태어난 해를 몰라도 괜찮아요.', sample:true }
+  ];
+}
+
+function sanitize(e){
+  if (!e || typeof e !== 'object') return null;
+  var name = String(e.name == null ? '' : e.name).trim().slice(0,24);
+  if (!name) return null;
+  var kind = e.kind === 'memorial' ? 'memorial' : 'birth';
+  var cal = e.cal === 'solar' ? 'solar' : 'lunar';
+  var month = parseInt(e.month,10); if (!(month>=1 && month<=12)) return null;
+  var maxd = cal === 'solar' ? daysInSolarMonthMax(month) : 30;
+  var day = parseInt(e.day,10); if (!(day>=1 && day<=maxd)) return null;
+  var year = e.year ? parseInt(e.year,10) : null;
+  if (year && (year < 1900 || year > 2026)) year = null;
+  return { id: String(e.id || genId()), name:name, kind:kind, cal:cal, year:year, month:month, day:day,
+    memo: String(e.memo == null ? '' : e.memo).slice(0,200), sample: !!e.sample };
+}
+function daysInSolarMonthMax(m){ return [31,29,31,30,31,30,31,31,30,31,30,31][m-1]; }
+
+function testStorage(){
+  try { var k = STORE_KEY + '.t'; window.localStorage.setItem(k,'1'); window.localStorage.removeItem(k); return true; }
+  catch(err){ return false; }
+}
+function loadStore(){
+  try {
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if (raw === null) return null;
+    var obj = JSON.parse(raw);
+    if (!obj || !Array.isArray(obj.entries)) return null;
+    var out = [];
+    for (var i=0;i<obj.entries.length;i++){ var s = sanitize(obj.entries[i]); if (s) out.push(s); }
+    return out;
+  } catch(err){ return null; }
+}
+function persist(){
+  if (!storageOK) return;
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, savedAt:new Date().toISOString(), entries:entries }));
+  } catch(err){
+    storageOK = false;
+    document.getElementById('storageWarn').hidden = false;
+  }
+}
+
+/* ---------------- 계산 ---------------- */
+function computeOccurrences(e){
+  var out = [];
+  if (e.cal === 'solar'){
+    for (var y=RANGE_START; y<=RANGE_END; y++){
+      var dim = daysInSolarMonth(y, e.month);
+      if (e.day > dim) continue;   // 2월 29일은 윤년에만
+      out.push({ u: utcOf(y, e.month, e.day), solarYear:y, lunarYear:null, note: (e.month===2 && e.day===29) ? '2월 29일은 윤년에만 있어요' : '' });
+    }
+  } else {
+    for (var ly=2025; ly<=2035; ly++){
+      var ms = TABLE.byYear[ly] && TABLE.byYear[ly][e.month];
+      if (!ms) continue;
+      var d = e.day, note = '';
+      if (d > ms.days){ d = ms.days; note = '그 해는 음력 '+e.month+'월이 29일까지라 29일에 챙겨요'; }
+      var u = ms.startU + (d-1)*DAY;
+      out.push({ u:u, solarYear: fromU(u).y, lunarYear:ly, note:note });
+    }
+  }
+  return out;
+}
+
+function ageInfo(e, occ){
+  if (e.kind !== 'birth' || !e.year) return null;
+  var se = (e.cal === 'lunar' ? occ.lunarYear : occ.solarYear) - e.year + 1;   // 세는나이
+  var man = occ.solarYear - e.year;                                            // 만 나이(연도 기준)
+  if (se < 1 || se > 121) return null;
+  var tag = '';
+  if (se === 61) tag = '환갑';
+  else if (se === 70) tag = '칠순';
+  else if (se === 80) tag = '팔순';
+  else if (se === 90) tag = '구순';
+  else if (se === 100) tag = '백수';
+  return { man:man, se:se, tag:tag };
+}
+
+function nextOccurrences(e, count){
+  var t = todayU();
+  var all = computeOccurrences(e).filter(function(o){ return o.u >= t; }).sort(function(a,b){ return a.u-b.u; });
+  return all.slice(0, count || 2);
+}
+
+function kindWord(e){ return e.kind === 'birth' ? '생일' : '기일'; }
+function shortName(e){ return e.name.replace(/\s*(생신|생일|기일|제사)$/,'').trim() || e.name; }
+
+/* ---------------- 토스트 / 확인 상자 ---------------- */
+var toastTimer = null;
+function toast(msg, ms){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, ms || 2600);
+}
+
+var confirmButtons = [];
+function openConfirm(opts){
+  document.getElementById('confirmTitle').textContent = opts.title || '확인';
+  document.getElementById('confirmMsg').textContent = opts.message || '';
+  confirmButtons = opts.buttons || [];
+  var box = document.getElementById('confirmBtns');
+  box.innerHTML = '';
+  confirmButtons.forEach(function(b, i){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn ' + (b.cls || '');
+    btn.setAttribute('data-ci', String(i));
+    btn.textContent = b.label;
+    box.appendChild(btn);
+  });
+  var bd = document.getElementById('confirmBackdrop');
+  bd.hidden = false;
+  if (box.lastChild) box.lastChild.focus();   /* 항상 안전한 버튼(취소/계속 쓰기)에 포커스 */
+}
+function closeConfirm(){ document.getElementById('confirmBackdrop').hidden = true; confirmButtons = []; }
+
+/* ---------------- 렌더: 다가오는 날 ---------------- */
+function renderUpcoming(){
+  var t = todayU();
+  document.getElementById('todayTxt').textContent = '오늘 ' + fmtFull(t);
+  var list = document.getElementById('upcomingList');
+  var empty = document.getElementById('upcomingEmpty');
+  var items = [];
+  entries.forEach(function(e){
+    var nx = nextOccurrences(e, 2);
+    if (nx.length) items.push({ e:e, next:nx[0], after:nx[1] || null });
+  });
+  items.sort(function(a,b){ return a.next.u - b.next.u || a.e.name.localeCompare(b.e.name); });
+
+  if (!entries.length){ list.innerHTML=''; empty.hidden=false; return; }
+  empty.hidden = true;
+
+  if (!items.length){
+    list.innerHTML = '<div class="empty"><div class="big">📅</div><p><b>앞으로 2035년까지의 날짜가 없어요.</b></p><p>날짜를 확인해 주세요.</p></div>';
+    return;
+  }
+
+  var html = '';
+  items.forEach(function(it){
+    var e = it.e, o = it.next, diff = Math.round((o.u - t)/DAY);
+    var ai = ageInfo(e, o);
+    var dd;
+    if (diff === 0) dd = { main:'오늘!', sub: fmtShort(o.u) };
+    else if (diff === 1) dd = { main:'내일', sub: fmtShort(o.u) };
+    else dd = { main:'D-'+diff, sub: fmtShort(o.u) };
+    var cls = 'ev-card ' + (e.kind === 'memorial' ? 'memorial ' : 'birth ') + (diff === 0 ? 'is-today ' : '') + (diff > 120 ? 'far' : '');
+    var title = (e.kind === 'birth' ? '🎂 ' : '🕯 ') + esc(e.name) + ' ' + (e.kind === 'birth' ? '생신' : '기일');
+    var tags = '';
+    if (e.sample) tags += '<span class="tag tag-sample">예시</span>';
+    if (ai && ai.tag) tags += '<span class="tag tag-anniv">' + ai.tag + ' 🎉</span>';
+    if (ai) tags += '<span class="tag">만 ' + ai.man + '세</span>';
+    if (diff === 0) tags += '<span class="tag tag-now">' + (e.kind === 'birth' ? '오늘 생신이에요' : '오늘 기일이에요') + '</span>';
+    var src = (e.cal === 'lunar' ? '음력 ' : '양력 ') + e.month + '월 ' + e.day + '일';
+    if (e.year && e.kind === 'birth') src += ' · ' + e.year + '년생';
+    html += '<article class="' + cls + '" data-id="' + esc(e.id) + '">' +
+      '<div class="ev-top">' +
+        '<div class="dday"><span class="dday-main">' + dd.main + '</span><span class="dday-sub">' + dd.sub + '</span></div>' +
+        '<div class="ev-main">' +
+          '<h3 class="ev-title">' + title + tags + '</h3>' +
+          '<p class="ev-date">' + fmtFull(o.u) + '</p>' +
+          '<p class="ev-src">' + src + '</p>' +
+          (o.note ? '<p class="ev-note">※ ' + esc(o.note) + '</p>' : '') +
+          (e.memo ? '<p class="ev-memo">📝 ' + esc(e.memo) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="ev-actions">' +
+        '<button class="btn btn-mid" type="button" data-act="edit" data-id="' + esc(e.id) + '">✏️ 수정</button>' +
+        '<button class="btn btn-mid btn-danger" type="button" data-act="del" data-id="' + esc(e.id) + '">🗑 삭제</button>' +
+      '</div>' +
+      (it.after ? '<p class="ev-after">그다음: ' + fmtFull(it.after.u) + (it.after.note ? ' ※ ' + esc(it.after.note) : '') + '</p>' : '') +
+    '</article>';
+  });
+  list.innerHTML = html;
+}
+
+/* ---------------- 렌더: 달력 ---------------- */
+function eventsInYear(y){
+  var list = [];
+  entries.forEach(function(e){
+    computeOccurrences(e).forEach(function(o){ if (o.solarYear === y) list.push({e:e, o:o}); });
+  });
+  list.sort(function(a,b){ return a.o.u - b.o.u; });
+  return list;
+}
+function renderCalendar(){
+  var chips = '';
+  for (var y=RANGE_START; y<=RANGE_END; y++){
+    chips += '<button type="button" class="chip" data-year="' + y + '" aria-pressed="' + (y===state.calYear ? 'true':'false') + '">' + y + '년</button>';
+  }
+  document.getElementById('yearChips').innerHTML = chips;
+
+  var leaps = [];
+  for (var ly=RANGE_START; ly<=RANGE_END; ly++){ if (TABLE.leapByYear[ly]) leaps.push(ly + '년(윤' + TABLE.leapByYear[ly] + '월)'); }
+  document.getElementById('leapHint').textContent = '윤달이 있는 해: ' + (leaps.join(', ') || '없음') + ' — 평달 기준이에요.';
+
+  var y = state.calYear;
+  var evs = eventsInYear(y);
+  var byU = {};
+  evs.forEach(function(x){ (byU[x.o.u] = byU[x.o.u] || []).push(x); });
+
+  var t = todayU();
+  var html = '';
+  for (var m=1; m<=12; m++){
+    var first = utcOf(y, m, 1);
+    var startWd = wdOf(first);
+    var nd = daysInSolarMonth(y, m);
+    var mEvs = evs.filter(function(x){ return fromU(x.o.u).m === m; });
+    var cells = '';
+    for (var i=0; i<startWd; i++) cells += '<div class="cell blank"></div>';
+    for (var d=1; d<=nd; d++){
+      var u = utcOf(y, m, d), w = wdOf(u), lu = solarToLunar(u);
+      var dayEvs = byU[u] || [];
+      var ccls = 'cell' + (w===0?' sun':'') + (w===6?' sat':'') + (u===t?' today':'');
+      var evName = '';
+      if (dayEvs.length){
+        var hasBirth = dayEvs.some(function(x){ return x.e.kind === 'birth'; });
+        ccls += hasBirth ? ' has-birth' : ' has-mem';
+        evName = dayEvs.map(function(x){ return (x.e.kind==='birth'?'🎂':'🕯') + shortName(x.e); }).join(' ');
+      }
+      cells += '<div class="' + ccls + '" data-u="' + u + '">' +
+        '<span class="d">' + d + '</span>' +
+        '<span class="lunar">' + (lu ? (lu.leap?'윤':'') + lu.m + '.' + lu.d : '') + '</span>' +
+        (evName ? '<span class="evname">' + esc(evName) + '</span>' : '') +
+      '</div>';
+    }
+    var total = startWd + nd;
+    var tail = (7 - (total % 7)) % 7;
+    for (var k=0; k<tail; k++) cells += '<div class="cell blank"></div>';
+
+    html += '<section class="month" data-month="' + m + '">' +
+      '<h3>' + m + '월' + (mEvs.length ? ' <span class="cnt">일정 ' + mEvs.length + '개</span>' : '') + '</h3>' +
+      '<div class="wk"><div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div></div>' +
+      '<div class="grid">' + cells + '</div>' +
+      (mEvs.length ? '<ul class="m-events">' + mEvs.map(function(x){
+          var ai = ageInfo(x.e, x.o);
+          return '<li><button type="button" data-act="edit" data-id="' + esc(x.e.id) + '">' +
+            '<span class="me-date">' + fromU(x.o.u).d + '일(' + WD[wdOf(x.o.u)] + ')</span>' +
+            (x.e.kind==='birth' ? '🎂 ' : '🕯 ') + esc(x.e.name) + ' ' + (x.e.kind==='birth' ? '생신' : '기일') +
+            (ai && ai.tag ? ' · ' + ai.tag : '') + (ai ? ' · 만 ' + ai.man + '세' : '') +
+            (x.e.sample ? ' <span class="tag tag-sample">예시</span>' : '') + '</button></li>';
+        }).join('') + '</ul>' : '') +
+    '</section>';
+  }
+  document.getElementById('calendarMonths').innerHTML = html;
+}
+
+/* ---------------- 렌더: 가족 목록 ---------------- */
+function renderFamily(){
+  var list = document.getElementById('familyList');
+  var empty = document.getElementById('familyEmpty');
+  document.getElementById('familyCount').textContent = entries.length ? '(' + entries.length + '명)' : '';
+  if (!entries.length){ list.innerHTML=''; empty.hidden=false; return; }
+  empty.hidden = true;
+  var sorted = entries.slice().sort(function(a,b){
+    if (a.kind !== b.kind) return a.kind === 'birth' ? -1 : 1;
+    return a.month - b.month || a.day - b.day || a.name.localeCompare(b.name);
+  });
+  var nowY = new Date().getFullYear();
+  var html = '';
+  sorted.forEach(function(e){
+    var tags = '';
+    if (e.sample) tags += '<span class="tag tag-sample">예시</span>';
+    if (e.kind === 'memorial') tags += '<span class="tag">기일</span>';
+    tags += '<span class="tag ' + (e.cal === 'lunar' ? 'tag-lunar' : 'tag-solar') + '">' + (e.cal === 'lunar' ? '음력' : '양력') + '</span>';
+    var line = (e.cal === 'lunar' ? '음력 ' : '양력 ') + e.month + '월 ' + e.day + '일';
+    if (e.year) line += ' · ' + e.year + '년생';
+    if (e.year && e.kind === 'birth' && nowY >= e.year) line += ' (만 ' + (nowY - e.year) + '세)';
+    html += '<article class="fam-card" data-id="' + esc(e.id) + '">' +
+      '<h3>' + (e.kind === 'birth' ? '🎂 ' : '🕯 ') + esc(e.name) + ' ' + (e.kind === 'birth' ? '생신' : '기일') + tags + '</h3>' +
+      '<p class="f-line">' + line + '</p>' +
+      (e.memo ? '<p class="f-memo">📝 ' + esc(e.memo) + '</p>' : '') +
+      '<div class="fam-actions">' +
+        '<button class="btn btn-mid" type="button" data-act="edit" data-id="' + esc(e.id) + '">✏️ 수정</button>' +
+        '<button class="btn btn-mid btn-danger" type="button" data-act="del" data-id="' + esc(e.id) + '">🗑 삭제</button>' +
+      '</div></article>';
+  });
+  list.innerHTML = html;
+}
+
+function renderBanners(){
+  var samples = entries.filter(function(e){ return e.sample; }).length;
+  var sb = document.getElementById('sampleBanner');
+  sb.hidden = samples === 0;
+  document.getElementById('sampleCount').textContent = String(samples);
+  document.getElementById('storageWarn').hidden = storageOK;
+}
+
+function render(){
+  renderBanners();
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-tab') === state.tab ? 'true' : 'false');
+  });
+  document.getElementById('viewUpcoming').hidden = state.tab !== 'upcoming';
+  document.getElementById('viewCalendar').hidden = state.tab !== 'calendar';
+  document.getElementById('viewFamily').hidden = state.tab !== 'family';
+  document.getElementById('viewTools').hidden = state.tab !== 'tools';
+  renderUpcoming();
+  renderFamily();
+  if (state.tab === 'calendar') renderCalendar();
+}
+
+function switchTab(tab){
+  state.tab = tab;
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ---------------- 모달 ---------------- */
+var modalPrevFocus = null;
+
+function buildMonthOptions(){
+  var sel = document.getElementById('fMonth');
+  sel.innerHTML = '<option value="">월 고르기</option>';
+  for (var m=1; m<=12; m++) sel.innerHTML += '<option value="' + m + '">' + m + '월</option>';
+}
+function refreshDayOptions(keep){
+  var sel = document.getElementById('fDay');
+  var m = parseInt(form.month, 10) || 0;
+  var maxd;
+  if (form.cal === 'lunar') maxd = 30;
+  else maxd = m ? daysInSolarMonthMax(m) : 31;
+  var cur = keep ? String(form.day || '') : '';
+  var html = '<option value="">일 고르기</option>';
+  for (var d=1; d<=maxd; d++) html += '<option value="' + d + '">' + d + '일</option>';
+  sel.innerHTML = html;
+  if (cur && parseInt(cur,10) <= maxd) sel.value = cur;
+  else if (cur) { sel.value = ''; form.day = ''; }
+}
+function setSeg(id, v){
+  document.querySelectorAll('#' + id + ' .seg-btn').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false');
+  });
+}
+function getYearVal(){
+  var v = parseInt(form.year, 10);
+  return (v >= 1900 && v <= 2026) ? v : null;
+}
+function updatePreview(){
+  var box = document.getElementById('fPreview');
+  var month = parseInt(form.month, 10), day = parseInt(form.day, 10);
+  if (!month || !day){
+    box.className = 'preview dim';
+    box.textContent = '월과 일을 고르면 양력 날짜를 바로 알려드려요.';
+    return;
+  }
+  var tmp = { kind:form.kind, cal:form.cal, year:getYearVal(), month:month, day:day };
+  var t = todayU();
+  var occs = computeOccurrences(tmp).filter(function(o){ return o.u >= t; });
+  if (!occs.length){ box.className = 'preview dim'; box.textContent = '이 날짜로는 앞으로 날짜를 찾을 수 없어요. 월·일을 다시 확인해 주세요.'; return; }
+  var o = occs[0];
+  var s = '→ 다음 양력: ' + fmtFull(o.u);
+  var ai = ageInfo(tmp, o);
+  if (ai){ s += ' · 만 ' + ai.man + '세'; if (ai.tag) s += ' · ' + ai.tag + ' 🎉'; }
+  if (o.note) s += ' ※ ' + o.note;
+  box.className = 'preview';
+  box.textContent = s;
+}
+function showFormErr(msg){
+  var el = document.getElementById('formErr');
+  if (!msg){ el.hidden = true; el.textContent = ''; return; }
+  el.textContent = msg; el.hidden = false;
+}
+
+function snapshotForm(){
+  return [form.name, form.kind, form.cal, form.month, form.day, form.year, form.memo].join('|');
+}
+var initialSnap = '';
+
+function openModal(entry){
+  modalPrevFocus = document.activeElement;
+  showFormErr('');
+  if (entry){
+    form = { id:entry.id, kind:entry.kind, cal:entry.cal, month:String(entry.month), day:String(entry.day),
+      year: entry.year ? String(entry.year) : '', memo:entry.memo || '', name:entry.name, dirty:false };
+    document.getElementById('modalTitle').textContent = '가족 고치기';
+    document.getElementById('btnDelete').hidden = false;
+  } else {
+    form = { id:null, kind:'birth', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
+    document.getElementById('modalTitle').textContent = '가족 추가하기';
+    document.getElementById('btnDelete').hidden = true;
+  }
+  document.getElementById('fName').value = form.name;
+  document.getElementById('fYear').value = form.year;
+  document.getElementById('fMemo').value = form.memo;
+  document.getElementById('fMonth').value = form.month;
+  setSeg('segKind', form.kind);
+  setSeg('segCal', form.cal);
+  refreshDayOptions(false);
+  if (form.day){ document.getElementById('fDay').value = form.day; }
+  initialSnap = snapshotForm();
+  updatePreview();
+  document.getElementById('modalBackdrop').hidden = false;
+  document.body.classList.add('modal-open');
+  document.querySelector('.modal').scrollTop = 0;
+}
+
+function closeModal(){
+  document.getElementById('modalBackdrop').hidden = true;
+  document.body.classList.remove('modal-open');
+  form.dirty = false;
+  if (modalPrevFocus && modalPrevFocus.focus) { try { modalPrevFocus.focus(); } catch(e){} }
+}
+
+function attemptCloseModal(){
+  if (document.getElementById('modalBackdrop').hidden) return;
+  if (snapshotForm() !== initialSnap){
+    openConfirm({
+      title: '아직 저장하지 않았어요',
+      message: '적은 내용을 어떻게 할까요?',
+      buttons: [
+        { label:'저장하고 닫기', cls:'btn-primary', onClick: function(){ closeConfirm(); saveForm(); } },
+        { label:'저장 안 하고 닫기', cls:'btn-ghost', onClick: function(){ closeConfirm(); closeModal(); } },
+        { label:'계속 쓰기', cls:'btn-ghost', onClick: function(){ closeConfirm(); } }
+      ]
+    });
+  } else {
+    closeModal();
+  }
+}
+
+function saveForm(){
+  showFormErr('');
+  var name = document.getElementById('fName').value.trim();
+  if (!name){ showFormErr('이름(또는 호칭)을 적어 주세요.'); var n=document.getElementById('fName'); n.focus(); return; }
+  var month = parseInt(document.getElementById('fMonth').value, 10);
+  var day = parseInt(document.getElementById('fDay').value, 10);
+  if (!month || !day){ showFormErr('몇 월 며칠인지 골라 주세요.'); document.getElementById('fMonth').focus(); return; }
+  var yearRaw = document.getElementById('fYear').value.trim();
+  var year = null;
+  if (yearRaw !== ''){
+    var yv = parseInt(yearRaw, 10);
+    if (!(yv >= 1900 && yv <= 2026)){ showFormErr('출생연도는 1900~2026 사이 숫자로 적어 주세요. 모르면 비워 두세요.'); document.getElementById('fYear').focus(); return; }
+    year = yv;
+  }
+  if (form.cal === 'solar' && day > daysInSolarMonthMax(month)){
+    showFormErr('양력 ' + month + '월에는 ' + day + '일이 없어요.'); return;
+  }
+  var memo = document.getElementById('fMemo').value.trim().slice(0, 200);
+
+  if (form.id){
+    for (var i=0;i<entries.length;i++){
+      if (entries[i].id === form.id){
+        entries[i] = { id:form.id, name:name, kind:form.kind, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false };
+        break;
+      }
+    }
+  } else {
+    entries.push({ id:genId(), name:name, kind:form.kind, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false });
+  }
+  persist();
+  closeModal();
+  render();
+  toast('저장했어요 ✅');
+}
+
+function requestDelete(entry){
+  openConfirm({
+    title: '정말 지울까요?',
+    message: "'" + entry.name + "' " + kindWord(entry) + '을(를) 목록에서 지워요. 되돌릴 수 없어요.',
+    buttons: [
+      { label:'지우기', cls:'btn-danger', onClick: function(){ closeConfirm(); doDelete(entry.id); } },
+      { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
+    ]
+  });
+}
+function doDelete(id){
+  var idx = -1;
+  for (var i=0;i<entries.length;i++) if (entries[i].id === id) idx = i;
+  if (idx < 0) return;
+  entries.splice(idx, 1);
+  persist();
+  if (document.getElementById('modalBackdrop').hidden === false && form.id === id) closeModal();
+  render();
+  toast('지웠어요');
+}
+
+/* ---------------- ICS (캘린더 파일) ---------------- */
+function icsEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+}
+function foldICS(line){
+  var out = [], cur = '', curBytes = 0;
+  for (var i=0;i<line.length;i++){
+    var ch = line.charAt(i);
+    var code = line.charCodeAt(i);
+    var bytes;
+    if (code >= 0xD800 && code <= 0xDBFF && i+1 < line.length){ ch += line.charAt(i+1); i++; bytes = 4; }
+    else if (code < 0x80) bytes = 1;
+    else if (code < 0x800) bytes = 2;
+    else bytes = 3;
+    if (curBytes + bytes > 75){ out.push(cur); cur = ' ' + ch; curBytes = 1 + bytes; }
+    else { cur += ch; curBytes += bytes; }
+  }
+  out.push(cur);
+  return out.join('\r\n');
+}
+function icsSummary(e, o){
+  var nm = shortName(e);
+  if (e.kind === 'birth'){
+    var ai = ageInfo(e, o);
+    return '🎂 ' + nm + ' 생신' + (ai && ai.tag ? ' · ' + ai.tag : '');
+  }
+  return '🕯 ' + nm + ' 기일';
+}
+function icsDescription(e, o){
+  var d = fromU(o.u);
+  var lines = [];
+  if (e.cal === 'lunar') lines.push('음력 ' + e.month + '월 ' + e.day + '일 → 양력 ' + d.y + '년 ' + d.m + '월 ' + d.d + '일 (' + WD[wdOf(o.u)] + ')');
+  else lines.push('양력 ' + e.month + '월 ' + e.day + '일 (' + WD[wdOf(o.u)] + ')');
+  var ai = ageInfo(e, o);
+  if (ai) lines.push('만 ' + ai.man + '세' + (ai.tag ? ' · ' + ai.tag : ''));
+  if (e.year && e.kind === 'birth') lines.push('출생 ' + e.year + '년');
+  if (o.note) lines.push('※ ' + o.note);
+  if (e.memo) lines.push('메모: ' + e.memo);
+  lines.push('가족 음력 생일·기일 플래너에서 만든 일정이에요.');
+  return lines.join('\n');
+}
+function buildICS(){
+  var t = todayU();
+  var active = entries.filter(function(e){ return !e.sample; });
+  var now = new Date();
+  var dtstamp = now.getUTCFullYear() + pad2(now.getUTCMonth()+1) + pad2(now.getUTCDate()) + 'T' +
+                pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//HGC Easy Life//Family Lunar Planner 1.0//KO',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:가족 생일·기일'
+  ];
+  var count = 0, firstU = null, lastU = null;
+  active.forEach(function(e){
+    var occs = computeOccurrences(e).filter(function(o){ return o.u >= t; }).sort(function(a,b){ return a.u-b.u; });
+    occs.forEach(function(o){
+      var nextU = o.u + DAY;
+      var nm = shortName(e);
+      lines.push('BEGIN:VEVENT');
+      lines.push(foldICS('UID:flp-' + e.id + '-' + ymdStr(o.u) + '@family-lunar-planner'));
+      lines.push('DTSTAMP:' + dtstamp);
+      lines.push('DTSTART;VALUE=DATE:' + ymdStr(o.u));
+      lines.push('DTEND;VALUE=DATE:' + ymdStr(nextU));
+      lines.push(foldICS('SUMMARY:' + icsEsc(icsSummary(e, o))));
+      lines.push(foldICS('DESCRIPTION:' + icsEsc(icsDescription(e, o))));
+      lines.push('TRANSP:TRANSPARENT');
+      lines.push('CATEGORIES:가족');
+      lines.push('BEGIN:VALARM');
+      lines.push('ACTION:DISPLAY');
+      lines.push(foldICS('DESCRIPTION:' + icsEsc('내일은 ' + nm + (e.kind === 'birth' ? ' 생신이에요' : ' 기일이에요'))));
+      lines.push('TRIGGER:-PT15H');
+      lines.push('END:VALARM');
+      lines.push('END:VEVENT');
+      count++; if (firstU === null || o.u < firstU) firstU = o.u; if (lastU === null || o.u > lastU) lastU = o.u;
+    });
+  });
+  lines.push('END:VCALENDAR');
+  return { text: lines.join('\r\n') + '\r\n', count: count, firstU: firstU, lastU: lastU };
+}
+
+function downloadText(filename, text, mime){
+  try {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 5000);
+    return true;
+  } catch(err){ return false; }
+}
+
+function onIcs(){
+  var samples = entries.filter(function(e){ return e.sample; }).length;
+  var real = entries.filter(function(e){ return !e.sample; });
+  if (!real.length){ toast('먼저 가족을 추가해 주세요. (예시는 캘린더에 넣지 않아요)'); return; }
+  var out = buildICS();
+  if (!out.count){ toast('넣을 날짜가 없어요. 날짜를 확인해 주세요.'); return; }
+  var ok = downloadText('가족_음력생일_기일.ics', out.text, 'text/calendar;charset=utf-8');
+  var st = document.getElementById('icsStatus');
+  st.hidden = false;
+  if (ok){
+    st.innerHTML = '✅ <b>캘린더 파일을 만들었어요 — 일정 ' + out.count + '개</b> (' + fmtFull(out.firstU).replace(/ \(.\)$/,'') + ' ~ ' + fmtFull(out.lastU).replace(/ \(.\)$/,'') + ')<br>' +
+      '받은 <b>.ics 파일을 눌러 [모두 추가]</b>를 누르면 끝!' + (samples ? ' (예시 ' + samples + '건은 뺐어요)' : '');
+    toast('캘린더 파일(.ics)을 만들었어요 ✅');
+  } else {
+    st.innerHTML = '⚠️ 파일 내려받기가 막혔어요. Chrome(크롬)이나 삼성 인터넷에서 다시 해 주세요.';
+    toast('파일을 만들지 못했어요');
+  }
+}
+
+/* ---------------- 백업 ---------------- */
+function backupText(){
+  return JSON.stringify({ app:'family-lunar-planner', v:1, exportedAt:new Date().toISOString(), entries:entries }, null, 2);
+}
+function onMakeBackup(){
+  if (!entries.length){ toast('백업할 가족이 없어요'); return; }
+  var ta = document.getElementById('backupOut');
+  ta.value = backupText();
+  toast('백업 글자를 만들었어요. [복사하기]를 누르세요');
+}
+function onCopyBackup(){
+  var ta = document.getElementById('backupOut');
+  if (!ta.value.trim()){ toast('먼저 [① 백업 글자 만들기]를 눌러 주세요'); return; }
+  var done = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){ toast('복사했어요 ✅ 카톡 [나에게 보내기]에 붙여넣어 두세요'); },
+        function(){ fallbackCopy(ta); });
+      return;
+    }
+  } catch(e){}
+  fallbackCopy(ta);
+}
+function fallbackCopy(ta){
+  try {
+    ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = document.execCommand && document.execCommand('copy');
+    if (ok) toast('복사했어요 ✅ 카톡 [나에게 보내기]에 붙여넣어 두세요');
+    else toast('위 글자를 길게 눌러 [복사]를 눌러 주세요', 4000);
+  } catch(e){ toast('위 글자를 길게 눌러 [복사]를 눌러 주세요', 4000); }
+}
+function parseBackup(str){
+  if (!str || !str.trim()) return { error:'붙여넣은 글이 비어 있어요.' };
+  var obj;
+  try { obj = JSON.parse(str); } catch(err){ return { error:'백업 글이 아니에요. 복사한 글자를 그대로 붙여넣어 주세요.' }; }
+  var arr = obj && Array.isArray(obj.entries) ? obj.entries : (Array.isArray(obj) ? obj : null);
+  if (!arr) return { error:'백업 글자에서 가족 목록을 찾지 못했어요.' };
+  var out = [];
+  for (var i=0;i<arr.length;i++){ var s = sanitize(arr[i]); if (s){ s.sample = false; s.id = genId() + '-' + i; out.push(s); } }
+  if (!out.length) return { error:'불러올 가족이 없어요.' };
+  return { entries: out };
+}
+function applyBackupIn(){
+  var res = parseBackup(document.getElementById('backupIn').value);
+  if (res.error){ toast(res.error, 3600); return; }
+  openConfirm({
+    title: '불러올까요?',
+    message: '지금 목록(' + entries.length + '건)이 백업의 ' + res.entries.length + '건으로 바뀌어요.',
+    buttons: [
+      { label:'이 내용으로 불러오기', cls:'btn-primary', onClick: function(){ closeConfirm(); entries = res.entries; persist(); render(); document.getElementById('backupIn').value=''; toast('불러왔어요 ✅ ' + entries.length + '건'); } },
+      { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
+    ]
+  });
+}
+function onBackupFileChosen(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){ document.getElementById('backupIn').value = String(reader.result || ''); applyBackupIn(); };
+  reader.onerror = function(){ toast('파일을 읽지 못했어요'); };
+  reader.readAsText(f);
+  ev.target.value = '';
+}
+
+/* ---------------- 인쇄 ---------------- */
+function buildPrintSheet(){
+  var t = todayU();
+  var html = '<h1>우리 가족 음력 생일·기일</h1>' +
+    '<p class="pmeta">인쇄일 ' + fmtFull(t) + ' · 가족 음력 생일·기일 플래너 (2026~2035년 평달 기준)</p>';
+
+  var act = entries.slice().sort(function(a,b){
+    return a.kind.localeCompare(b.kind) || a.month - b.month || a.day - b.day;
+  });
+  if (!act.length){
+    html += '<p>아직 가족이 없어요.</p>';
+    document.getElementById('printSheet').innerHTML = html;
+    return;
+  }
+
+  /* 1) 가족 목록 */
+  html += '<h2>1. 가족 목록</h2><table><thead><tr><th>이름</th><th>구분</th><th>날짜</th><th>출생연도</th><th>메모</th></tr></thead><tbody>';
+  act.forEach(function(e){
+    html += '<tr><td>' + esc(e.name) + '</td><td class="c">' + (e.kind === 'birth' ? '생일' : '기일') + '</td><td class="c">' +
+      (e.cal === 'lunar' ? '음력 ' : '양력 ') + e.month + '.' + e.day + '</td><td class="c">' + (e.year ? e.year : '—') + '</td><td>' + esc(e.memo || '') + '</td></tr>';
+  });
+  html += '</tbody></table>';
+
+  /* 2) 다가오는 날 */
+  var items = [];
+  act.forEach(function(e){ var nx = nextOccurrences(e, 1); if (nx.length) items.push({e:e, o:nx[0]}); });
+  items.sort(function(a,b){ return a.o.u - b.o.u; });
+  html += '<h2>2. 다가오는 생일·기일</h2><ul class="plist">';
+  items.forEach(function(it){
+    var diff = Math.round((it.o.u - t)/DAY);
+    var dd = diff === 0 ? '오늘' : (diff === 1 ? '내일' : 'D-' + diff);
+    var ai = ageInfo(it.e, it.o);
+    html += '<li><b>' + dd + '</b> · ' + fmtFull(it.o.u) + ' — ' + esc(it.e.name) + ' ' + (it.e.kind === 'birth' ? '생신' : '기일') +
+      (ai && ai.tag ? ' (' + ai.tag + ')' : '') + '</li>';
+  });
+  html += '</ul>';
+
+  /* 3) 연도별 날짜표 */
+  html += '<h2>3. 연도별 날짜표 (양력 · 2026~2035년)</h2><table><thead><tr><th>이름</th>';
+  for (var y=RANGE_START; y<=RANGE_END; y++) html += '<th class="c">' + y + '</th>';
+  html += '</tr></thead><tbody>';
+  act.forEach(function(e){
+    var occs = computeOccurrences(e);
+    html += '<tr><td>' + esc(e.name) + '</td>';
+    for (var yy=RANGE_START; yy<=RANGE_END; yy++){
+      var hit = null;
+      for (var i=0;i<occs.length;i++) if (occs[i].solarYear === yy){ hit = occs[i]; break; }
+      html += '<td class="c">' + (hit ? fromU(hit.u).m + '.' + fromU(hit.u).d : '—') + '</td>';
+    }
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  html += '<p class="small">※ 음력 11~12월 생일은 양력으로 바뀌면 이듬해 1~2월에 들어가요. 윤달은 평달 기준이에요.<br>※ 음력→양력: 한국천문연구원 음양력 기준 (korean-lunar-calendar, MIT License, Copyright © 2018-2026 Jinil Lee)<br>※ 가족 음력 생일·기일 플래너 · 행복결 쉬운생활 · 개인 사용 무료, 파일 재판매·재배포 금지</p>';
+  document.getElementById('printSheet').innerHTML = html;
+}
+function onPrint(){
+  buildPrintSheet();
+  window.print();
+}
+
+/* ---------------- 이벤트 연결 ---------------- */
+function findEntry(id){
+  for (var i=0;i<entries.length;i++) if (entries[i].id === id) return entries[i];
+  return null;
+}
+
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if (!t || !t.closest) return;
+
+  /* 탭 */
+  var tab = t.closest('.tab');
+  if (tab){ switchTab(tab.getAttribute('data-tab')); return; }
+
+  /* 연도 칩 */
+  var chip = t.closest('#yearChips .chip');
+  if (chip){ state.calYear = parseInt(chip.getAttribute('data-year'), 10); renderCalendar(); return; }
+
+  /* data-act */
+  var actEl = t.closest('[data-act]');
+  if (actEl){
+    var act = actEl.getAttribute('data-act');
+    if (act === 'open-add'){ openModal(null); return; }
+    var id = actEl.getAttribute('data-id');
+    var e = id ? findEntry(id) : null;
+    if (act === 'edit' && e){ openModal(e); return; }
+    if (act === 'del' && e){ requestDelete(e); return; }
+  }
+
+  /* 확인 상자 버튼 */
+  var ci = t.closest('#confirmBtns [data-ci]');
+  if (ci){
+    var idx = parseInt(ci.getAttribute('data-ci'), 10);
+    var b = confirmButtons[idx];
+    if (b && b.onClick) b.onClick();
+    return;
+  }
+  if (t.id === 'confirmBackdrop'){ closeConfirm(); return; }
+
+  /* 모달 바깥(배경) 누르면 닫기 */
+  if (t.id === 'modalBackdrop'){ attemptCloseModal(); return; }
+
+  /* 구분 / 달력 토글 */
+  var segBtn = t.closest('.seg-btn');
+  if (segBtn){
+    var parentId = segBtn.parentNode.id;
+    var v = segBtn.getAttribute('data-v');
+    if (parentId === 'segKind'){ form.kind = v; setSeg('segKind', v); }
+    if (parentId === 'segCal'){ form.cal = v; setSeg('segCal', v); refreshDayOptions(true); }
+    updatePreview();
+    return;
+  }
+});
+
+document.getElementById('btnAdd').addEventListener('click', function(){ openModal(null); });
+document.getElementById('modalClose').addEventListener('click', attemptCloseModal);
+document.getElementById('btnCancel').addEventListener('click', attemptCloseModal);
+document.getElementById('btnDelete').addEventListener('click', function(){
+  var e = form.id ? findEntry(form.id) : null;
+  if (e) requestDelete(e);
+});
+document.getElementById('btnKbClose').addEventListener('click', function(){
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+});
+document.getElementById('familyForm').addEventListener('submit', function(ev){ ev.preventDefault(); saveForm(); });
+
+document.getElementById('fName').addEventListener('input', function(){ form.name = this.value; form.dirty = true; });
+document.getElementById('fYear').addEventListener('input', function(){ form.year = this.value.replace(/[^0-9]/g,''); if (this.value !== form.year) this.value = form.year; updatePreview(); });
+document.getElementById('fMemo').addEventListener('input', function(){ form.memo = this.value; });
+document.getElementById('fMonth').addEventListener('change', function(){ form.month = this.value; refreshDayOptions(true); updatePreview(); });
+document.getElementById('fDay').addEventListener('change', function(){ form.day = this.value; updatePreview(); });
+
+/* 입력칸에서 Enter → 키보드 닫기(blur), 폼이 깜빡 제출되지 않게 */
+document.querySelectorAll('#familyForm input, #familyForm textarea').forEach(function(el){
+  el.addEventListener('keydown', function(ev){
+    if (ev.key === 'Enter' && (el.tagName !== 'TEXTAREA' || ev.ctrlKey || ev.metaKey)){ ev.preventDefault(); el.blur(); }
+  });
+  el.addEventListener('focus', function(){
+    setTimeout(function(){ try { el.scrollIntoView({ block:'center', behavior:'smooth' }); } catch(e){} }, 250);
+  });
+});
+
+document.getElementById('btnClearSamples').addEventListener('click', function(){
+  openConfirm({
+    title: '예시를 지울까요?',
+    message: '예시(가짜 가족) 2건만 지워요. 내가 넣은 가족은 그대로 남아요.',
+    buttons: [
+      { label:'예시 지우기', cls:'btn-primary', onClick: function(){ closeConfirm(); entries = entries.filter(function(e){ return !e.sample; }); persist(); render(); toast('예시를 지웠어요'); } },
+      { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
+    ]
+  });
+});
+
+document.getElementById('btnHideStandaloneTip').addEventListener('click', function(){
+  document.getElementById('standaloneTip').hidden = true;
+  try { window.localStorage.setItem(TIP_KEY, '1'); } catch(e){}
+});
+
+document.getElementById('btnIcs').addEventListener('click', onIcs);
+document.getElementById('btnMakeBackup').addEventListener('click', onMakeBackup);
+document.getElementById('btnCopyBackup').addEventListener('click', onCopyBackup);
+document.getElementById('btnSaveBackupFile').addEventListener('click', function(){
+  if (!entries.length){ toast('저장할 가족이 없어요'); return; }
+  var ok = downloadText('가족생일_백업.txt', backupText(), 'text/plain;charset=utf-8');
+  toast(ok ? '백업 파일을 저장했어요 ✅' : '저장이 막혔어요. [복사하기]를 써 주세요');
+});
+document.getElementById('btnLoadBackup').addEventListener('click', applyBackupIn);
+document.getElementById('btnPickBackupFile').addEventListener('click', function(){ document.getElementById('fileBackup').click(); });
+document.getElementById('fileBackup').addEventListener('change', onBackupFileChosen);
+document.getElementById('btnPrint').addEventListener('click', onPrint);
+document.getElementById('btnClearAll').addEventListener('click', function(){
+  if (!entries.length){ toast('이미 비어 있어요'); return; }
+  openConfirm({
+    title: '모두 지울까요?',
+    message: '이 폰에 저장된 가족 ' + entries.length + '건을 전부 지워요. 되돌릴 수 없어요.',
+    buttons: [
+      { label:'모두 지우기', cls:'btn-danger', onClick: function(){ closeConfirm(); entries = []; persist(); render(); toast('모두 지웠어요'); } },
+      { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
+    ]
+  });
+});
+
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape'){
+    if (!document.getElementById('confirmBackdrop').hidden){ closeConfirm(); return; }
+    if (!document.getElementById('modalBackdrop').hidden){ attemptCloseModal(); }
+  }
+});
+
+/* 다른 탭에서 바뀐 내용 반영 */
+window.addEventListener('storage', function(ev){
+  if (ev.key !== STORE_KEY) return;
+  var loaded = loadStore();
+  if (loaded){ entries = loaded; render(); }
+});
+
+/* ---------------- 시작 ---------------- */
+function init(){
+  document.getElementById('noJsNotice').style.display = 'none';
+  document.getElementById('app').hidden = false;
+  buildMonthOptions();
+  refreshDayOptions(false);
+
+  storageOK = testStorage();
+  if (storageOK){
+    var loaded = loadStore();
+    if (loaded === null){ entries = sampleEntries(); persist(); }
+    else entries = loaded;
+  } else {
+    entries = sampleEntries();
+  }
+  if (IS_IOS && isStandalone() && storageOK){
+    var tipHidden = false;
+    try { tipHidden = window.localStorage.getItem(TIP_KEY) === '1'; } catch(e){}
+    document.getElementById('standaloneTip').hidden = tipHidden;
+  }
+  render();
+}
+
+init();
+})();
+</script>
+</body>
+</html>
