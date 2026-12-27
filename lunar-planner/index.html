@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#FFF7EA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -70,6 +73,12 @@ ul{margin:0;padding:0;list-style:none}
 .topbar{display:flex;flex-direction:column;gap:10px;padding:4px 0 8px}
 .topbar h1{font-size:1.42rem;line-height:1.25;letter-spacing:-.02em}
 .topbar .sub{color:var(--muted);font-size:.93rem;font-weight:600;margin-top:2px}
+.topbar .refresh-row{display:flex;justify-content:flex-end;width:100%}
+.btn-refresh{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:5px 13px;
+  border:2px solid var(--line-strong);border-radius:999px;background:#fff;color:var(--ink);
+  font-size:.82rem;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.btn-refresh:active{transform:translateY(1px)}
+.btn-refresh:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 
 .banner{border-radius:14px;padding:10px 12px;font-size:.95rem;font-weight:600;margin:8px 0;line-height:1.45}
 .banner-warn{background:var(--danger-soft);border:2px solid #E7A6A0;color:#7F1D1D}
@@ -97,16 +106,17 @@ ul{margin:0;padding:0;list-style:none}
 .ev-card.is-today{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
 .ev-top{display:flex;gap:8px;align-items:flex-start}
 .ev-left{flex:0 0 auto;width:88px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
-/* 사진 공란(빈 칸) · 썸네일 — D-day 배지 왼쪽 */
-.ev-photo{flex:0 0 auto;width:60px;height:60px;padding:0;border-radius:14px;border:2px dashed var(--line-strong);
-  background:#FBF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  color:var(--primary);font-weight:800;cursor:pointer;overflow:hidden;line-height:1.05;
+/* 사진 공란(빈 칸) · 썸네일 — 카드 오른쪽 끝, 이름·날짜 칸을 지키는 선에서 최대 크기 */
+.ev-photo{flex:0 0 auto;width:96px;height:120px;padding:0;border-radius:16px;border:2px dashed var(--line-strong);
+  background:#FBF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--primary);font-weight:800;cursor:pointer;overflow:hidden;line-height:1.05;align-self:flex-start;
   touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.ev-photo .ph-ico{font-size:1.05rem;line-height:1;font-weight:800}
-.ev-photo .ph-lab{font-size:.6rem;font-weight:800;color:var(--muted);letter-spacing:-.03em}
+.ev-photo .ph-ico{font-size:1.4rem;line-height:1;font-weight:800}
+.ev-photo .ph-lab{font-size:.7rem;font-weight:800;color:var(--muted);letter-spacing:-.03em}
 .ev-photo.has-photo{border-style:solid;border-color:var(--line-strong);background:#EFE6D8}
-.ev-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:12px}
+.ev-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:14px}
 .ev-photo:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+@media (max-width:380px){ .ev-photo{width:88px;height:110px} }
 .dday{width:100%;padding:9px 6px;border-radius:14px;text-align:center;color:#fff;
   background:var(--birth);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12}
 .ev-card.custom .dday{background:var(--green)}
@@ -288,7 +298,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
 @media (min-width:640px){
   .backdrop{align-items:center;padding:22px}
   .modal{border-radius:22px}
-  .topbar{flex-direction:row;align-items:center;justify-content:space-between}
+  .topbar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
   #btnAdd{width:auto;flex:0 0 auto}
   .topbar .title-wrap{flex:1}
   .months{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -321,6 +331,9 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
 <div id="app" hidden>
 
   <header class="topbar">
+    <div class="refresh-row">
+      <button type="button" id="btnRefresh" class="btn-refresh" onclick="forceRefreshApp()" aria-label="최신판으로 새로고침">🔄 최신판</button>
+    </div>
     <div class="title-wrap">
       <h1>챙김이 — 음력·양력 가족 플래너</h1>
       <p class="sub">내 폰에만 저장돼요 · 인터넷 필요 없어요</p>
@@ -1919,6 +1932,42 @@ function init(){
 }
 
 init();
+})();
+</script>
+<script>
+/* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
+   앱을 수정해 배포할 때는 이 APP_VER 값과 같은 폴더 version.json의 "ver"을
+   같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
+   · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
+   · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
+var APP_VER = '20261228-2';
+window.forceRefreshApp = function () {
+  location.replace(location.pathname + '?u=' + Date.now());
+};
+(function () {
+  var busy = false;
+  function checkAutoUpdate() {
+    if (busy) return;
+    busy = true;
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        busy = false;
+        if (!d || !d.ver || d.ver === APP_VER) return;
+        var flag = 'autoUpd_' + d.ver;
+        try {
+          if (sessionStorage.getItem(flag) === '1') return;
+          sessionStorage.setItem(flag, '1');
+        } catch (e) { return; }
+        location.replace(location.pathname + '?u=' + Date.now());
+      })
+      .catch(function () { busy = false; });
+  }
+  window.addEventListener('load', checkAutoUpdate);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkAutoUpdate();
+  });
+  if (document.readyState === 'complete') checkAutoUpdate();
 })();
 </script>
 </body>

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>혈압결</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="혈압결">
@@ -146,6 +149,34 @@
     font-weight: 700;
     white-space: nowrap;
   }
+  .hero-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 34px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / .45);
+    background: rgb(255 255 255 / .16);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .refresh-btn:active { background: rgb(255 255 255 / .30); }
+  .refresh-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -709,7 +740,10 @@
         <h1 class="hero-title">혈압결</h1>
         <p class="hero-sub">매일 아침·저녁 혈압과 운동을 가볍게 기록</p>
       </div>
-      <div class="dday" id="ddayLabel">기록은 이 기기에만 저장</div>
+      <div class="hero-tools">
+        <div class="dday" id="ddayLabel">기록은 이 기기에만 저장</div>
+        <button type="button" id="btnRefresh" class="refresh-btn" onclick="forceRefreshApp()" aria-label="최신판으로 새로고침">🔄 최신판</button>
+      </div>
     </div>
     <div class="hero-stats">
       <div class="hstat">
@@ -1850,6 +1884,42 @@
   dateInput.value = todayStr();
   syncForm();
   render();
+})();
+</script>
+<script>
+/* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
+   앱을 수정해 배포할 때는 이 APP_VER 값과 같은 폴더 version.json의 "ver"을
+   같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
+   · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
+   · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
+var APP_VER = '20261228-1';
+window.forceRefreshApp = function () {
+  location.replace(location.pathname + '?u=' + Date.now());
+};
+(function () {
+  var busy = false;
+  function checkAutoUpdate() {
+    if (busy) return;
+    busy = true;
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        busy = false;
+        if (!d || !d.ver || d.ver === APP_VER) return;
+        var flag = 'autoUpd_' + d.ver;
+        try {
+          if (sessionStorage.getItem(flag) === '1') return;
+          sessionStorage.setItem(flag, '1');
+        } catch (e) { return; }
+        location.replace(location.pathname + '?u=' + Date.now());
+      })
+      .catch(function () { busy = false; });
+  }
+  window.addEventListener('load', checkAutoUpdate);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkAutoUpdate();
+  });
+  if (document.readyState === 'complete') checkAutoUpdate();
 })();
 </script>
 </body>
