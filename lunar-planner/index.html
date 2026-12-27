@@ -1064,7 +1064,6 @@ function renderUpcoming(){
     if (e.year && e.kind === 'birth') src += ' · <span class="nowrap">' + e.year + '년생</span>';
     html += '<article class="' + cls + '" data-id="' + esc(e.id) + '">' +
       '<div class="ev-top">' +
-        photoButtonHtml(e) +
         '<div class="ev-left">' +
           '<div class="dday"><span class="dday-main">' + dd.main + '</span><span class="dday-sub">' + dd.sub + '</span></div>' +
           milestoneChips(e, t) +
@@ -1076,6 +1075,7 @@ function renderUpcoming(){
           (o.note ? '<p class="ev-note">※ ' + esc(o.note) + '</p>' : '') +
           (e.memo ? '<p class="ev-memo">📝 ' + esc(e.memo) + '</p>' : '') +
         '</div>' +
+        photoButtonHtml(e) +
       '</div>' +
       '<div class="ev-actions">' +
         '<button class="btn btn-mid" type="button" data-act="edit" data-id="' + esc(e.id) + '">✏️ 수정</button>' +
