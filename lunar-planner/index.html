@@ -95,8 +95,18 @@ ul{margin:0;padding:0;list-style:none}
 .cards{display:flex;flex-direction:column;gap:12px}
 .ev-card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:13px 13px 11px}
 .ev-card.is-today{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
-.ev-top{display:flex;gap:12px;align-items:flex-start}
-.ev-left{flex:0 0 auto;width:96px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.ev-top{display:flex;gap:8px;align-items:flex-start}
+.ev-left{flex:0 0 auto;width:88px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+/* 사진 공란(빈 칸) · 썸네일 — D-day 배지 왼쪽 */
+.ev-photo{flex:0 0 auto;width:60px;height:60px;padding:0;border-radius:14px;border:2px dashed var(--line-strong);
+  background:#FBF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  color:var(--primary);font-weight:800;cursor:pointer;overflow:hidden;line-height:1.05;
+  touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ev-photo .ph-ico{font-size:1.05rem;line-height:1;font-weight:800}
+.ev-photo .ph-lab{font-size:.6rem;font-weight:800;color:var(--muted);letter-spacing:-.03em}
+.ev-photo.has-photo{border-style:solid;border-color:var(--line-strong);background:#EFE6D8}
+.ev-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:12px}
+.ev-photo:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 .dday{width:100%;padding:9px 6px;border-radius:14px;text-align:center;color:#fff;
   background:var(--birth);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12}
 .ev-card.custom .dday{background:var(--green)}
@@ -109,8 +119,8 @@ ul{margin:0;padding:0;list-style:none}
 .dday .dday-main{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 .dday .dday-sub{font-size:.72rem;font-weight:700;opacity:.95;margin-top:2px}
 .ev-main{min-width:0;flex:1}
-.ev-title{font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
-.ev-date{font-size:1rem;font-weight:800;margin-top:3px;white-space:nowrap}
+.ev-title{font-size:1.14rem;font-weight:800;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.ev-date{font-size:.96rem;font-weight:800;margin-top:3px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .ev-src{font-size:.88rem;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.35}
 .nowrap{white-space:nowrap}
 .ev-note{font-size:.88rem;color:#92400E;font-weight:700;margin-top:3px}
@@ -175,6 +185,8 @@ details.howto li{margin:6px 0}
 
 /* ---------- 가족 목록 ---------- */
 .fam-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 13px}
+.fam-top{display:flex;gap:10px;align-items:flex-start}
+.fam-info{flex:1;min-width:0}
 .fam-card h3{font-size:1.1rem;font-weight:800;line-height:1.35}
 .fam-card .f-line{font-size:.96rem;font-weight:600;margin-top:3px}
 .fam-card .f-memo{font-size:.9rem;color:var(--muted);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -218,6 +230,19 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
 #segCal .seg-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .preview{background:var(--green-soft);border:2px solid #8FCBC2;border-radius:13px;padding:10px 12px;font-weight:800;font-size:1rem;line-height:1.45}
+/* 추가·수정 모달의 사진 미리보기 */
+.photo-row{display:flex;gap:12px;align-items:flex-start}
+.photo-box{flex:0 0 auto;width:88px;height:88px;padding:0;border-radius:16px;border:2px dashed var(--line-strong);
+  background:#FBF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--primary);font-weight:800;cursor:pointer;overflow:hidden;line-height:1.1;
+  touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.photo-box .ph-ico{font-size:1.45rem;line-height:1}
+.photo-box .ph-lab{font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.photo-box.has-photo{border-style:solid;border-color:var(--line-strong);background:#EFE6D8}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:14px}
+.photo-box:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.photo-btns{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.photo-btns .btn{width:100%}
 .preview.dim{background:#F3EFE8;border-color:var(--line-strong);color:var(--muted);font-weight:700}
 .err{color:var(--danger);font-weight:800;font-size:.95rem;margin-top:6px}
 .modal-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));
@@ -401,7 +426,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
 
     <div class="tool-card">
       <h3>💾 2. 백업 (카톡 '나에게 보내기' 용)</h3>
-      <p class="desc">폰을 바꾸거나 파일을 지울 때를 대비해 <b>글자로 복사</b>해 두세요. 카톡 <b>[나에게 보내기]</b>로 보내 두면 아주 안전해요.</p>
+      <p class="desc">폰을 바꾸거나 파일을 지울 때를 대비해 <b>글자로 복사</b>해 두세요. 카톡 <b>[나에게 보내기]</b>로 보내 두면 아주 안전해요. 넣어 둔 <b>사진</b>도 함께 들어가요.</p>
       <div class="tool-row">
         <button id="btnMakeBackup" class="btn btn-mid" type="button">① 백업 글자 만들기</button>
         <button id="btnCopyBackup" class="btn btn-mid" type="button">② 복사하기</button>
@@ -485,6 +510,21 @@ SOFTWARE.</pre>
       </div>
 
       <div class="field">
+        <span class="flabel">사진 <span style="font-weight:600;color:var(--muted)">(선택)</span></span>
+        <div class="photo-row">
+          <button id="fPhotoBtn" class="photo-box" type="button" aria-label="사진 추가">
+            <img id="fPhotoImg" alt="고른 사진 미리보기" draggable="false" hidden>
+            <span id="fPhotoEmpty" style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="ph-ico" aria-hidden="true">📷</span><span class="ph-lab">사진 추가</span></span>
+          </button>
+          <div class="photo-btns">
+            <button id="btnPickFormPhoto" class="btn btn-mid" type="button">📷 사진 고르기</button>
+            <button id="btnClearFormPhoto" class="btn btn-mid btn-danger" type="button" hidden>사진 지우기</button>
+          </div>
+        </div>
+        <p class="help">사진은 이 폰 안에만 저장돼요(어디로도 보내지 않아요). 정사각형으로 잘라 작게 줄여 저장해요.</p>
+      </div>
+
+      <div class="field">
         <span class="flabel">어떤 날인가요?</span>
         <div class="seg" id="segKind" style="grid-template-columns:repeat(3,1fr)">
           <button type="button" class="seg-btn" data-v="birth" aria-pressed="true" style="font-size:.95rem;padding:8px 4px">🎂 생일</button>
@@ -563,6 +603,9 @@ SOFTWARE.</pre>
     </form>
   </div>
 </div>
+
+<!-- ▼ 사진 고르기 (카드 공란·모달에서 함께 사용) -->
+<input id="photoFile" type="file" accept="image/*" hidden>
 
 <!-- ▼ 확인 상자 (alert/confirm 대체) -->
 <div id="confirmBackdrop" class="backdrop" hidden>
@@ -648,7 +691,7 @@ var entries = [];
 var myBirthYear = null;
 var storageOK = true;
 var state = { tab:'upcoming', calYear: Math.min(RANGE_END, Math.max(RANGE_START, new Date().getFullYear())) };
-var form = { id:null, kind:'birth', label:'auto', customTag:'', repeat:'yearly', onceYear:'', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
+var form = { id:null, kind:'birth', label:'auto', customTag:'', repeat:'yearly', onceYear:'', cal:'lunar', month:'', day:'', year:'', memo:'', name:'', photo:'', dirty:false };
 
 function genId(){ return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 
@@ -678,7 +721,7 @@ function sanitize(e){
   var onceYear = e.onceYear ? parseInt(e.onceYear,10) : null;
   if (onceYear && (onceYear < 2026 || onceYear > 2035)) onceYear = null;
   return { id: String(e.id || genId()), name:name, kind:kind, label:label, customTag:customTag, repeat:repeat, onceYear:onceYear, cal:cal, year:year, month:month, day:day,
-    memo: String(e.memo == null ? '' : e.memo).slice(0,200), sample: !!e.sample };
+    memo: String(e.memo == null ? '' : e.memo).slice(0,200), photo: cleanPhoto(e.photo), sample: !!e.sample };
 }
 function daysInSolarMonthMax(m){ return [31,29,31,30,31,30,31,31,30,31,30,31][m-1]; }
 
@@ -699,12 +742,14 @@ function loadStore(){
   } catch(err){ return null; }
 }
 function persist(){
-  if (!storageOK) return;
+  if (!storageOK) return false;
   try {
     window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, savedAt:new Date().toISOString(), myBirthYear:myBirthYear, entries:entries }));
+    return true;
   } catch(err){
     storageOK = false;
     document.getElementById('storageWarn').hidden = false;
+    return false;
   }
 }
 
@@ -825,6 +870,127 @@ function kindIcon(e){
 }
 function shortName(e){ return e.name.replace(/\s*(생신|생일|기일|제사)$/,'').trim() || e.name; }
 
+/* ---------------- 사진 (이 폰 안에만 저장 · 240×240 정사각 JPEG로 자동 축소) ---------------- */
+var PHOTO_SIDE = 240, PHOTO_QUALITY = 0.75;
+var PHOTO_MAX_SRC = 400000;                 /* data URL 최대 길이(약 300KB) — 불러오기 데이터 보호 */
+var PHOTO_MAX_FILE = 25 * 1024 * 1024;      /* 고를 수 있는 원본 파일 최대 크기 */
+var photoTarget = null;                     /* 'form' 또는 카드의 항목 id */
+
+function cleanPhoto(p){
+  if (typeof p !== 'string') return '';
+  if (p.length > PHOTO_MAX_SRC) return '';
+  if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)) return '';
+  return p;
+}
+
+function compressPhoto(file, cb){
+  if (!file){ cb('고른 사진 파일이 없어요.'); return; }
+  if (!/^image\//.test(file.type || '')){ cb('사진 파일(이미지)만 고를 수 있어요.'); return; }
+  if (file.size > PHOTO_MAX_FILE){ cb('사진 파일이 너무 커요(25MB 이하). 다른 사진으로 해 주세요.'); return; }
+  var url;
+  try { url = URL.createObjectURL(file); } catch(err){ cb('사진을 열지 못했어요.'); return; }
+  var img = new Image();
+  img.onload = function(){
+    try {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) throw new Error('empty');
+      var side = Math.min(w, h);
+      var sx = Math.floor((w - side)/2), sy = Math.floor((h - side)/2);
+      var c = document.createElement('canvas');
+      c.width = PHOTO_SIDE; c.height = PHOTO_SIDE;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, PHOTO_SIDE, PHOTO_SIDE);
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, PHOTO_SIDE, PHOTO_SIDE);
+      var out = c.toDataURL('image/jpeg', PHOTO_QUALITY);
+      if (url) URL.revokeObjectURL(url);
+      if (!cleanPhoto(out)) throw new Error('encode');
+      cb(null, out);
+    } catch(err){
+      if (url) URL.revokeObjectURL(url);
+      cb('사진을 줄이지 못했어요. 다른 사진으로 해 보세요.');
+    }
+  };
+  img.onerror = function(){ if (url) URL.revokeObjectURL(url); cb('사진을 읽지 못했어요. JPG·PNG 사진으로 해 보세요.'); };
+  img.src = url;
+}
+
+function photoButtonHtml(e){
+  var has = !!e.photo;
+  return '<button type="button" class="ev-photo' + (has ? ' has-photo' : '') + '" data-act="photo" data-id="' + esc(e.id) + '"' +
+    ' aria-label="' + esc(e.name) + ' 사진 ' + (has ? '바꾸기 (길게 누르면 지우기)' : '추가') + '"' +
+    ' title="' + (has ? '눌러서 사진 바꾸기 · 길게 누르면 지우기' : '눌러서 사진 넣기') + '">' +
+    (has ? '<img src="' + e.photo + '" alt="' + esc(e.name) + ' 사진" draggable="false">'
+         : '<span class="ph-ico" aria-hidden="true">📷</span><span class="ph-lab">사진</span>') +
+    '</button>';
+}
+
+function openPhotoPicker(target){
+  photoTarget = target;
+  var inp = document.getElementById('photoFile');
+  try { inp.value = ''; } catch(e){}
+  inp.click();
+}
+
+function setEntryPhoto(id, dataUrl){
+  var e = findEntry(id);
+  if (!e) return;
+  var prev = e.photo || '';
+  e.photo = cleanPhoto(dataUrl);
+  if (!persist()){
+    e.photo = prev;
+    storageOK = true;          /* 사진만 되돌리면 용량이 남으므로 저장을 한 번 더 시도 */
+    persist();
+    render();
+    toast('저장 공간이 부족해서 사진을 저장하지 못했어요', 3600);
+    return;
+  }
+  render();
+  toast(dataUrl ? '사진을 넣었어요 ✅' : '사진을 지웠어요');
+}
+
+function requestPhotoDelete(id){
+  var e = findEntry(id);
+  if (!e || !e.photo) return;
+  openConfirm({
+    title: '사진을 지울까요?',
+    message: "'" + e.name + "' 사진을 이 폰에서 지워요. 되돌릴 수 없어요.",
+    buttons: [
+      { label:'사진 지우기', cls:'btn-danger', onClick: function(){ closeConfirm(); setEntryPhoto(id, ''); } },
+      { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
+    ]
+  });
+}
+
+function updateFormPhotoUI(){
+  var has = !!form.photo;
+  var img = document.getElementById('fPhotoImg');
+  var empty = document.getElementById('fPhotoEmpty');
+  var rm = document.getElementById('btnClearFormPhoto');
+  var box = document.getElementById('fPhotoBtn');
+  if (has){ img.src = form.photo; img.hidden = false; empty.hidden = true; }
+  else { img.removeAttribute('src'); img.hidden = true; empty.hidden = false; }
+  rm.hidden = !has;
+  box.classList.toggle('has-photo', has);
+  box.setAttribute('aria-label', has ? '사진 바꾸기' : '사진 추가');
+}
+
+function onPhotoFileChosen(ev){
+  var f = ev.target.files && ev.target.files[0];
+  var target = photoTarget;
+  try { ev.target.value = ''; } catch(e){}
+  if (!f || !target) return;
+  compressPhoto(f, function(err, out){
+    if (err){ toast(err, 3600); return; }
+    if (target === 'form'){
+      form.photo = out;
+      updateFormPhotoUI();
+      toast('사진을 넣었어요. [저장하고 닫기]를 눌러 주세요');
+    } else {
+      setEntryPhoto(target, out);
+    }
+  });
+}
+
 /* ---------------- 토스트 / 확인 상자 ---------------- */
 var toastTimer = null;
 function toast(msg, ms){
@@ -898,6 +1064,7 @@ function renderUpcoming(){
     if (e.year && e.kind === 'birth') src += ' · <span class="nowrap">' + e.year + '년생</span>';
     html += '<article class="' + cls + '" data-id="' + esc(e.id) + '">' +
       '<div class="ev-top">' +
+        photoButtonHtml(e) +
         '<div class="ev-left">' +
           '<div class="dday"><span class="dday-main">' + dd.main + '</span><span class="dday-sub">' + dd.sub + '</span></div>' +
           milestoneChips(e, t) +
@@ -1016,9 +1183,11 @@ function renderFamily(){
     if (e.year) line += ' · ' + e.year + '년생';
     if (e.year && e.kind === 'birth' && nowY >= e.year) line += ' (만 ' + (nowY - e.year) + '세)';
     html += '<article class="fam-card" data-id="' + esc(e.id) + '">' +
-      '<h3>' + kindIcon(e) + esc(e.name) + (e.kind === 'custom' ? '' : ' ' + honorific(e)) + tags + '</h3>' +
-      '<p class="f-line">' + line + '</p>' +
-      (e.memo ? '<p class="f-memo">📝 ' + esc(e.memo) + '</p>' : '') +
+      '<div class="fam-top">' + photoButtonHtml(e) + '<div class="fam-info">' +
+        '<h3>' + kindIcon(e) + esc(e.name) + (e.kind === 'custom' ? '' : ' ' + honorific(e)) + tags + '</h3>' +
+        '<p class="f-line">' + line + '</p>' +
+        (e.memo ? '<p class="f-memo">📝 ' + esc(e.memo) + '</p>' : '') +
+      '</div></div>' +
       '<div class="fam-actions">' +
         '<button class="btn btn-mid" type="button" data-act="edit" data-id="' + esc(e.id) + '">✏️ 수정</button>' +
         '<button class="btn btn-mid btn-danger" type="button" data-act="del" data-id="' + esc(e.id) + '">🗑 삭제</button>' +
@@ -1112,7 +1281,7 @@ function showFormErr(msg){
 }
 
 function snapshotForm(){
-  return [form.name, form.kind, form.label, form.customTag, form.repeat, form.onceYear, form.cal, form.month, form.day, form.year, form.memo].join('|');
+  return [form.name, form.kind, form.label, form.customTag, form.repeat, form.onceYear, form.cal, form.month, form.day, form.year, form.memo, form.photo ? 'p' + form.photo.length + form.photo.slice(-16) : ''].join('|');
 }
 var initialSnap = '';
 
@@ -1130,12 +1299,12 @@ function openModal(entry){
     form = { id:entry.id, kind:entry.kind, label:entry.label || 'auto', customTag:entry.customTag || '',
       repeat:entry.repeat || 'yearly', onceYear:entry.onceYear ? String(entry.onceYear) : String(new Date().getFullYear() + 1),
       cal:entry.cal, month:String(entry.month), day:String(entry.day),
-      year: entry.year ? String(entry.year) : '', memo:entry.memo || '', name:entry.name, dirty:false };
+      year: entry.year ? String(entry.year) : '', memo:entry.memo || '', name:entry.name, photo:entry.photo || '', dirty:false };
     document.getElementById('modalTitle').textContent = '일정 고치기';
     document.getElementById('btnDelete').hidden = false;
   } else {
     form = { id:null, kind:'birth', label:'auto', customTag:'', repeat:'yearly', onceYear:String(new Date().getFullYear() + 1),
-      cal:'lunar', month:'', day:'', year:'', memo:'', name:'', dirty:false };
+      cal:'lunar', month:'', day:'', year:'', memo:'', name:'', photo:'', dirty:false };
     document.getElementById('modalTitle').textContent = '일정·가족 추가하기';
     document.getElementById('btnDelete').hidden = true;
   }
@@ -1145,6 +1314,7 @@ function openModal(entry){
   document.getElementById('fOnceYear').value = form.onceYear;
   document.getElementById('fMemo').value = form.memo;
   document.getElementById('fMonth').value = form.month;
+  updateFormPhotoUI();
   setSeg('segKind', form.kind);
   setSeg('segLabel', form.label);
   setSeg('segRepeat', form.repeat);
@@ -1209,7 +1379,7 @@ function saveForm(){
     onceYear = oy;
   }
 
-  var rec = { id: form.id || genId(), name:name, kind:form.kind, label:form.label, customTag:customTag, repeat:form.repeat, onceYear:onceYear, cal:form.cal, year:year, month:month, day:day, memo:memo, sample:false };
+  var rec = { id: form.id || genId(), name:name, kind:form.kind, label:form.label, customTag:customTag, repeat:form.repeat, onceYear:onceYear, cal:form.cal, year:year, month:month, day:day, memo:memo, photo:cleanPhoto(form.photo), sample:false };
   if (form.id){
     for (var i=0;i<entries.length;i++){
       if (entries[i].id === form.id){ entries[i] = rec; break; }
@@ -1217,7 +1387,16 @@ function saveForm(){
   } else {
     entries.push(rec);
   }
-  persist();
+  if (!persist() && rec.photo){
+    /* 저장 공간이 꽉 찼으면 사진만 빼고 저장 */
+    rec.photo = '';
+    storageOK = true;
+    persist();
+    closeModal();
+    render();
+    toast('저장 공간이 부족해서 사진 없이 저장했어요', 3600);
+    return;
+  }
   closeModal();
   render();
   toast('저장했어요 ✅');
@@ -1431,7 +1610,21 @@ function applyBackupIn(){
     title: '불러올까요?',
     message: '지금 목록(' + entries.length + '건)이 백업의 ' + res.entries.length + '건으로 바뀌어요.',
     buttons: [
-      { label:'이 내용으로 불러오기', cls:'btn-primary', onClick: function(){ closeConfirm(); entries = res.entries; if (res.myBirthYear) myBirthYear = res.myBirthYear; persist(); render(); document.getElementById('myBirthYearInput').value = myBirthYear || ''; document.getElementById('backupIn').value=''; toast('불러왔어요 ✅ ' + entries.length + '건'); } },
+      { label:'이 내용으로 불러오기', cls:'btn-primary', onClick: function(){
+          closeConfirm();
+          var prevEntries = entries, prevYear = myBirthYear;
+          entries = res.entries; if (res.myBirthYear) myBirthYear = res.myBirthYear;
+          if (!persist()){
+            entries = prevEntries; myBirthYear = prevYear;
+            storageOK = true; persist(); render();
+            toast('저장 공간이 부족해 불러오지 못했어요. 사진이 적은 백업으로 해 보세요.', 4200);
+            return;
+          }
+          render();
+          document.getElementById('myBirthYearInput').value = myBirthYear || '';
+          document.getElementById('backupIn').value='';
+          toast('불러왔어요 ✅ ' + entries.length + '건');
+        } },
       { label:'취소', cls:'btn-ghost', onClick: closeConfirm }
     ]
   });
@@ -1533,6 +1726,11 @@ document.addEventListener('click', function(ev){
     var e = id ? findEntry(id) : null;
     if (act === 'edit' && e){ openModal(e); return; }
     if (act === 'del' && e){ requestDelete(e); return; }
+    if (act === 'photo' && e){
+      if (lpFired){ lpFired = false; if (ev.detail !== 0) return; }   /* 길게 눌러 지우기를 띄운 뒤의 클릭은 무시 */
+      openPhotoPicker(e.id);
+      return;
+    }
   }
 
   /* 확인 상자 버튼 */
@@ -1561,6 +1759,45 @@ document.addEventListener('click', function(ev){
     return;
   }
 });
+
+/* 사진 길게 누르기 → 사진 지우기 (모바일) · 오른쪽 클릭 → 사진 지우기 (PC) */
+var lpTimer = null, lpFired = false, lpStart = null;
+function cancelLp(){ if (lpTimer) clearTimeout(lpTimer); lpTimer = null; lpStart = null; }
+document.addEventListener('pointerdown', function(ev){
+  var ph = ev.target && ev.target.closest ? ev.target.closest('.ev-photo') : null;
+  if (!ph) return;
+  lpFired = false;
+  var id = ph.getAttribute('data-id');
+  var e = id ? findEntry(id) : null;
+  if (!e || !e.photo) return;
+  lpStart = { x: ev.clientX, y: ev.clientY };
+  if (lpTimer) clearTimeout(lpTimer);
+  lpTimer = setTimeout(function(){
+    lpTimer = null; lpFired = true;
+    if (navigator.vibrate) { try { navigator.vibrate(20); } catch(err){} }
+    requestPhotoDelete(id);
+  }, 600);
+});
+document.addEventListener('pointermove', function(ev){
+  if (!lpTimer || !lpStart) return;
+  if (Math.abs(ev.clientX - lpStart.x) > 10 || Math.abs(ev.clientY - lpStart.y) > 10) cancelLp();
+});
+document.addEventListener('pointerup', cancelLp);
+document.addEventListener('pointercancel', cancelLp);
+document.addEventListener('contextmenu', function(ev){
+  var ph = ev.target && ev.target.closest ? ev.target.closest('.ev-photo') : null;
+  if (!ph) return;
+  ev.preventDefault();
+  var e = findEntry(ph.getAttribute('data-id'));
+  if (!e || !e.photo) return;
+  cancelLp(); lpFired = true;
+  requestPhotoDelete(e.id);
+});
+
+document.getElementById('photoFile').addEventListener('change', onPhotoFileChosen);
+document.getElementById('fPhotoBtn').addEventListener('click', function(){ openPhotoPicker('form'); });
+document.getElementById('btnPickFormPhoto').addEventListener('click', function(){ openPhotoPicker('form'); });
+document.getElementById('btnClearFormPhoto').addEventListener('click', function(){ form.photo = ''; updateFormPhotoUI(); });
 
 document.getElementById('btnAdd').addEventListener('click', function(){ openModal(null); });
 document.getElementById('modalClose').addEventListener('click', attemptCloseModal);
