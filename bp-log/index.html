@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>혈압일지</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="혈압일지">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e5b4f">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAJnUlEQVR42u1aa3RVxRXee+bcc88595VAIAENgRCUh6AR0NZXfCAgRbuiqFWspa11UfEBWk2ruKqrK/0hPliWZVtLi23RSlvpUlARbAwqUI1JEJEkEJFEEk0Iua/c5N5zZmb3x4GIvHIDSVmsZtb8OufMzN7zfXvPnr0PBm69Dk7nxuA0bxoQDSBwihE43RU4zTUYQGAAgQEvNHAODBjxySlwMgxCAMa+xlARURrTISJD/HqUUvS/RoAAETljjpQdnQlSypXL8Ohe3QMAUirAo4zinAFAynaSju3aHjJmeQ0P51IpIjrKqP5woxrnSduOd3UG/IFLJ0zyGyYASCV3NDZ80doCiBl+v5DyyFGRjg4gyh2aPX5EHmccADqSXdX1OyPRiGFahq4fOSodBHqx8QDAOYvEomcMyf7pzbddf3HRuNy87vft8dhbVRV/eXvduootAX8QAFxGIQIARqKRmVO/ffu0mTPOnzooEOweVfNFw+pNG3/7xmtN+1pCgaCU6gA706Sx//oZ6avAGYvGYnOnzVjy47uGDRoMAARELocPYXbpy3/95co/eXWPu81SypTjPH7bjx753ve7reUghRABAeDL9v0P/vG5F99+KxQMSpeTaYqkjytIW3oejcUWfHfO8oUlAdMSUrpCdzcikkoRQNHE80YMzV6zZRPnHABIqefve/Ce626QSiml8NBRgIpIKhXy+a6/uKgtHntvW7VpmJS2b+H62NFpfcd5NBade9XM5QtLhJSAwBlHxMPdC2OI6DjO5DFnd3Qlyyo/NL1eDvD0T+6xDAMBOD/6KEVKKjX7wovqv2yqqN1uGialh0NaBxkipmw7d2jO0vn3EhFDZMiO71uJyIMASno4j7a1baiq4IypY+8rQ8YQiWjp/Htzh+akbPswPY+tgEvH43aOmEwk5k2flRUMSaUO9f3HMhWlVFl1JWNcOQIQNm//uEfLZIxJpbKCoXnTZyUTCY6YjmxpIaCIuK5PL5xCRD1ujPtNuKNjd/NenWtCCNT0HQ2fK6IeNXcNaXrhFK7rKj0zYEBw/I6Atu1kZwwalzfqsEP0WNoCwM6mxtZoxKNpSilD99Y07mlua0PE44vlGve4vFHZGYNs20HAHsVj0OMnQADEEPhx9+/AUXrQ92+t36VSNiJKJT0ebX80UvvFnu63PTKQIaQrWDqfEQEDPBYBiIiIOGMuAVyOvf/JVtfJBkwfEIGQFXU1aSrAGGOAlJb8wHo0E0XEGUY6E63hMBwROUmlXIe+sboy3tXpcswWoq6xgWncw7XiS4qElKhp723bqohcBh5LDfdpazgc6Uxwhop6tuJ0ECAP12LRyAe1nxKRkEIdbC7cUql7nn3y8vm3z374gfZ4DBFb2tv3tH7JOPeb5ryZ3zG8uqZpOxp2J7q6GGNSShcldUQTUhDRB7WfxqIRD9eAqE9sAIiIcf5S2XpE1DUPO9iElP/Zsb1o4fxl//rH4OG5727ZtOLNtUS0o2F3JN5BinKzswsLzsoKZgBCSzhc37yX3DMxkThAlW82XfMg4ktl6xnnB1HqQbx0olGSUhqGufHj6ukP3efRuGurANgSbq9t+NwWwjAM27E1v//Vze8+cNOtH+2sJSkV0eQxY70efeKogl17Gx1pv7dta2HBWcvfeO0Xzy+bkF/g8xp0yOFAAIjgCLm5ZrthmDK9yDTdaNRdZkPVh+BGi4wBkEfTvB5dJLvyh5/RFo0KXVXW1XzVvv+T3fWAAIiT8gsAoOjcwtUb/w0Mq3fVJW37vmVP246zafs2IQUAfm1WblDImc+00r8XpHUSd/eg5QsGgkG/HxE441IqO5VadOPcTc8+PzJnmJCiM9n1wvrXG1tbkTHDa7gKFBacxTSNMdbQ+tWSv7/Y1dVpmaZUkjPOGeOMu2FV0O8PBoJBy9crkXpzHwAggM7OxLxrrr1j1rWdySQCZvj9hWPOBoAZU79VVbPd8gf+sPbVzlQSkWVnZI4efiYAjB0xcvjgrJZwe3X9zur6nV7DRKBVj5YOzcx03a4Q0mcay99Y88KbayzL6se0CilleL2rytbfNm3GlYVT3IeOEBrnxZcUPbVqJWesef8+jWtKynNGjQ5YliNFVig0dkTe3tYW6fEgw2Qi8YPiG28suvLQmcs/rlpVtt7wekmpXonUu7SKu2GOlNeULFz9fjkApBxb4xwRJ4zMz8sZlkyldM3DGSPHmTp2PEN0bfHc0WNICM65bTtn5OQ8Pu9OqaQjRNK2AWD1++XXlCx0pHSPwl7mhQh61UkpnWuIOOfRkhXr1no9uiISUlpe7xXnTXZSKUQkAND4pNEFbnwGAFcUTmYejSGmksm7i2/KzswkAsaYoesr1q2d82gJIupcI6V6Kw+D3o4AUKQ0xizDuGNJaenKFd1BRPGllwNjRCCltCxrQl6+G+gDgOU1lOM4UhmWOW/mbKUUY4wzVrpyxR1LSi3D0BhTpNJx/CcSCx3ZlSJE5jPMxcueWbD0CXenLxo/Mf/MM1OOnbLtc/LyR+UMIyKNc0U0YWT+ZZMviLc0z7+2eHAw5N54Fix9YvGyZ3yGiciUohOT5MQzc4oICUNZQ5575eVP93y2+ldLBgWCl086/8/r1iDXskIZbizNGAOiIaGMtb9+qrqu5rLzJgNAJNFR/MjPyis/DGUNEVISEMIJNtYbn/uNDgRE5AgRDGVurPxo2qK79u7bd/WUC2Q8JmLRkM/fHZy5BAuYliv9Z81NV9+/oLyyIhjKdIQgIjhRGYiAewpGnGR2UillmlbDV83/fGfD/TfPzckZHgiFfrfo56bXeyDzAICIjhCcsapdtTMeuLuusSEYCAopTj43itb0S/smyarxRKJzcCDw+pO/mXL2uMPeCik1zsu3Vt60uKQ9EfdZlhCyT9bts/S6EMJnWe0d8asX3VVRt8O9KnTfGTTOq3bVzVn8UDjR4TMtIURfrcs9+SP6ai6llK7rXcmu1eVl06ZeODxriFLKvaxV76qbef+CaKLDTDvMPDUFDimlaZhtkcgtjz0cjsfch+F47JbHHm6LRPpceheB3L6dUSllGUZTc1NTuP2GoisR8c4lpe98sDkUCvUhcw4x4mkX90fhhHMej0YqVvwNAKb+8JZAKKPP975/i3xIBEr9/rVXXFDwYDq6HxC46qJ+mRdAKjUoFAKA9miUM9ZPpTitf6YFIuCM7Y9E3NoMEQDC6UQhVwfNrQ+4S/TPOlq/Flmp/6voA5X6U17oHkDg1CNwuisw8MfWAAL/3wgMnAMDCJxk+y/deWqq81MNvQAAAABJRU5ErkJggg==">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --high: #B91C1C;
+    --high-bg: #FEE2E2;
+    --sys: #DC2626;
+    --dia: #2563EB;
+    --run: #0D9488;
+    --run-bg: #CCFBF1;
+    --walk: #2563EB;
+    --walk-bg: #DBEAFE;
+    --sprint: #EA580C;
+    --sprint-bg: #FFEDD5;
+    --pushup: #DB2777;
+    --pushup-bg: #FCE7F3;
+    --grip: #4F46E5;
+    --grip-bg: #E0E7FF;
+    --hang: #0284C7;
+    --hang-bg: #E0F2FE;
+    --squat: #059669;
+    --squat-bg: #D1FAE5;
+    --wt: #7C3AED;
+    --wt-bg: #EDE9FE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --ok: #4ADE80;
+      --ok-bg: rgb(74 222 128 / .16);
+      --warn: #FBBF24;
+      --warn-bg: rgb(251 191 36 / .16);
+      --high: #F87171;
+      --high-bg: rgb(248 113 113 / .18);
+      --sys: #F87171;
+      --dia: #60A5FA;
+      --run: #2DD4BF;
+      --run-bg: rgb(45 212 191 / .16);
+      --walk: #60A5FA;
+      --walk-bg: rgb(96 165 250 / .16);
+      --sprint: #FB923C;
+      --sprint-bg: rgb(251 146 60 / .16);
+      --pushup: #F472B6;
+      --pushup-bg: rgb(244 114 182 / .16);
+      --grip: #818CF8;
+      --grip-bg: rgb(129 140 248 / .16);
+      --hang: #38BDF8;
+      --hang-bg: rgb(56 189 248 / .16);
+      --squat: #34D399;
+      --squat-bg: rgb(52 211 153 / .16);
+      --wt: #A78BFA;
+      --wt-bg: rgb(167 139 250 / .16);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero {
+    background: linear-gradient(160deg, #0e5b4f 0%, #0a3f37 100%);
+    color: #FFFFFF;
+    border-radius: 0 0 22px 22px;
+    margin: 0 -16px;
+    padding: calc(18px + env(safe-area-inset-top)) 34px 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgb(255 255 255 / .76);
+  }
+  .dday {
+    background: rgb(255 255 255 / .14);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hstat {
+    background: rgb(255 255 255 / .11);
+    border-radius: 14px;
+    padding: 12px;
+    min-width: 0;
+  }
+  .hstat-label {
+    font-size: 12px;
+    color: rgb(255 255 255 / .72);
+    margin-bottom: 4px;
+  }
+  .hstat-val {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .hstat-unit {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgb(255 255 255 / .72);
+    margin-left: 2px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .card-head .caption {
+    text-align: right;
+    min-width: 0;
+  }
+  .caption {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  input[type="date"], input[type="number"], input[type="text"] {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    font: inherit;
+    min-height: 44px;
+    padding: 0 12px;
+    outline: none;
+    transition: box-shadow 120ms ease-out;
+  }
+  input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  input[type="date"] {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 150px;
+  }
+  .shift-pill {
+    background: var(--fill);
+    color: var(--quiet);
+    border-radius: 999px;
+    padding: 0 12px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .seg button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .seg button.active {
+    background: var(--card);
+    color: var(--text);
+  }
+  .hidden { display: none !important; }
+  .run-quick {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .run-pill {
+    appearance: none;
+    border: none;
+    background: var(--run-bg);
+    color: var(--run);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .run-pill:active { transform: scale(.98); }
+  .run-tag {
+    color: var(--run);
+    font-weight: 600;
+  }
+  .walk-tag {
+    color: var(--walk);
+    font-weight: 600;
+  }
+  .sprint-tag {
+    color: var(--sprint);
+    font-weight: 600;
+  }
+  .pushup-tag {
+    color: var(--pushup);
+    font-weight: 600;
+  }
+  .grip-tag {
+    color: var(--grip);
+    font-weight: 600;
+  }
+  .hang-tag {
+    color: var(--hang);
+    font-weight: 600;
+  }
+  .squat-tag {
+    color: var(--squat);
+    font-weight: 600;
+  }
+  .strength-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .st-item {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .st-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .st-label .dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+  }
+  .st-item input {
+    width: 100%;
+    text-align: center;
+    background: var(--card);
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+  .strength-summary {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--fill);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .strength-summary strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .ex-block {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 12px 4px;
+    margin-bottom: 10px;
+  }
+  .ex-block .field input {
+    background: var(--card);
+    min-height: 46px;
+    font-size: 18px;
+  }
+  .ex-block .num-grid {
+    margin-bottom: 8px;
+  }
+  .ex-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ex-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ex-actions {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .ex-mini-btn {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ex-mini-btn.accent {
+    background: var(--run-bg);
+    color: var(--run);
+  }
+  .ex-mini-btn:active { transform: scale(.97); }
+  .round-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin: 2px 0 6px;
+  }
+  .avg-preview {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--quiet);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    min-height: 42px;
+  }
+  .avg-preview strong {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .wt-tag {
+    color: var(--wt);
+    font-weight: 600;
+  }
+  .wt-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .wt-row .field {
+    flex: 1;
+  }
+  .wt-row .run-pill {
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 12px;
+  }
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .field input {
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    min-height: 52px;
+  }
+  .med-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 52px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .med-toggle:active, .btn:active, .chip:active, .seg button:active, .log-row:active {
+    transform: scale(.98);
+  }
+  .med-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .med-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .check {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.5px solid var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-key);
+    flex-shrink: 0;
+    transition: opacity 150ms ease-out;
+  }
+  .med-toggle.done .check {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .med-toggle:not(.done) .check svg { opacity: 0; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip.on {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .memo-input {
+    width: 100%;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .btn {
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 48px;
+    border-radius: 14px;
+    width: 100%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn.sub {
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .toast {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ok);
+    font-weight: 600;
+    min-height: 18px;
+    margin-top: 8px;
+  }
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .log-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 52px;
+    transition: transform 120ms ease-out;
+  }
+  .log-row:hover { background: var(--fill); }
+  .log-date {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .log-shift {
+    font-size: 11px;
+    color: var(--quiet);
+    font-weight: 500;
+  }
+  .log-vals {
+    font-size: 13px;
+    line-height: 1.4;
+    min-width: 0;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.high { background: var(--high-bg); color: var(--high); }
+  .safety {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  .glyph {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  @media (min-width: 680px) {
+    .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .hstat-val { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">혈압일지</h1>
+        <p class="hero-sub">매일 아침·저녁 혈압과 운동을 가볍게 기록</p>
+      </div>
+      <div class="dday" id="ddayLabel">기록은 이 기기에만 저장</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-label">가정 평균</div>
+        <div class="hstat-val" id="avgHome">--/--<span class="hstat-unit"></span></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">내 목표</div>
+        <div class="hstat-val">140/90<span class="hstat-unit">mmHg</span></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">복약 체크</div>
+        <div class="hstat-val" id="medCount">0<span class="hstat-unit">일</span></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">운동</div>
+        <div class="hstat-val" id="runSummary">0<span class="hstat-unit">일 · 0km</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">오늘 기록</h2>
+      <span class="caption" id="saveStatus">자동 저장 · 날짜별 보관</span>
+    </div>
+    <div class="date-row">
+      <input type="date" id="dateInput" aria-label="기록 날짜">
+      <span class="shift-pill" id="shiftBadge">오늘</span>
+    </div>
+    <div class="seg" role="tablist">
+      <button type="button" id="tabAM" class="active" data-slot="am">아침</button>
+      <button type="button" id="tabPM" data-slot="pm">저녁</button>
+      <button type="button" id="tabRun" data-slot="run">운동</button>
+      <button type="button" id="tabWt" data-slot="wt">몸무게</button>
+    </div>
+    <div id="bpFields">
+      <div class="round-label">1회 측정</div>
+      <div class="num-grid">
+        <div class="field">
+          <label for="sys1Input">최고 (수축기)</label>
+          <input type="number" id="sys1Input" inputmode="numeric" placeholder="120" min="60" max="260">
+        </div>
+        <div class="field">
+          <label for="dia1Input">최저 (이완기)</label>
+          <input type="number" id="dia1Input" inputmode="numeric" placeholder="80" min="40" max="160">
+        </div>
+        <div class="field">
+          <label for="hr1Input">맥박 (bpm)</label>
+          <input type="number" id="hr1Input" inputmode="numeric" placeholder="70" min="30" max="200">
+        </div>
+      </div>
+      <div class="round-label">2회 측정 (1분 휴식 후 · 선택)</div>
+      <div class="num-grid">
+        <div class="field">
+          <label for="sys2Input">최고 (수축기)</label>
+          <input type="number" id="sys2Input" inputmode="numeric" placeholder="118" min="60" max="260">
+        </div>
+        <div class="field">
+          <label for="dia2Input">최저 (이완기)</label>
+          <input type="number" id="dia2Input" inputmode="numeric" placeholder="78" min="40" max="160">
+        </div>
+        <div class="field">
+          <label for="hr2Input">맥박 (bpm)</label>
+          <input type="number" id="hr2Input" inputmode="numeric" placeholder="68" min="30" max="200">
+        </div>
+      </div>
+      <div class="avg-preview" id="avgPreview">
+        <span>자동 평균</span>
+        <strong>-- / --</strong>
+      </div>
+    </div>
+    <div id="runFields" class="hidden">
+      <div class="ex-block">
+        <div class="ex-head">
+          <span class="ex-name"><span class="dot" style="background:var(--run)"></span>슬로조깅</span>
+          <div class="ex-actions">
+            <button type="button" class="ex-mini-btn accent" id="quickSlow30">30분</button>
+            <button type="button" class="ex-mini-btn" id="clearSlow">지우기</button>
+          </div>
+        </div>
+        <div class="num-grid">
+          <div class="field">
+            <label for="slowMinInput">시간 (분)</label>
+            <input type="number" id="slowMinInput" inputmode="numeric" placeholder="30" min="1" max="300">
+          </div>
+          <div class="field">
+            <label for="slowKmInput">거리 (km)</label>
+            <input type="number" id="slowKmInput" inputmode="decimal" step="0.1" placeholder="2.5" min="0" max="100">
+          </div>
+          <div class="field">
+            <label for="slowHrInput">평균 심박</label>
+            <input type="number" id="slowHrInput" inputmode="numeric" placeholder="115" min="50" max="220">
+          </div>
+        </div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-head">
+          <span class="ex-name"><span class="dot" style="background:var(--walk)"></span>걷기</span>
+          <div class="ex-actions">
+            <button type="button" class="ex-mini-btn" id="clearWalk">지우기</button>
+          </div>
+        </div>
+        <div class="num-grid">
+          <div class="field">
+            <label for="walkMinInput">시간 (분)</label>
+            <input type="number" id="walkMinInput" inputmode="numeric" placeholder="40" min="1" max="300">
+          </div>
+          <div class="field">
+            <label for="walkKmInput">거리 (km)</label>
+            <input type="number" id="walkKmInput" inputmode="decimal" step="0.1" placeholder="3.0" min="0" max="100">
+          </div>
+          <div class="field">
+            <label for="walkHrInput">평균 심박</label>
+            <input type="number" id="walkHrInput" inputmode="numeric" placeholder="105" min="50" max="220">
+          </div>
+        </div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-head">
+          <span class="ex-name"><span class="dot" style="background:var(--sprint)"></span>달리기</span>
+          <div class="ex-actions">
+            <button type="button" class="ex-mini-btn" id="clearSprint">지우기</button>
+          </div>
+        </div>
+        <div class="num-grid">
+          <div class="field">
+            <label for="sprintMinInput">시간 (분)</label>
+            <input type="number" id="sprintMinInput" inputmode="numeric" placeholder="25" min="1" max="300">
+          </div>
+          <div class="field">
+            <label for="sprintKmInput">거리 (km)</label>
+            <input type="number" id="sprintKmInput" inputmode="decimal" step="0.1" placeholder="4.0" min="0" max="100">
+          </div>
+          <div class="field">
+            <label for="sprintHrInput">평균 심박</label>
+            <input type="number" id="sprintHrInput" inputmode="numeric" placeholder="145" min="50" max="220">
+          </div>
+        </div>
+      </div>
+      <div class="strength-row">
+        <div class="st-item">
+          <label class="st-label" for="pushupRepsInput"><span class="dot" style="background:var(--pushup)"></span>팔굽혀펴기</label>
+          <input type="number" id="pushupRepsInput" inputmode="numeric" placeholder="회수" min="1" max="5000">
+        </div>
+        <div class="st-item">
+          <label class="st-label" for="gripRepsInput"><span class="dot" style="background:var(--grip)"></span>완력기</label>
+          <input type="number" id="gripRepsInput" inputmode="numeric" placeholder="회수" min="1" max="5000">
+        </div>
+        <div class="st-item">
+          <label class="st-label" for="hangRepsInput"><span class="dot" style="background:var(--hang)"></span>매달리기(1분)</label>
+          <input type="number" id="hangRepsInput" inputmode="numeric" placeholder="회수" min="1" max="5000">
+        </div>
+        <div class="st-item">
+          <label class="st-label" for="squatRepsInput"><span class="dot" style="background:var(--squat)"></span>스쿼트</label>
+          <input type="number" id="squatRepsInput" inputmode="numeric" placeholder="회수" min="1" max="5000">
+        </div>
+      </div>
+      <div class="avg-preview" id="exPreview">
+        <span>오늘 운동 합계</span>
+        <strong>--</strong>
+      </div>
+    </div>
+    <div id="wtFields" class="hidden">
+      <div class="wt-row">
+        <div class="field">
+          <label for="weightInput">몸무게 (kg)</label>
+          <input type="number" id="weightInput" inputmode="decimal" step="0.1" placeholder="70.0" min="20" max="250">
+        </div>
+        <button type="button" class="run-pill" id="quickClearWt" style="background:var(--fill);color:var(--quiet)">지우기</button>
+      </div>
+    </div>
+
+    <div class="med-toggle" id="medToggle" role="checkbox" aria-checked="false" tabindex="0">
+      <div class="med-left">
+        <span class="med-name">혈압약 복용</span>
+        <span class="caption">처방대로 매일 같은 시간에</span>
+      </div>
+      <span class="check" aria-hidden="true">
+        <svg class="glyph" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      </span>
+    </div>
+
+    <div class="chips" id="tagChips">
+      <button type="button" class="chip" data-tag="부작용 없음">부작용 없음</button>
+      <button type="button" class="chip" data-tag="얼굴 화끈거림">얼굴 화끈거림</button>
+      <button type="button" class="chip" data-tag="발목 붓기">발목 붓기</button>
+      <button type="button" class="chip" data-tag="두통·어지럼">두통·어지럼</button>
+      <button type="button" class="chip" data-tag="저염식">저염식</button>
+      <button type="button" class="chip" data-tag="음주">음주</button>
+    </div>
+
+    <input type="text" class="memo-input" id="memoInput" placeholder="메모 (예: 운동 후, 수면 시간, 짠 음식 등)">
+    <button type="button" class="btn" id="saveBtn">기록 저장하기</button>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">추이 그래프</h2>
+      <span class="caption">점선: 목표 140 · 참고 90</span>
+    </div>
+    <div class="chart-wrap" id="chartWrap"></div>
+    <div class="legend">
+      <span class="leg-item"><span class="dot" style="background:var(--sys)"></span>최고(수축기)</span>
+      <span class="leg-item"><span class="dot" style="background:var(--dia)"></span>최저(이완기)</span>
+      <span class="leg-item"><span class="dot" style="background:var(--quiet)"></span>점선 140 / 90 기준</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">운동 기록</h2>
+      <span class="caption" id="runGoalCaption">목표 30분 · 점선 기준</span>
+    </div>
+    <div class="chart-wrap" id="runChartWrap"></div>
+    <div class="legend" id="exLegend">
+      <span class="leg-item"><span class="dot" style="background:var(--run)"></span>슬로조깅</span>
+      <span class="leg-item"><span class="dot" style="background:var(--walk)"></span>걷기</span>
+      <span class="leg-item"><span class="dot" style="background:var(--sprint)"></span>달리기</span>
+      <span class="leg-item"><span class="dot" style="background:var(--quiet)"></span>목표 30분</span>
+    </div>
+    <div class="strength-summary hidden" id="strengthSummary"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">몸무게 변화</h2>
+      <span class="caption" id="wtCaption">첫 기록 대비 변화량</span>
+    </div>
+    <div class="chart-wrap" id="wtChartWrap"></div>
+    <div class="legend">
+      <span class="leg-item"><span class="dot" style="background:var(--wt)"></span>몸무게(kg)</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">기록 목록</h2>
+      <span class="caption" id="rowCount">1일 기록</span>
+    </div>
+    <div class="log-list" id="logList"></div>
+    <div class="btn-row">
+      <a class="btn sub" id="csvBtn" download="bp-log.csv" href="#">CSV 내보내기</a>
+      <button type="button" class="btn sub" id="copySummaryBtn">요약 복사</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="safety" style="margin:0">
+      <strong>측정·안전 안내</strong><br>
+      아침(기상 후 화장실 다녀와 5분 휴식) · 저녁(취침 전 5분 휴식) 앉은 자세로 측정하세요.
+      자몽(주스)은 복용 중 피하는 게 좋습니다. <strong>180/120 이상</strong>이 반복되거나
+      흉통·심한 두통·어지럼·말 어눌함·한쪽 힘 빠짐이 있으면 즉시 119 또는 응급실로 가세요.
+      <br>입력한 기록은 서버로 전송되지 않고 이 기기의 브라우저에만 저장됩니다.
+    </p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const PREFIX = "bp.";
+  const SEED = {}; // 빈 상태에서 시작 (개인 데이터 0건)
+
+  const $ = id => document.getElementById(id);
+  const dateInput = $("dateInput");
+  const shiftBadge = $("shiftBadge");
+  const tabAM = $("tabAM");
+  const tabPM = $("tabPM");
+  const tabRun = $("tabRun");
+  const tabWt = $("tabWt");
+  const bpFields = $("bpFields");
+  const runFields = $("runFields");
+  const wtFields = $("wtFields");
+  const sys1Input = $("sys1Input");
+  const dia1Input = $("dia1Input");
+  const hr1Input = $("hr1Input");
+  const sys2Input = $("sys2Input");
+  const dia2Input = $("dia2Input");
+  const hr2Input = $("hr2Input");
+  const avgPreview = $("avgPreview");
+  const slowMinInput = $("slowMinInput");
+  const slowKmInput = $("slowKmInput");
+  const slowHrInput = $("slowHrInput");
+  const walkMinInput = $("walkMinInput");
+  const walkKmInput = $("walkKmInput");
+  const walkHrInput = $("walkHrInput");
+  const sprintMinInput = $("sprintMinInput");
+  const sprintKmInput = $("sprintKmInput");
+  const sprintHrInput = $("sprintHrInput");
+  const pushupRepsInput = $("pushupRepsInput");
+  const gripRepsInput = $("gripRepsInput");
+  const hangRepsInput = $("hangRepsInput");
+  const squatRepsInput = $("squatRepsInput");
+  const exPreview = $("exPreview");
+  const weightInput = $("weightInput");
+  const quickSlow30 = $("quickSlow30");
+  const clearSlow = $("clearSlow");
+  const clearWalk = $("clearWalk");
+  const clearSprint = $("clearSprint");
+  const quickClearWt = $("quickClearWt");
+  const medToggle = $("medToggle");
+  const memoInput = $("memoInput");
+  const saveBtn = $("saveBtn");
+  const toast = $("toast");
+
+  const EX_TYPES = [
+    { key: "slow", label: "슬로조깅", cls: "run-tag", color: "var(--run)" },
+    { key: "walk", label: "걷기", cls: "walk-tag", color: "var(--walk)" },
+    { key: "run", label: "달리기", cls: "sprint-tag", color: "var(--sprint)" }
+  ];
+
+  let slot = "am";
+  let currentTags = new Set();
+  let currentMed = false;
+
+  function legacyTypeToKey(type) {
+    if (type === "걷기") return "walk";
+    if (type === "러닝" || type === "달리기") return "run";
+    return "slow";
+  }
+
+  function getExercises(rec) {
+    const out = { slow: null, walk: null, run: null };
+    if (rec && rec.runs && typeof rec.runs === "object") {
+      EX_TYPES.forEach(({ key }) => {
+        const v = rec.runs[key];
+        if (v && Number(v.min) > 0) {
+          out[key] = {
+            min: Number(v.min),
+            km: Number(v.km) > 0 ? Number(v.km) : null,
+            hr: Number(v.hr) > 0 ? Number(v.hr) : null
+          };
+        }
+      });
+    } else if (rec && rec.run && Number(rec.run.min) > 0) {
+      const k = legacyTypeToKey(rec.run.type);
+      out[k] = {
+        min: Number(rec.run.min),
+        km: Number(rec.run.km) > 0 ? Number(rec.run.km) : null,
+        hr: Number(rec.run.hr) > 0 ? Number(rec.run.hr) : null
+      };
+    }
+    return out;
+  }
+
+  function getStrength(rec) {
+    const out = { pushup: null, grip: null, hang: null, squat: null };
+    if (rec && rec.strength && typeof rec.strength === "object") {
+      const p = rec.strength.pushup;
+      if (typeof p === "number" && p > 0) out.pushup = p;
+      else if (p && Number(p.reps) > 0) out.pushup = Number(p.reps) * (Number(p.sets) > 0 ? Number(p.sets) : 1);
+
+      const g = rec.strength.grip;
+      if (typeof g === "number" && g > 0) out.grip = g;
+      else if (g && Number(g.reps) > 0) out.grip = Number(g.reps) * (Number(g.sets) > 0 ? Number(g.sets) : 1);
+
+      const h = rec.strength.hang;
+      if (typeof h === "number" && h > 0) out.hang = h;
+      else if (h && Number(h.reps) > 0) out.hang = Number(h.reps) * (Number(h.sets) > 0 ? Number(h.sets) : 1);
+
+      const sq = rec.strength.squat;
+      if (typeof sq === "number" && sq > 0) out.squat = sq;
+      else if (sq && Number(sq.reps) > 0) out.squat = Number(sq.reps) * (Number(sq.sets) > 0 ? Number(sq.sets) : 1);
+    }
+    return out;
+  }
+
+  function updateExPreview() {
+    const items = [
+      { min: Number(slowMinInput.value) || 0, km: Number(slowKmInput.value) || 0 },
+      { min: Number(walkMinInput.value) || 0, km: Number(walkKmInput.value) || 0 },
+      { min: Number(sprintMinInput.value) || 0, km: Number(sprintKmInput.value) || 0 }
+    ];
+    const tMin = items.reduce((a, b) => a + b.min, 0);
+    const tKm = items.reduce((a, b) => a + b.km, 0);
+    const pReps = Number(pushupRepsInput.value) || 0;
+    const gReps = Number(gripRepsInput.value) || 0;
+    const hReps = Number(hangRepsInput.value) || 0;
+    const sqReps = Number(squatRepsInput.value) || 0;
+    const parts = [];
+    if (tMin > 0 || tKm > 0) parts.push(`${tMin}분${tKm > 0 ? ` · ${tKm.toFixed(1)}km` : ""}`);
+    if (pReps > 0) parts.push(`팔굽 ${pReps}`);
+    if (gReps > 0) parts.push(`완력 ${gReps}`);
+    if (hReps > 0) parts.push(`매달리기 ${hReps}`);
+    if (sqReps > 0) parts.push(`스쿼트 ${sqReps}`);
+    if (!parts.length) {
+      exPreview.innerHTML = `<span>오늘 운동 합계</span><strong>--</strong>`;
+      return;
+    }
+    const cnt = items.filter(x => x.min > 0).length + (pReps > 0 ? 1 : 0) + (gReps > 0 ? 1 : 0) + (hReps > 0 ? 1 : 0) + (sqReps > 0 ? 1 : 0);
+    exPreview.innerHTML = `<span>오늘 운동 합계 (${cnt}종목)</span><strong>${parts.join(" · ")}</strong>`;
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function loadAll() {
+    const map = {};
+    for (const k of Object.keys(SEED)) map[k] = JSON.parse(JSON.stringify(SEED[k]));
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        const dt = k.slice(PREFIX.length);
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && typeof parsed === "object") {
+            map[dt] = Object.assign(map[dt] ? map[dt] : {}, parsed);
+          }
+        } catch (e) {}
+      }
+    }
+    return map;
+  }
+
+  function getRecord(dt) {
+    const all = loadAll();
+    return all[dt] || { am: null, pm: null, med: false, tags: [], memo: "" };
+  }
+
+  function dateBadgeText(dt) {
+    if (!dt) return "오늘";
+    if (dt === todayStr()) return "오늘";
+    const d = new Date(dt + "T00:00:00");
+    if (isNaN(d.getTime())) return "";
+    return `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  }
+
+  function computeBpAvg() {
+    const r = [];
+    const s1 = Number(sys1Input.value), d1 = Number(dia1Input.value), h1 = Number(hr1Input.value);
+    const s2 = Number(sys2Input.value), d2 = Number(dia2Input.value), h2 = Number(hr2Input.value);
+    if (s1 && d1) r.push({ sys: s1, dia: d1, hr: h1 || null });
+    if (s2 && d2) r.push({ sys: s2, dia: d2, hr: h2 || null });
+    if (!r.length) return null;
+    const sys = Math.round(r.reduce((a, b) => a + b.sys, 0) / r.length);
+    const dia = Math.round(r.reduce((a, b) => a + b.dia, 0) / r.length);
+    const hrs = r.map(x => x.hr).filter(x => x > 0);
+    const hr = hrs.length ? Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length) : null;
+    return { sys, dia, hr, readings: r };
+  }
+
+  function updateAvgPreview() {
+    const res = computeBpAvg();
+    if (!res) {
+      avgPreview.innerHTML = `<span>자동 평균</span><strong>-- / --</strong>`;
+      return;
+    }
+    const cnt = res.readings.length === 2 ? "2회 평균" : "1회 값";
+    const hrTxt = res.hr ? ` · 맥박 ${res.hr}` : "";
+    avgPreview.innerHTML = `<span>자동 평균 (${cnt})</span><strong>${res.sys} / ${res.dia} mmHg${hrTxt}</strong>`;
+  }
+
+  function syncForm() {
+    const dt = dateInput.value;
+    shiftBadge.textContent = dateBadgeText(dt);
+    const rec = getRecord(dt);
+    const isRun = slot === "run";
+    const isWt = slot === "wt";
+    bpFields.classList.toggle("hidden", isRun || isWt);
+    runFields.classList.toggle("hidden", !isRun);
+    wtFields.classList.toggle("hidden", !isWt);
+
+    const s = (slot === "am" || slot === "pm") ? rec[slot] : null;
+    const rList = s && Array.isArray(s.readings) && s.readings.length
+      ? s.readings
+      : (s && s.sys && s.dia ? [{ sys: s.sys, dia: s.dia, hr: s.hr || null }] : []);
+    const r1 = rList[0] || null;
+    const r2 = rList[1] || null;
+    sys1Input.value = r1 && r1.sys ? r1.sys : "";
+    dia1Input.value = r1 && r1.dia ? r1.dia : "";
+    hr1Input.value = r1 && r1.hr ? r1.hr : "";
+    sys2Input.value = r2 && r2.sys ? r2.sys : "";
+    dia2Input.value = r2 && r2.dia ? r2.dia : "";
+    hr2Input.value = r2 && r2.hr ? r2.hr : "";
+    updateAvgPreview();
+
+    const ex = getExercises(rec);
+    slowMinInput.value = ex.slow ? ex.slow.min : "";
+    slowKmInput.value = ex.slow && ex.slow.km ? ex.slow.km : "";
+    slowHrInput.value = ex.slow && ex.slow.hr ? ex.slow.hr : "";
+    walkMinInput.value = ex.walk ? ex.walk.min : "";
+    walkKmInput.value = ex.walk && ex.walk.km ? ex.walk.km : "";
+    walkHrInput.value = ex.walk && ex.walk.hr ? ex.walk.hr : "";
+    sprintMinInput.value = ex.run ? ex.run.min : "";
+    sprintKmInput.value = ex.run && ex.run.km ? ex.run.km : "";
+    sprintHrInput.value = ex.run && ex.run.hr ? ex.run.hr : "";
+    const st = getStrength(rec);
+    pushupRepsInput.value = st.pushup || "";
+    gripRepsInput.value = st.grip || "";
+    hangRepsInput.value = st.hang || "";
+    squatRepsInput.value = st.squat || "";
+    updateExPreview();
+
+    weightInput.value = (rec.weight !== undefined && rec.weight !== null && rec.weight !== "") ? rec.weight : "";
+
+    currentMed = !!rec.med;
+    medToggle.classList.toggle("done", currentMed);
+    medToggle.setAttribute("aria-checked", currentMed ? "true" : "false");
+    currentTags = new Set(Array.isArray(rec.tags) ? rec.tags : []);
+    document.querySelectorAll("#tagChips .chip").forEach(ch => {
+      ch.classList.toggle("on", currentTags.has(ch.dataset.tag));
+    });
+    memoInput.value = rec.memo || "";
+  }
+
+  function statusOf(sys, dia) {
+    if (sys >= 140 || dia >= 90) return { cls: "high", label: "주의" };
+    if (sys >= 135 || dia >= 85) return { cls: "warn", label: "관찰" };
+    return { cls: "ok", label: "양호" };
+  }
+
+  function renderChart(all) {
+    const wrap = $("chartWrap");
+    const pts = [];
+    Object.keys(all).sort().forEach(dt => {
+      const r = all[dt];
+      const vals = [r.am, r.pm].filter(x => x && x.sys && x.dia);
+      if (vals.length) {
+        const s = Math.round(vals.reduce((a, b) => a + Number(b.sys), 0) / vals.length);
+        const d = Math.round(vals.reduce((a, b) => a + Number(b.dia), 0) / vals.length);
+        pts.push({ label: dt.slice(5), sys: s, dia: d, clinic: false });
+      }
+    });
+
+    if (!pts.length) {
+      wrap.innerHTML = `<div class="caption" style="padding:18px 4px;text-align:center">아직 혈압 기록이 없어요. 위 <strong>오늘 기록</strong>에서 첫 혈압을 적어 보세요!</div>`;
+      return;
+    }
+
+    const W = Math.max(320, Math.min(720, pts.length * 64 + 80));
+    const H = 190;
+    const pl = 38, pr = 20, pt = 18, pb = 30;
+    const minY = 60, maxY = 175;
+    const yOf = v => pt + (maxY - Math.max(minY, Math.min(maxY, v))) / (maxY - minY) * (H - pt - pb);
+    const xOf = i => pts.length <= 1 ? (pl + (W - pr)) / 2 : pl + i / (pts.length - 1) * (W - pl - pr);
+
+    const gridYs = [80, 90, 120, 140, 160];
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="혈압 추이">`;
+    gridYs.forEach(gy => {
+      const y = yOf(gy);
+      const isRef = gy === 140 || gy === 90;
+      svg += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="currentColor" stroke-opacity="${isRef ? 0.35 : 0.1}" stroke-dasharray="${isRef ? "4 4" : ""}"/>`;
+      svg += `<text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--quiet)">${gy}</text>`;
+    });
+
+    if (pts.length > 1) {
+      const sp = pts.map((p, i) => `${xOf(i)},${yOf(p.sys)}`).join(" ");
+      const dp = pts.map((p, i) => `${xOf(i)},${yOf(p.dia)}`).join(" ");
+      svg += `<polyline points="${sp}" fill="none" stroke="var(--sys)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      svg += `<polyline points="${dp}" fill="none" stroke="var(--dia)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+
+    pts.forEach((p, i) => {
+      const x = xOf(i);
+      const ys = yOf(p.sys), yd = yOf(p.dia);
+      svg += `<circle cx="${x}" cy="${ys}" r="4.5" fill="var(--sys)"/>`;
+      svg += `<circle cx="${x}" cy="${yd}" r="4.5" fill="var(--dia)"/>`;
+      svg += `<text x="${x}" y="${ys - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${p.sys}</text>`;
+      svg += `<text x="${x}" y="${yd + 15}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--quiet)">${p.dia}</text>`;
+      svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--quiet)">${p.label}</text>`;
+    });
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+  }
+
+  function renderRunChart(all) {
+    const wrap = $("runChartWrap");
+    const pts = [];
+    Object.keys(all).sort().forEach(dt => {
+      const ex = getExercises(all[dt]);
+      const slow = ex.slow ? ex.slow.min : 0;
+      const walk = ex.walk ? ex.walk.min : 0;
+      const run = ex.run ? ex.run.min : 0;
+      const total = slow + walk + run;
+      if (total > 0) {
+        pts.push({ label: dt.slice(5), slow, walk, run, total });
+      }
+    });
+    if (!pts.length) {
+      wrap.innerHTML = `<div class="caption" style="padding:18px 4px;text-align:center">아직 운동 기록이 없어요. 위 <strong>운동</strong> 탭에서 슬로조깅·걷기·달리기를 각각 기록해 보세요!</div>`;
+      return;
+    }
+    const maxMin = Math.max(45, ...pts.map(p => p.total + 10));
+    const W = Math.max(320, Math.min(720, pts.length * 64 + 80));
+    const H = 160;
+    const pl = 38, pr = 18, pt = 18, pb = 28;
+    const yOf = v => pt + (maxMin - Math.max(0, Math.min(maxMin, v))) / maxMin * (H - pt - pb);
+    const barW = Math.min(34, Math.max(16, (W - pl - pr) / pts.length * 0.56));
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="운동 시간">`;
+    [0, 30].forEach(gy => {
+      const y = yOf(gy);
+      svg += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="currentColor" stroke-opacity="${gy === 30 ? 0.38 : 0.12}" stroke-dasharray="${gy === 30 ? "4 4" : ""}"/>`;
+      svg += `<text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--quiet)">${gy}</text>`;
+    });
+    pts.forEach((p, i) => {
+      const cx = pts.length === 1 ? (pl + W - pr) / 2 : pl + (i + 0.5) * (W - pl - pr) / pts.length;
+      let acc = 0;
+      EX_TYPES.forEach(({ key, color }) => {
+        const v = p[key];
+        if (!v) return;
+        const yTop = yOf(acc + v);
+        const yBot = yOf(acc);
+        const h = Math.max(2, yBot - yTop);
+        svg += `<rect x="${cx - barW / 2}" y="${yTop}" width="${barW}" height="${h}" rx="4" fill="${color}" opacity="${p.total >= 30 ? 1 : 0.65}"/>`;
+        acc += v;
+      });
+      const topY = yOf(p.total);
+      svg += `<text x="${cx}" y="${topY - 5}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${p.total}분</text>`;
+      svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--quiet)">${p.label}</text>`;
+    });
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+  }
+
+  function renderWeightChart(all) {
+    const wrap = $("wtChartWrap");
+    const cap = $("wtCaption");
+    const pts = [];
+    Object.keys(all).sort().forEach(dt => {
+      const w = Number(all[dt].weight);
+      if (w > 0) pts.push({ label: dt.slice(5), kg: w });
+    });
+    if (!pts.length) {
+      cap.textContent = "첫 기록 대비 변화량";
+      wrap.innerHTML = `<div class="caption" style="padding:18px 4px;text-align:center">아직 몸무게 기록이 없어요. 위 <strong>몸무게</strong> 탭에서 첫 체중을 기록해 보세요!</div>`;
+      return;
+    }
+    const first = pts[0].kg;
+    const last = pts[pts.length - 1].kg;
+    const diff = last - first;
+    const sign = diff > 0 ? "+" : "";
+    cap.textContent = pts.length >= 2
+      ? `최근 ${last.toFixed(1)}kg (첫 기록 대비 ${sign}${diff.toFixed(1)}kg)`
+      : `최근 ${last.toFixed(1)}kg (첫 기록)`;
+
+    const vals = pts.map(p => p.kg);
+    const lo = Math.min(...vals);
+    const hi = Math.max(...vals);
+    const pad = Math.max(0.8, (hi - lo) * 0.35);
+    const minY = Math.floor((lo - pad) * 10) / 10;
+    const maxY = Math.ceil((hi + pad) * 10) / 10;
+
+    const W = Math.max(320, Math.min(720, pts.length * 64 + 80));
+    const H = 160;
+    const pl = 44, pr = 20, pt = 20, pb = 28;
+    const yOf = v => pt + (maxY - v) / (maxY - minY || 1) * (H - pt - pb);
+    const xOf = i => pts.length <= 1 ? (pl + (W - pr)) / 2 : pl + i / (pts.length - 1) * (W - pl - pr);
+
+    const mid = Math.round(((minY + maxY) / 2) * 10) / 10;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="몸무게 변화">`;
+    [minY, mid, maxY].forEach(gy => {
+      const y = yOf(gy);
+      svg += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="currentColor" stroke-opacity="0.12"/>`;
+      svg += `<text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--quiet)">${gy.toFixed(1)}</text>`;
+    });
+    if (pts.length > 1) {
+      const lp = pts.map((p, i) => `${xOf(i)},${yOf(p.kg)}`).join(" ");
+      svg += `<polyline points="${lp}" fill="none" stroke="var(--wt)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    pts.forEach((p, i) => {
+      const x = xOf(i);
+      const y = yOf(p.kg);
+      svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--wt)"/>`;
+      svg += `<text x="${x}" y="${y - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${p.kg.toFixed(1)}</text>`;
+      svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--quiet)">${p.label}</text>`;
+    });
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+  }
+
+  function render() {
+    const all = loadAll();
+
+    const homeReadings = [];
+    let meds = 0;
+    let runDays = 0;
+    let runTotalMin = 0;
+    let runTotalKm = 0;
+    let pushupTotal = 0;
+    let pushupDays = 0;
+    let gripTotal = 0;
+    let gripDays = 0;
+    let hangTotal = 0;
+    let hangDays = 0;
+    let squatTotal = 0;
+    let squatDays = 0;
+    const byType = { slow: { min: 0, km: 0 }, walk: { min: 0, km: 0 }, run: { min: 0, km: 0 } };
+    const dates = Object.keys(all).sort().reverse();
+    dates.forEach(dt => {
+      const r = all[dt];
+      if (r.med) meds++;
+      if (r.am && r.am.sys && r.am.dia) homeReadings.push(r.am);
+      if (r.pm && r.pm.sys && r.pm.dia) homeReadings.push(r.pm);
+      const ex = getExercises(r);
+      const st = getStrength(r);
+      let anyEx = false;
+      EX_TYPES.forEach(({ key }) => {
+        if (ex[key]) {
+          anyEx = true;
+          runTotalMin += ex[key].min;
+          byType[key].min += ex[key].min;
+          if (ex[key].km) {
+            runTotalKm += ex[key].km;
+            byType[key].km += ex[key].km;
+          }
+        }
+      });
+      if (st.pushup) {
+        anyEx = true;
+        pushupDays++;
+        pushupTotal += st.pushup;
+      }
+      if (st.grip) {
+        anyEx = true;
+        gripDays++;
+        gripTotal += st.grip;
+      }
+      if (st.hang) {
+        anyEx = true;
+        hangDays++;
+        hangTotal += st.hang;
+      }
+      if (st.squat) {
+        anyEx = true;
+        squatDays++;
+        squatTotal += st.squat;
+      }
+      if (anyEx) runDays++;
+    });
+
+    const stBox = $("strengthSummary");
+    const stParts = [];
+    if (pushupTotal > 0) stParts.push(`<span class="pushup-tag">팔굽혀펴기</span> <strong>${pushupTotal}</strong> (${pushupDays}일)`);
+    if (gripTotal > 0) stParts.push(`<span class="grip-tag">완력기</span> <strong>${gripTotal}</strong> (${gripDays}일)`);
+    if (hangTotal > 0) stParts.push(`<span class="hang-tag">매달리기(1분)</span> <strong>${hangTotal}</strong> (${hangDays}일)`);
+    if (squatTotal > 0) stParts.push(`<span class="squat-tag">스쿼트</span> <strong>${squatTotal}</strong> (${squatDays}일)`);
+    if (stParts.length) {
+      stBox.innerHTML = stParts.join(" · ");
+      stBox.classList.remove("hidden");
+    } else {
+      stBox.classList.add("hidden");
+    }
+
+    if (homeReadings.length) {
+      const as = Math.round(homeReadings.reduce((a, b) => a + Number(b.sys), 0) / homeReadings.length);
+      const ad = Math.round(homeReadings.reduce((a, b) => a + Number(b.dia), 0) / homeReadings.length);
+      $("avgHome").innerHTML = `${as}/${ad}<span class="hstat-unit">mmHg</span>`;
+    } else {
+      $("avgHome").innerHTML = `--/--<span class="hstat-unit">측정 전</span>`;
+    }
+    $("medCount").innerHTML = `${meds}<span class="hstat-unit">일</span>`;
+    $("runSummary").innerHTML = `${runDays}<span class="hstat-unit">일 · ${runTotalKm.toFixed(1)}km</span>`;
+    const subParts = EX_TYPES.filter(t => byType[t.key].min > 0).map(t => `${t.label} ${byType[t.key].km > 0 ? `${byType[t.key].km.toFixed(1)}km` : `${byType[t.key].min}분`}`);
+    $("runGoalCaption").textContent = runDays ? `누적 ${runTotalMin}분 · ${runTotalKm.toFixed(1)}km (${subParts.join(" / ")})` : "목표 30분 · 점선 기준";
+    $("rowCount").textContent = `${dates.length}일 기록`;
+
+    const list = $("logList");
+    list.innerHTML = "";
+    if (!dates.length) {
+      list.innerHTML = `<div class="caption" style="padding:18px 4px;text-align:center">아직 기록이 없어요. 위 <strong>오늘 기록</strong>에서 첫 혈압을 적어 보세요!</div>`;
+    }
+    dates.forEach(dt => {
+      const r = all[dt];
+      const parts = [];
+      let badgeInfo = null;
+      if (r.am && r.am.sys && r.am.dia) {
+        const c = (Array.isArray(r.am.readings) && r.am.readings.length === 2) ? " 평균" : "";
+        parts.push(`아침${c} <strong>${r.am.sys}/${r.am.dia}</strong>${r.am.hr ? ` (${r.am.hr})` : ""}`);
+        badgeInfo = statusOf(Number(r.am.sys), Number(r.am.dia));
+      }
+      if (r.pm && r.pm.sys && r.pm.dia) {
+        const c = (Array.isArray(r.pm.readings) && r.pm.readings.length === 2) ? " 평균" : "";
+        parts.push(`저녁${c} <strong>${r.pm.sys}/${r.pm.dia}</strong>${r.pm.hr ? ` (${r.pm.hr})` : ""}`);
+        badgeInfo = statusOf(Number(r.pm.sys), Number(r.pm.dia));
+      }
+      const ex = getExercises(r);
+      EX_TYPES.forEach(({ key, label, cls }) => {
+        const v = ex[key];
+        if (!v) return;
+        const kmTxt = v.km ? ` ${v.km.toFixed(1)}km` : "";
+        const hrTxt = v.hr ? ` · ${v.hr}bpm` : "";
+        parts.push(`<span class="${cls}">${label} ${v.min}분${kmTxt}${hrTxt}</span>`);
+      });
+      const st = getStrength(r);
+      if (st.pushup) parts.push(`<span class="pushup-tag">팔굽 ${st.pushup}</span>`);
+      if (st.grip) parts.push(`<span class="grip-tag">완력 ${st.grip}</span>`);
+      if (st.hang) parts.push(`<span class="hang-tag">매달리기 ${st.hang}</span>`);
+      if (st.squat) parts.push(`<span class="squat-tag">스쿼트 ${st.squat}</span>`);
+      if (Number(r.weight) > 0) {
+        parts.push(`<span class="wt-tag">${Number(r.weight).toFixed(1)}kg</span>`);
+      }
+      const extras = [];
+      if (r.med) extras.push("복약 ✓");
+      if (Array.isArray(r.tags) && r.tags.length) extras.push(r.tags.join("·"));
+      if (r.memo) extras.push(r.memo);
+
+      const row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = `
+        <div class="log-date">${dt.slice(5)}<div class="log-shift">${dateBadgeText(dt)}</div></div>
+        <div class="log-vals">
+          <div>${parts.join(" · ") || "측정값 없음"}</div>
+          ${extras.length ? `<div class="caption">${extras.join(" · ")}</div>` : ""}
+        </div>
+        ${badgeInfo ? `<span class="badge ${badgeInfo.cls}">${badgeInfo.label}</span>` : ""}
+      `;
+      row.addEventListener("click", () => {
+        dateInput.value = dt;
+        syncForm();
+        window.scrollTo({ top: 140, behavior: "smooth" });
+      });
+      list.appendChild(row);
+    });
+
+    // Update CSV download link
+    const rows = [["날짜", "아침1회", "아침2회", "아침평균최고", "아침평균최저", "아침맥박", "저녁1회", "저녁2회", "저녁평균최고", "저녁평균최저", "저녁맥박", "슬로조깅(분)", "슬로조깅(km)", "슬로조깅(심박)", "걷기(분)", "걷기(km)", "걷기(심박)", "달리기(분)", "달리기(km)", "달리기(심박)", "팔굽혀펴기(총)", "완력기(총)", "매달리기(1분기준·총)", "스쿼트(총)", "몸무게kg", "복약", "태그", "메모"]];
+    const fmtRead = rd => (rd && rd.sys && rd.dia) ? `${rd.sys}/${rd.dia}${rd.hr ? `(${rd.hr})` : ""}` : "";
+    Object.keys(all).sort().forEach(dt => {
+      const r = all[dt];
+      const amR = Array.isArray(r.am?.readings) ? r.am.readings : [];
+      const pmR = Array.isArray(r.pm?.readings) ? r.pm.readings : [];
+      const ex = getExercises(r);
+      const st = getStrength(r);
+      rows.push([
+        dt,
+        fmtRead(amR[0]), fmtRead(amR[1]),
+        r.am?.sys || "", r.am?.dia || "", r.am?.hr || "",
+        fmtRead(pmR[0]), fmtRead(pmR[1]),
+        r.pm?.sys || "", r.pm?.dia || "", r.pm?.hr || "",
+        ex.slow?.min || "", ex.slow?.km || "", ex.slow?.hr || "",
+        ex.walk?.min || "", ex.walk?.km || "", ex.walk?.hr || "",
+        ex.run?.min || "", ex.run?.km || "", ex.run?.hr || "",
+        st.pushup || "", st.grip || "", st.hang || "", st.squat || "",
+        Number(r.weight) > 0 ? Number(r.weight).toFixed(1) : "",
+        r.med ? "O" : "",
+        (r.tags || []).join("/"),
+        (r.memo || "").replace(/,/g, " ")
+      ]);
+    });
+    const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+    $("csvBtn").href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+
+    renderChart(all);
+    renderRunChart(all);
+    renderWeightChart(all);
+  }
+
+  function setSlot(next) {
+    slot = next;
+    tabAM.classList.toggle("active", next === "am");
+    tabPM.classList.toggle("active", next === "pm");
+    tabRun.classList.toggle("active", next === "run");
+    tabWt.classList.toggle("active", next === "wt");
+    syncForm();
+  }
+  tabAM.addEventListener("click", () => setSlot("am"));
+  tabPM.addEventListener("click", () => setSlot("pm"));
+  tabRun.addEventListener("click", () => setSlot("run"));
+  tabWt.addEventListener("click", () => setSlot("wt"));
+  dateInput.addEventListener("change", syncForm);
+
+  quickSlow30.addEventListener("click", () => {
+    slowMinInput.value = "30";
+    updateExPreview();
+  });
+
+  clearSlow.addEventListener("click", () => {
+    slowMinInput.value = "";
+    slowKmInput.value = "";
+    slowHrInput.value = "";
+    updateExPreview();
+  });
+
+  clearWalk.addEventListener("click", () => {
+    walkMinInput.value = "";
+    walkKmInput.value = "";
+    walkHrInput.value = "";
+    updateExPreview();
+  });
+
+  clearSprint.addEventListener("click", () => {
+    sprintMinInput.value = "";
+    sprintKmInput.value = "";
+    sprintHrInput.value = "";
+    updateExPreview();
+  });
+
+  [slowMinInput, slowKmInput, slowHrInput, walkMinInput, walkKmInput, walkHrInput, sprintMinInput, sprintKmInput, sprintHrInput, pushupRepsInput, gripRepsInput, hangRepsInput, squatRepsInput].forEach(el => {
+    el.addEventListener("input", updateExPreview);
+  });
+
+  [sys1Input, dia1Input, hr1Input, sys2Input, dia2Input, hr2Input].forEach(el => {
+    el.addEventListener("input", updateAvgPreview);
+  });
+
+  quickClearWt.addEventListener("click", () => {
+    weightInput.value = "";
+  });
+
+  function toggleMed() {
+    const dt = dateInput.value || todayStr();
+    currentMed = !currentMed;
+    medToggle.classList.toggle("done", currentMed);
+    medToggle.setAttribute("aria-checked", currentMed ? "true" : "false");
+    const rec = getRecord(dt);
+    rec.med = currentMed;
+    localStorage.setItem(PREFIX + dt, JSON.stringify(rec));
+    toast.textContent = currentMed ? `${dt.slice(5)} 복약 체크를 바로 저장했어요 ✓` : `${dt.slice(5)} 복약 체크를 해제했어요`;
+    clearTimeout(toggleMed._t);
+    toggleMed._t = setTimeout(() => { toast.textContent = ""; }, 2200);
+    render();
+  }
+  medToggle.addEventListener("click", toggleMed);
+  medToggle.addEventListener("keydown", e => {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleMed(); }
+  });
+
+  document.querySelectorAll("#tagChips .chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      const dt = dateInput.value || todayStr();
+      const t = ch.dataset.tag;
+      if (currentTags.has(t)) currentTags.delete(t);
+      else currentTags.add(t);
+      ch.classList.toggle("on", currentTags.has(t));
+      const rec = getRecord(dt);
+      rec.tags = Array.from(currentTags);
+      localStorage.setItem(PREFIX + dt, JSON.stringify(rec));
+      toast.textContent = `${dt.slice(5)} '${t}' ${currentTags.has(t) ? "체크 저장했어요 ✓" : "체크 해제했어요"}`;
+      clearTimeout(toggleMed._t);
+      toggleMed._t = setTimeout(() => { toast.textContent = ""; }, 2000);
+      render();
+    });
+  });
+
+  saveBtn.addEventListener("click", () => {
+    const dt = dateInput.value || todayStr();
+    const rec = getRecord(dt);
+    if (slot === "run") {
+      const readEx = (minEl, kmEl, hrEl) => {
+        const min = Number(minEl.value);
+        const km = Number(kmEl.value);
+        const hr = Number(hrEl.value);
+        return min > 0 ? { min, km: km > 0 ? km : null, hr: hr > 0 ? hr : null } : null;
+      };
+      const runs = {
+        slow: readEx(slowMinInput, slowKmInput, slowHrInput),
+        walk: readEx(walkMinInput, walkKmInput, walkHrInput),
+        run: readEx(sprintMinInput, sprintKmInput, sprintHrInput)
+      };
+      rec.runs = (runs.slow || runs.walk || runs.run) ? runs : null;
+      delete rec.run;
+      const pReps = Number(pushupRepsInput.value);
+      const gReps = Number(gripRepsInput.value);
+      const hReps = Number(hangRepsInput.value);
+      const sqReps = Number(squatRepsInput.value);
+      const strength = {
+        pushup: pReps > 0 ? pReps : null,
+        grip: gReps > 0 ? gReps : null,
+        hang: hReps > 0 ? hReps : null,
+        squat: sqReps > 0 ? sqReps : null
+      };
+      rec.strength = (strength.pushup || strength.grip || strength.hang || strength.squat) ? strength : null;
+    } else if (slot === "wt") {
+      const w = Number(weightInput.value);
+      rec.weight = w > 0 ? Math.round(w * 10) / 10 : null;
+    } else {
+      const avg = computeBpAvg();
+      if (avg) {
+        rec[slot] = avg;
+      } else {
+        rec[slot] = null;
+      }
+    }
+    rec.med = currentMed;
+    rec.tags = Array.from(currentTags);
+    rec.memo = memoInput.value.trim();
+    localStorage.setItem(PREFIX + dt, JSON.stringify(rec));
+    const slotLabel = slot === "am" ? "아침 혈압" : (slot === "pm" ? "저녁 혈압" : (slot === "run" ? "운동" : "몸무게"));
+    toast.textContent = `${dt.slice(5)} ${slotLabel} 기록을 저장했어요`;
+    setTimeout(() => { toast.textContent = ""; }, 2600);
+    render();
+  });
+
+  $("copySummaryBtn").addEventListener("click", async () => {
+    const all = loadAll();
+    const dts = Object.keys(all).sort();
+    const lines = ["[혈압일지 요약]"];
+    if (!dts.length) {
+      lines.push("아직 기록이 없습니다.");
+    } else {
+      const reads = [];
+      dts.forEach(dt => {
+        const r = all[dt];
+        if (r.am && r.am.sys && r.am.dia) reads.push(r.am);
+        if (r.pm && r.pm.sys && r.pm.dia) reads.push(r.pm);
+      });
+      lines.push(`기간: ${dts[0]} ~ ${dts[dts.length - 1]} (${dts.length}일 기록)`);
+      if (reads.length) {
+        const as = Math.round(reads.reduce((a, b) => a + Number(b.sys), 0) / reads.length);
+        const ad = Math.round(reads.reduce((a, b) => a + Number(b.dia), 0) / reads.length);
+        lines.push(`가정 평균: ${as}/${ad} mmHg (${reads.length}회)`);
+      }
+      lines.push("");
+      dts.forEach(dt => {
+        const r = all[dt];
+        const p = [];
+        if (r.am && r.am.sys && r.am.dia) p.push(`아침 ${r.am.sys}/${r.am.dia}${r.am.hr ? ` (${r.am.hr})` : ""}`);
+        if (r.pm && r.pm.sys && r.pm.dia) p.push(`저녁 ${r.pm.sys}/${r.pm.dia}${r.pm.hr ? ` (${r.pm.hr})` : ""}`);
+        const ex = getExercises(r);
+        EX_TYPES.forEach(({ key, label }) => {
+          if (!ex[key]) return;
+          p.push(`${label} ${ex[key].min}분${ex[key].km ? ` ${ex[key].km.toFixed(1)}km` : ""}${ex[key].hr ? ` ${ex[key].hr}bpm` : ""}`);
+        });
+        const st = getStrength(r);
+        if (st.pushup) p.push(`팔굽혀펴기 ${st.pushup}`);
+        if (st.grip) p.push(`완력기 ${st.grip}`);
+        if (st.hang) p.push(`매달리기 ${st.hang}`);
+        if (st.squat) p.push(`스쿼트 ${st.squat}`);
+        if (Number(r.weight) > 0) p.push(`몸무게 ${Number(r.weight).toFixed(1)}kg`);
+        if (r.med) p.push("복약 ✓");
+        if (Array.isArray(r.tags) && r.tags.length) p.push(r.tags.join("·"));
+        if (r.memo) p.push(r.memo);
+        lines.push(`${dt}: ${p.join(" · ") || "기록 없음"}`);
+      });
+    }
+    const text = lines.join("\n");
+    const btn = $("copySummaryBtn");
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.fontSize = "16px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+        ta.remove();
+      }
+    } catch (e) {
+      ok = false;
+    }
+    btn.textContent = ok ? "복사됨 ✓" : "복사가 막혀 있어요";
+    toast.textContent = ok ? "기록 요약을 복사했어요" : "";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = "요약 복사"; }, 1800);
+  });
+
+  dateInput.value = todayStr();
+  syncForm();
+  render();
+})();
+</script>
+</body>
+</html>
