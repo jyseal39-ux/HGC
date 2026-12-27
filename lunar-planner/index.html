@@ -1365,7 +1365,7 @@ function onIcs(){
   if (!real.length){ toast('먼저 가족을 추가해 주세요. (예시는 캘린더에 넣지 않아요)'); return; }
   var out = buildICS();
   if (!out.count){ toast('넣을 날짜가 없어요. 날짜를 확인해 주세요.'); return; }
-  var ok = downloadText('가족_음력생일_기일.ics', out.text, 'text/calendar;charset=utf-8');
+  var ok = downloadText('챙김이_가족일정.ics', out.text, 'text/calendar;charset=utf-8');
   var st = document.getElementById('icsStatus');
   st.hidden = false;
   if (ok){
