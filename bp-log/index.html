@@ -930,6 +930,11 @@
       <a class="btn sub" id="csvBtn" download="bp-log.csv" href="#">CSV 내보내기</a>
       <button type="button" class="btn sub" id="copySummaryBtn">요약 복사</button>
     </div>
+    <div class="btn-row" style="margin-top:8px">
+      <button type="button" class="btn sub" id="jsonExportBtn">백업 저장 (JSON)</button>
+      <label class="btn sub" for="jsonImportInput" style="text-align:center;cursor:pointer">기록 가져오기 (JSON)</label>
+      <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none">
+    </div>
   </section>
 
   <section class="card">
@@ -1746,6 +1751,50 @@
     toast.textContent = ok ? "기록 요약을 복사했어요" : "";
     clearTimeout(btn._t);
     btn._t = setTimeout(() => { btn.textContent = "요약 복사"; }, 1800);
+  });
+
+  const jsonExportBtn = $("jsonExportBtn");
+  if (jsonExportBtn) jsonExportBtn.addEventListener("click", () => {
+    const out = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        try { out[k] = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+      }
+    }
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "bp-log-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast.textContent = "백업 파일을 저장했어요 (" + Object.keys(out).length + "일치)";
+  });
+  const jsonImportInput = $("jsonImportInput");
+  if (jsonImportInput) jsonImportInput.addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result || "{}"));
+        let n = 0;
+        Object.keys(obj).forEach((k) => {
+          if (/^bp\.\d{4}-\d{2}-\d{2}$/.test(k) && obj[k] && typeof obj[k] === "object") {
+            localStorage.setItem(k, JSON.stringify(obj[k]));
+            n++;
+          }
+        });
+        syncForm();
+        render();
+        toast.textContent = n > 0 ? ("기록 " + n + "일치를 불러왔어요 ✓") : "불러올 기록이 없어요";
+      } catch (e) {
+        toast.textContent = "파일 형식을 확인해 주세요";
+      }
+      jsonImportInput.value = "";
+    };
+    reader.readAsText(f, "utf-8");
   });
 
   dateInput.value = todayStr();
