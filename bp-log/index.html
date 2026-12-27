@@ -44,6 +44,8 @@
     --hang-bg: #E0F2FE;
     --squat: #059669;
     --squat-bg: #D1FAE5;
+    --lunge: #CA8A04;
+    --lunge-bg: #FEF9C3;
     --wt: #7C3AED;
     --wt-bg: #EDE9FE;
   }
@@ -79,6 +81,8 @@
       --hang-bg: rgb(56 189 248 / .16);
       --squat: #34D399;
       --squat-bg: rgb(52 211 153 / .16);
+      --lunge: #FACC15;
+      --lunge-bg: rgb(250 204 21 / .16);
       --wt: #A78BFA;
       --wt-bg: rgb(167 139 250 / .16);
     }
@@ -221,6 +225,11 @@
   input:focus {
     box-shadow: 0 0 0 2px var(--key);
   }
+  input::placeholder, textarea::placeholder {
+    color: var(--faint);
+    opacity: .55;
+    font-weight: 500;
+  }
   input[type="date"] {
     font-size: 14px;
     font-weight: 600;
@@ -315,12 +324,18 @@
     color: var(--squat);
     font-weight: 600;
   }
+  .lunge-tag {
+    color: var(--lunge);
+    font-weight: 600;
+  }
   .strength-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 5px;
     margin-bottom: 10px;
   }
+  .st-item { grid-column: span 2; }
+  .st-item:nth-child(4) { grid-column: 2 / span 2; }
   .st-item {
     background: var(--fill);
     border-radius: 12px;
@@ -850,6 +865,10 @@
           <label class="st-label" for="squatRepsInput"><span class="dot" style="background:var(--squat)"></span>스쿼트</label>
           <input type="number" id="squatRepsInput" inputmode="numeric" placeholder="회수" min="1" max="5000">
         </div>
+        <div class="st-item">
+          <label class="st-label" for="lungeRepsInput"><span class="dot" style="background:var(--lunge)"></span>런지</label>
+          <input type="number" id="lungeRepsInput" inputmode="numeric" placeholder="회수" min="1" max="5000">
+        </div>
       </div>
       <div class="avg-preview" id="exPreview">
         <span>오늘 운동 합계</span>
@@ -992,6 +1011,7 @@
   const gripRepsInput = $("gripRepsInput");
   const hangRepsInput = $("hangRepsInput");
   const squatRepsInput = $("squatRepsInput");
+  const lungeRepsInput = $("lungeRepsInput");
   const exPreview = $("exPreview");
   const weightInput = $("weightInput");
   const quickSlow30 = $("quickSlow30");
@@ -1045,7 +1065,7 @@
   }
 
   function getStrength(rec) {
-    const out = { pushup: null, grip: null, hang: null, squat: null };
+    const out = { pushup: null, grip: null, hang: null, squat: null, lunge: null };
     if (rec && rec.strength && typeof rec.strength === "object") {
       const p = rec.strength.pushup;
       if (typeof p === "number" && p > 0) out.pushup = p;
@@ -1062,6 +1082,10 @@
       const sq = rec.strength.squat;
       if (typeof sq === "number" && sq > 0) out.squat = sq;
       else if (sq && Number(sq.reps) > 0) out.squat = Number(sq.reps) * (Number(sq.sets) > 0 ? Number(sq.sets) : 1);
+
+      const lg = rec.strength.lunge;
+      if (typeof lg === "number" && lg > 0) out.lunge = lg;
+      else if (lg && Number(lg.reps) > 0) out.lunge = Number(lg.reps) * (Number(lg.sets) > 0 ? Number(lg.sets) : 1);
     }
     return out;
   }
@@ -1078,17 +1102,19 @@
     const gReps = Number(gripRepsInput.value) || 0;
     const hReps = Number(hangRepsInput.value) || 0;
     const sqReps = Number(squatRepsInput.value) || 0;
+    const lReps = Number(lungeRepsInput.value) || 0;
     const parts = [];
     if (tMin > 0 || tKm > 0) parts.push(`${tMin}분${tKm > 0 ? ` · ${tKm.toFixed(1)}km` : ""}`);
     if (pReps > 0) parts.push(`팔굽 ${pReps}`);
     if (gReps > 0) parts.push(`완력 ${gReps}`);
     if (hReps > 0) parts.push(`매달리기 ${hReps}`);
     if (sqReps > 0) parts.push(`스쿼트 ${sqReps}`);
+    if (lReps > 0) parts.push(`런지 ${lReps}`);
     if (!parts.length) {
       exPreview.innerHTML = `<span>오늘 운동 합계</span><strong>--</strong>`;
       return;
     }
-    const cnt = items.filter(x => x.min > 0).length + (pReps > 0 ? 1 : 0) + (gReps > 0 ? 1 : 0) + (hReps > 0 ? 1 : 0) + (sqReps > 0 ? 1 : 0);
+    const cnt = items.filter(x => x.min > 0).length + (pReps > 0 ? 1 : 0) + (gReps > 0 ? 1 : 0) + (hReps > 0 ? 1 : 0) + (sqReps > 0 ? 1 : 0) + (lReps > 0 ? 1 : 0);
     exPreview.innerHTML = `<span>오늘 운동 합계 (${cnt}종목)</span><strong>${parts.join(" · ")}</strong>`;
   }
 
@@ -1195,6 +1221,7 @@
     gripRepsInput.value = st.grip || "";
     hangRepsInput.value = st.hang || "";
     squatRepsInput.value = st.squat || "";
+    lungeRepsInput.value = st.lunge || "";
     updateExPreview();
 
     weightInput.value = (rec.weight !== undefined && rec.weight !== null && rec.weight !== "") ? rec.weight : "";
@@ -1391,6 +1418,8 @@
     let hangDays = 0;
     let squatTotal = 0;
     let squatDays = 0;
+    let lungeTotal = 0;
+    let lungeDays = 0;
     const byType = { slow: { min: 0, km: 0 }, walk: { min: 0, km: 0 }, run: { min: 0, km: 0 } };
     const dates = Object.keys(all).sort().reverse();
     dates.forEach(dt => {
@@ -1432,6 +1461,11 @@
         squatDays++;
         squatTotal += st.squat;
       }
+      if (st.lunge) {
+        anyEx = true;
+        lungeDays++;
+        lungeTotal += st.lunge;
+      }
       if (anyEx) runDays++;
     });
 
@@ -1441,6 +1475,7 @@
     if (gripTotal > 0) stParts.push(`<span class="grip-tag">완력기</span> <strong>${gripTotal}</strong> (${gripDays}일)`);
     if (hangTotal > 0) stParts.push(`<span class="hang-tag">매달리기(1분)</span> <strong>${hangTotal}</strong> (${hangDays}일)`);
     if (squatTotal > 0) stParts.push(`<span class="squat-tag">스쿼트</span> <strong>${squatTotal}</strong> (${squatDays}일)`);
+    if (lungeTotal > 0) stParts.push(`<span class="lunge-tag">런지</span> <strong>${lungeTotal}</strong> (${lungeDays}일)`);
     if (stParts.length) {
       stBox.innerHTML = stParts.join(" · ");
       stBox.classList.remove("hidden");
@@ -1493,6 +1528,7 @@
       if (st.grip) parts.push(`<span class="grip-tag">완력 ${st.grip}</span>`);
       if (st.hang) parts.push(`<span class="hang-tag">매달리기 ${st.hang}</span>`);
       if (st.squat) parts.push(`<span class="squat-tag">스쿼트 ${st.squat}</span>`);
+      if (st.lunge) parts.push(`<span class="lunge-tag">런지 ${st.lunge}</span>`);
       if (Number(r.weight) > 0) {
         parts.push(`<span class="wt-tag">${Number(r.weight).toFixed(1)}kg</span>`);
       }
@@ -1520,7 +1556,7 @@
     });
 
     // Update CSV download link
-    const rows = [["날짜", "아침1회", "아침2회", "아침평균최고", "아침평균최저", "아침맥박", "저녁1회", "저녁2회", "저녁평균최고", "저녁평균최저", "저녁맥박", "슬로조깅(분)", "슬로조깅(km)", "슬로조깅(심박)", "걷기(분)", "걷기(km)", "걷기(심박)", "달리기(분)", "달리기(km)", "달리기(심박)", "팔굽혀펴기(총)", "완력기(총)", "매달리기(1분기준·총)", "스쿼트(총)", "몸무게kg", "복약", "태그", "메모"]];
+    const rows = [["날짜", "아침1회", "아침2회", "아침평균최고", "아침평균최저", "아침맥박", "저녁1회", "저녁2회", "저녁평균최고", "저녁평균최저", "저녁맥박", "슬로조깅(분)", "슬로조깅(km)", "슬로조깅(심박)", "걷기(분)", "걷기(km)", "걷기(심박)", "달리기(분)", "달리기(km)", "달리기(심박)", "팔굽혀펴기(총)", "완력기(총)", "매달리기(1분기준·총)", "스쿼트(총)", "런지(총)", "몸무게kg", "복약", "태그", "메모"]];
     const fmtRead = rd => (rd && rd.sys && rd.dia) ? `${rd.sys}/${rd.dia}${rd.hr ? `(${rd.hr})` : ""}` : "";
     Object.keys(all).sort().forEach(dt => {
       const r = all[dt];
@@ -1537,7 +1573,7 @@
         ex.slow?.min || "", ex.slow?.km || "", ex.slow?.hr || "",
         ex.walk?.min || "", ex.walk?.km || "", ex.walk?.hr || "",
         ex.run?.min || "", ex.run?.km || "", ex.run?.hr || "",
-        st.pushup || "", st.grip || "", st.hang || "", st.squat || "",
+        st.pushup || "", st.grip || "", st.hang || "", st.squat || "", st.lunge || "",
         Number(r.weight) > 0 ? Number(r.weight).toFixed(1) : "",
         r.med ? "O" : "",
         (r.tags || []).join("/"),
@@ -1592,7 +1628,7 @@
     updateExPreview();
   });
 
-  [slowMinInput, slowKmInput, slowHrInput, walkMinInput, walkKmInput, walkHrInput, sprintMinInput, sprintKmInput, sprintHrInput, pushupRepsInput, gripRepsInput, hangRepsInput, squatRepsInput].forEach(el => {
+  [slowMinInput, slowKmInput, slowHrInput, walkMinInput, walkKmInput, walkHrInput, sprintMinInput, sprintKmInput, sprintHrInput, pushupRepsInput, gripRepsInput, hangRepsInput, squatRepsInput, lungeRepsInput].forEach(el => {
     el.addEventListener("input", updateExPreview);
   });
 
@@ -1660,13 +1696,15 @@
       const gReps = Number(gripRepsInput.value);
       const hReps = Number(hangRepsInput.value);
       const sqReps = Number(squatRepsInput.value);
+      const lReps = Number(lungeRepsInput.value);
       const strength = {
         pushup: pReps > 0 ? pReps : null,
         grip: gReps > 0 ? gReps : null,
         hang: hReps > 0 ? hReps : null,
-        squat: sqReps > 0 ? sqReps : null
+        squat: sqReps > 0 ? sqReps : null,
+        lunge: lReps > 0 ? lReps : null
       };
-      rec.strength = (strength.pushup || strength.grip || strength.hang || strength.squat) ? strength : null;
+      rec.strength = (strength.pushup || strength.grip || strength.hang || strength.squat || strength.lunge) ? strength : null;
     } else if (slot === "wt") {
       const w = Number(weightInput.value);
       rec.weight = w > 0 ? Math.round(w * 10) / 10 : null;
@@ -1723,6 +1761,7 @@
         if (st.grip) p.push(`완력기 ${st.grip}`);
         if (st.hang) p.push(`매달리기 ${st.hang}`);
         if (st.squat) p.push(`스쿼트 ${st.squat}`);
+        if (st.lunge) p.push(`런지 ${st.lunge}`);
         if (Number(r.weight) > 0) p.push(`몸무게 ${Number(r.weight).toFixed(1)}kg`);
         if (r.med) p.push("복약 ✓");
         if (Array.isArray(r.tags) && r.tags.length) p.push(r.tags.join("·"));
