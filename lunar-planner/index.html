@@ -107,8 +107,8 @@ ul{margin:0;padding:0;list-style:none}
 .ev-top{display:flex;gap:10px;align-items:flex-start}
 .ev-left{display:none}
 .ev-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
-.dday-inline{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:10px;font-weight:800;font-size:.92rem;line-height:1.15;white-space:nowrap;flex:0 0 auto}
-.dday-inline .dday-main{font-size:1.05rem;font-weight:800}
+.dday-inline{display:inline-flex;align-items:baseline;gap:5px;padding:5px 12px;border-radius:12px;font-weight:900;font-size:1.35rem;line-height:1.1;white-space:nowrap;flex:0 0 auto;letter-spacing:-.02em}
+.dday-inline .dday-main{font-size:1.38rem;font-weight:900}
 .dday-inline .dday-sub{font-size:.72rem;font-weight:700;opacity:.92}
 .ev-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .ev-chips .ms-chip,.ev-chips .ms-list{display:inline-flex;flex-direction:row;flex-wrap:wrap;gap:4px;width:auto}
@@ -1947,7 +1947,7 @@ init();
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20261228-3';
+var APP_VER = '20261228-4';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now());
 };
