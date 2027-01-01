@@ -56,7 +56,7 @@
   }
   body {
     min-height: 100dvh;
-    padding: calc(8px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+    padding: calc(4px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
     display: flex;
     justify-content: center;
   }
@@ -65,60 +65,71 @@
     max-width: 720px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
   }
+  /* ── 헤더: strict 1줄 (2027-01-01 v3) ── */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    padding: 2px 2px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0 2px;
+    min-height: 30px;
   }
   .topbar-right {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     margin-left: auto;
+    flex: 0 0 auto;
   }
   .refresh-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-height: 32px;
-    padding: 4px 9px;
+    gap: 2px;
+    min-height: 28px;
+    padding: 3px 8px;
     border-radius: 999px;
     border: 1.5px solid var(--line);
     background: transparent;
     color: var(--ink);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
+    flex: 0 0 auto;
   }
   .refresh-btn:active { background: var(--accent-soft); }
   .refresh-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .brand {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     font-size: 16px;
     font-weight: 800;
     color: var(--accent);
     letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
   }
   .streak {
-    font-size: 14px;
+    font-size: 12.5px;
     font-weight: 800;
-    padding: 5px 10px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
     white-space: nowrap;
+    line-height: 1.2;
+    flex: 0 0 auto;
   }
 
   /* ── 2탭 전환 바 (2027-01-01 v2) ── */
@@ -128,14 +139,14 @@
     gap: 8px;
   }
   .tab-btn {
-    min-height: 50px;
-    padding: 8px 10px;
+    min-height: 42px;
+    padding: 5px 8px;
     border: 2px solid var(--accent);
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--accent-soft);
     color: var(--accent);
     font-family: inherit;
-    font-size: 18px;
+    font-size: 16.5px;
     font-weight: 800;
     letter-spacing: -0.01em;
     line-height: 1.25;
@@ -153,7 +164,7 @@
   .tab-panel {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     animation: tabIn 0.2s ease;
   }
   @keyframes tabIn {
@@ -164,123 +175,140 @@
   .card {
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px 16px 14px;
+    border-radius: 16px;
+    padding: 12px 14px 10px;
     box-shadow: var(--shadow);
   }
+  .share-card { padding: 10px 12px; }
   .day-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .day-badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--clay);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     white-space: nowrap;
+    line-height: 1.25;
   }
   .saved-mark {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--accent);
     white-space: nowrap;
+    line-height: 1.25;
   }
   .nav-btns {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 2px;
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin-bottom: 4px;
   }
   .icon-btn {
     border: 1.5px solid var(--line);
     background: transparent;
     color: var(--ink);
-    border-radius: 10px;
-    padding: 6px 10px;
-    min-height: 44px;
-    font-size: 15px;
+    border-radius: 9px;
+    padding: 4px 8px;
+    min-height: 34px;
+    font-size: 13.5px;
     font-weight: 700;
     font-family: inherit;
+    line-height: 1.2;
     cursor: pointer;
     white-space: nowrap;
+    flex: 0 0 auto;
   }
   .icon-btn:active { opacity: 0.7; background: var(--accent-soft); }
+  @media (max-width: 350px) {
+    .nav-btns { gap: 4px; }
+    .icon-btn { font-size: 12.5px; padding: 4px 5px; }
+  }
   .quote {
     font-family: 'Hahmlet', Georgia, serif;
-    font-size: clamp(24px, 6.2vw, 30px);
-    line-height: 1.48;
+    font-size: var(--qfs, 19.5px);
+    line-height: 1.33;
     font-weight: 700;
     letter-spacing: -0.01em;
     color: #1f1913;
-    margin: 8px 0 6px;
+    margin: 2px 0;
     word-break: keep-all;
   }
   .note {
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
     color: #4f4336;
-    line-height: 1.52;
+    line-height: 1.3;
     margin: 0;
     word-break: keep-all;
   }
   .sep {
     height: 1px;
     background: var(--line);
-    margin: 12px 0 10px;
+    margin: 7px 0 6px;
   }
   .section-label {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
-    font-size: 16px;
+    margin-bottom: 4px;
+    font-size: 14px;
     font-weight: 800;
     color: var(--accent);
+    line-height: 1.25;
   }
   textarea {
+    display: block;
     width: 100%;
-    min-height: 86px;
-    resize: vertical;
+    height: auto;
+    min-height: 76px;
+    max-height: 110px;
+    resize: none;
+    overflow-y: hidden;
     border: 1.5px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border-radius: 11px;
+    padding: 8px 12px;
     background: var(--bg);
     color: #1f1913;
     font-family: 'Pretendard', -apple-system, sans-serif;
-    font-size: 19px;
+    font-size: 16px;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.38;
     outline: none;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
   textarea::placeholder { color: #6b5c4a; opacity: 1; }
   textarea:focus { border-color: var(--accent); }
   .actions {
     display: flex;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 6px;
   }
   .btn {
     border: none;
-    border-radius: 12px;
-    padding: 10px 14px;
-    min-height: 48px;
-    font-size: 16.5px;
+    border-radius: 11px;
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: 16px;
     font-weight: 800;
     font-family: inherit;
     cursor: pointer;
     text-align: center;
     touch-action: manipulation;
+    line-height: 1.2;
   }
   .btn:active { opacity: 0.82; }
   .btn-primary { background: var(--accent); color: #ffffff; }
   .btn-secondary { background: var(--accent-soft); color: var(--accent); }
   .btn-share { background: var(--clay); color: #ffffff; }
-  #saveBtn { flex: 1 1 auto; width: 100%; min-height: 50px; font-size: 17px; }
+  #saveBtn { flex: 1 1 auto; width: 100%; min-height: 44px; font-size: 16.5px; }
 
   .toast {
     position: fixed;
@@ -347,48 +375,54 @@
     cursor: pointer;
   }
 
-  /* ── 보내기 버튼: 바로 보내기 1줄 + 복사·문자 2칸 가로 (2027-01-01 v2) ── */
+  /* ── 보내기 버튼: 1줄 3칸 [바로 보내기 1.4fr][복사 1fr][문자 1fr] (2027-01-01 v3) ── */
   .share-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 7px;
   }
   .share-actions #shareNowBtn {
-    grid-column: 1 / -1;
-    min-height: 54px;
-    font-size: 19px;
+    grid-column: auto;
+    min-height: 46px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
+    padding: 8px 4px;
   }
   .share-actions #copyBtn,
-  .share-actions #smsBtn { min-height: 48px; }
+  .share-actions #smsBtn {
+    min-height: 46px;
+    font-size: 15.5px;
+    padding: 8px 4px;
+  }
   .share-actions #contactsBtn {
     grid-column: 1 / -1;
-    min-height: 48px;
+    min-height: 42px;
+    font-size: 15px;
   }
   .ios-note {
-    margin: 6px 2px 0;
-    font-size: 14px;
+    margin: 4px 2px 0;
+    font-size: 12px;
     font-weight: 700;
     color: var(--clay);
-    line-height: 1.4;
+    line-height: 1.3;
     word-break: keep-all;
   }
   .share-preview {
-    margin-top: 8px;
+    margin-top: 5px;
     border: 1.5px dashed var(--line);
-    border-radius: 12px;
+    border-radius: 11px;
     background: var(--bg);
     padding: 0 12px;
   }
   .share-preview summary {
     cursor: pointer;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--accent);
-    padding: 9px 0;
-    min-height: 44px;
-    line-height: 1.6;
+    padding: 5px 0;
+    min-height: 34px;
+    line-height: 1.7;
   }
   .share-preview .share-box {
     font-size: 15px;
@@ -404,19 +438,19 @@
 
   /* ── 자주 보내는 사람: 칩 가로 wrap + ＋추가 콤팩트 ── */
   .fav-hint {
-    margin: 0 0 8px;
-    font-size: 14.5px;
+    margin: 0;
+    font-size: 12px;
     font-weight: 600;
     color: var(--muted);
-    line-height: 1.45;
-    word-break: keep-all;
+    line-height: 1.3;
+    white-space: nowrap;
   }
-  .fav-count { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .fav-count { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .fav-area {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
   .fav-list { display: contents; }
   .fav-chip {
@@ -432,10 +466,10 @@
     background: transparent;
     color: var(--accent);
     font-family: inherit;
-    font-size: 16.5px;
+    font-size: 15px;
     font-weight: 800;
-    padding: 8px 6px 8px 14px;
-    min-height: 46px;
+    padding: 5px 5px 5px 12px;
+    min-height: 40px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -444,10 +478,10 @@
     background: transparent;
     color: var(--clay);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
-    padding: 8px 12px 8px 4px;
-    min-height: 46px;
+    padding: 5px 10px 5px 4px;
+    min-height: 40px;
     cursor: pointer;
   }
   .fav-add-chip {
@@ -456,10 +490,10 @@
     background: transparent;
     color: var(--accent);
     font-family: inherit;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
-    padding: 8px 14px;
-    min-height: 46px;
+    padding: 5px 12px;
+    min-height: 40px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -469,19 +503,19 @@
     grid-column: 1 / -1;
     width: 100%;
     min-width: 0;
-    min-height: 48px;
+    min-height: 44px;
     border: 1.5px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border-radius: 11px;
+    padding: 8px 12px;
     background: var(--bg);
     color: #1f1913;
     font-family: inherit;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
     outline: none;
   }
   .fav-form input:focus { border-color: var(--accent); }
-  .fav-form .btn { padding: 10px 14px; min-height: 48px; font-size: 16.5px; }
+  .fav-form .btn { padding: 8px 12px; min-height: 44px; font-size: 15.5px; }
 
   /* ── 기록 · 달력 탭 ── */
   .history-card {
@@ -568,11 +602,11 @@
     margin-bottom: 2px;
   }
   .foot-tip {
-    font-size: 12.5px;
+    font-size: 11.5px;
     color: var(--muted);
     text-align: center;
     margin: 0;
-    line-height: 1.45;
+    line-height: 1.35;
     word-break: keep-all;
   }
 </style>
@@ -580,7 +614,7 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand">🌿 오늘의 문장 · 나의 말</div>
+    <div class="brand">🌿 오늘의 문장</div>
     <div class="topbar-right">
       <button type="button" id="btnRefresh" class="refresh-btn" onclick="forceRefreshApp()" aria-label="최신판으로 새로고침">🔄 최신판</button>
       <div class="streak" id="streakBadge">기록 0일</div>
@@ -616,22 +650,22 @@
 
       <div class="sep"></div>
 
-      <div class="section-label"><span>✍️ 나에게 건네는 오늘의 말</span></div>
+      <div class="section-label"><span>✍️ 나의 말</span></div>
       <textarea id="myLine" placeholder="오늘의 문장을 내 말로 바꿔 적어 보세요."></textarea>
       <div class="actions">
         <button class="btn btn-primary" id="saveBtn" type="button">오늘의 말 저장</button>
       </div>
     </div>
 
-    <div class="card">
+    <div class="card share-card">
       <div class="section-label"><span>📤 오늘의 문장 보내기</span></div>
       <div class="share-actions">
         <button class="btn btn-share" id="shareNowBtn" type="button">바로 보내기</button>
-        <button class="btn btn-secondary" id="copyBtn" type="button">문구 복사</button>
-        <button class="btn btn-secondary" id="smsBtn" type="button">문자 바로 열기</button>
+        <button class="btn btn-secondary" id="copyBtn" type="button" aria-label="문구 복사">복사</button>
+        <button class="btn btn-secondary" id="smsBtn" type="button" aria-label="문자 바로 열기">문자</button>
         <button class="btn btn-secondary" id="contactsBtn" type="button" hidden>주소록에서 고르기</button>
       </div>
-      <p class="ios-note" id="iosNote" hidden>아이폰은 [바로 보내기]를 누르면 내 연락처·카톡방이 바로 뜹니다</p>
+      <p class="ios-note" id="iosNote" hidden>아이폰: [바로 보내기] → 연락처·카톡방 선택</p>
 
       <details class="share-preview" id="sharePreview">
         <summary>보낼 문구 미리보기</summary>
@@ -640,8 +674,7 @@
 
       <div class="sep"></div>
 
-      <div class="section-label"><span>⭐ 자주 보내는 사람</span><span class="fav-count" id="favCount"></span></div>
-      <p class="fav-hint" id="favHint">내 폰에만 저장 · 이름 탭 → 문자창 열림</p>
+      <div class="section-label"><span>⭐ 자주 보내는 사람</span><span><span class="fav-hint" id="favHint">내 폰에만 저장 · 이름 탭 → 문자</span><span class="fav-count" id="favCount"></span></span></div>
       <div class="fav-area">
         <div class="fav-list" id="favList"></div>
         <button class="fav-add-chip" id="favAddBtn" type="button" aria-label="자주 보내는 사람 추가">＋ 추가</button>
@@ -654,7 +687,7 @@
       </div>
     </div>
 
-    <p class="foot-tip">[바로 보내기]를 누르면 카톡·문자·메일을 골라 바로 보낼 수 있어요. 기록은 이 폰에만 저장됩니다.</p>
+    <p class="foot-tip">[바로 보내기] → 카톡·문자·메일 · 기록은 이 폰에만 저장됩니다</p>
   </div>
 
   <div class="tab-panel" id="panelHistory" role="tabpanel" aria-labelledby="tabHistory" hidden>
@@ -738,6 +771,7 @@ function switchTab(name, opts) {
   panelToday.hidden = !isToday;
   panelHistory.hidden = isToday;
   try { sessionStorage.setItem(TAB_KEY, isToday ? 'today' : 'history'); } catch (e) {}
+  if (isToday) fitQuoteToScreen();
   if (!opts || !opts.silent) window.scrollTo({ top: 0, behavior: 'auto' });
 }
 tabToday.addEventListener('click', function () { switchTab('today'); });
@@ -860,11 +894,39 @@ function render() {
   myLine.placeholder = `예: ${item.s}`;
   const saved = localStorage.getItem(keyForDate(selectedDate)) || '';
   myLine.value = saved;
+  autoResizeMyLine();
   savedMark.textContent = saved.trim() ? '저장됨 ✓' : '';
   updateSharePreview();
   hideToast();
   renderDots();
   updateStreak();
+  fitQuoteToScreen();
+}
+
+/* ── 입력창 자동 높이 (2027-01-01 v3) — 마지막 글자가 잘리지 않게 ── */
+function autoResizeMyLine() {
+  myLine.style.height = 'auto';
+  var border = 3; // border 1.5px × 2
+  var full = myLine.scrollHeight + border;
+  var next = Math.max(76, Math.min(full, 110));
+  myLine.style.height = next + 'px';
+  myLine.style.overflowY = full > 110 ? 'auto' : 'hidden';
+}
+
+/* ── 한 화면 딱 맞춤 안전장치 (2027-01-01 v3) ──
+   인용구가 길어 화면을 넘치면 인용구 글자만 19.5px → 최소 15px까지
+   0.5px씩 줄여 스크롤 0을 지킵니다. (평소에는 19.5px 그대로) ── */
+function fitQuoteToScreen() {
+  if (panelToday.hidden) return;
+  var fs = 19.5;
+  var root = document.documentElement;
+  root.style.setProperty('--qfs', fs + 'px');
+  var guard = 0;
+  while (document.documentElement.scrollHeight > window.innerHeight + 1 && fs > 15 && guard < 20) {
+    fs -= 0.5;
+    guard++;
+    root.style.setProperty('--qfs', fs.toFixed(1) + 'px');
+  }
 }
 
 document.getElementById('prevBtn').addEventListener('click', () => {
@@ -1076,7 +1138,11 @@ document.getElementById('smsBtn').addEventListener('click', function () {
   }
 })();
 
-myLine.addEventListener('input', updateSharePreview);
+myLine.addEventListener('input', function () {
+  updateSharePreview();
+  autoResizeMyLine();
+  fitQuoteToScreen();
+});
 renderFavs();
 
 render();
@@ -1164,7 +1230,7 @@ try {
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270101-2';
+var APP_VER = '20270101-3';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now());
 };
