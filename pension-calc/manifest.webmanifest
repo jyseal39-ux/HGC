@@ -1,0 +1,31 @@
+{
+  "name": "4대 연금 · 가족 소득 통합 계산기",
+  "short_name": "4대 연금",
+  "description": "국민·공무원·군인·사학 4대 연금 감액과 가족 소득을 한 번에 — 기기 안에서만 계산",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#D4C4AA",
+  "theme_color": "#D4C4AA",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

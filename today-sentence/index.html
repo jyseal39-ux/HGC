@@ -11,6 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="오늘의문장">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -43,6 +44,7 @@
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
   html, body {
     margin: 0;
     padding: 0;
@@ -248,12 +250,167 @@
     color: var(--accent);
   }
   .toast {
-    font-size: 13px;
-    color: var(--clay);
-    font-weight: 600;
-    min-height: 20px;
-    margin-top: 8px;
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(8px);
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(31, 23, 16, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 50;
   }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── 홈 화면 설치 안내 배너 (2027-01-01) ── */
+  .install-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 12px 14px 12px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .install-banner .ib-text { flex: 1 1 200px; }
+  .install-banner .ib-btn {
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 12px 18px;
+    min-height: 48px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .install-banner .ib-btn:active { opacity: 0.8; }
+  .install-banner .ib-close {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  /* ── 보내기 · 자주 보내는 사람 (2027-01-01) ── */
+  .share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .share-actions .btn { flex: 1 1 150px; }
+  .btn-share { background: var(--clay); color: #ffffff; }
+  .ios-note {
+    margin: 10px 0 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--clay);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .share-preview {
+    margin-top: 12px;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    padding: 0 14px;
+  }
+  .share-preview summary {
+    cursor: pointer;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 11px 0;
+    min-height: 44px;
+  }
+  .share-preview .share-box {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #1f1913;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+    padding: 0 0 12px;
+    word-break: keep-all;
+  }
+  .fav-hint {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .fav-count { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .fav-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fav-chip {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .fav-chip .fav-go {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 10px 8px 10px 16px;
+    min-height: 48px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fav-chip .fav-del {
+    border: none;
+    background: transparent;
+    color: var(--clay);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 8px 14px 8px 6px;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  .fav-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .fav-form input {
+    flex: 1 1 130px;
+    min-width: 0;
+    min-height: 50px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: #1f1913;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    outline: none;
+  }
+  .fav-form input:focus { border-color: var(--accent); }
+  .fav-form .btn { flex: 0 0 auto; padding: 12px 18px; min-height: 50px; }
+  .fav-add-btn { width: 100%; margin-top: 4px; }
   .history-card {
     background: var(--paper);
     border: 1px solid var(--line);
@@ -312,6 +469,12 @@
     </div>
   </div>
 
+  <div class="install-banner" id="installBanner" hidden>
+    <span class="ib-text" id="installText"></span>
+    <button class="ib-btn" id="installBtn" type="button" hidden>📲 홈 화면에 앱 설치</button>
+    <button class="ib-close" id="installClose" type="button" aria-label="설치 안내 닫기">✕</button>
+  </div>
+
   <div class="card">
     <div class="card-head">
       <span class="day-badge" id="dayBadge">2026-12-17 · 오늘</span>
@@ -337,10 +500,36 @@
 
     <div class="actions">
       <button class="btn btn-primary" id="saveBtn" type="button">오늘의 말 저장</button>
-      <button class="btn btn-secondary" id="shareBoxBtn" type="button">카톡 공유 문구 보기</button>
     </div>
-    <div id="shareBox" style="display:none;margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);background:var(--bg);font-size:13px;white-space:pre-wrap;user-select:text;-webkit-user-select:text;"></div>
-    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-label"><span>📤 오늘의 문장 보내기</span></div>
+    <div class="share-actions">
+      <button class="btn btn-share" id="shareNowBtn" type="button">바로 보내기</button>
+      <button class="btn btn-secondary" id="copyBtn" type="button">문구 복사</button>
+      <button class="btn btn-secondary" id="smsBtn" type="button">문자 바로 열기</button>
+      <button class="btn btn-secondary" id="contactsBtn" type="button" hidden>주소록에서 고르기</button>
+    </div>
+    <p class="ios-note" id="iosNote" hidden>아이폰은 [바로 보내기]를 누르면 내 연락처·카톡방이 바로 뜹니다</p>
+
+    <details class="share-preview" id="sharePreview">
+      <summary>보낼 문구 미리보기</summary>
+      <div class="share-box" id="shareBox"></div>
+    </details>
+
+    <div class="divider"></div>
+
+    <div class="section-label"><span>⭐ 자주 보내는 사람</span><span class="fav-count" id="favCount"></span></div>
+    <p class="fav-hint" id="favHint">가족·지인을 저장해 두면 이름 한 번으로 문자창이 문구와 함께 열려요. (내 폰에만 저장 · 서버 전송 0건)</p>
+    <div class="fav-list" id="favList"></div>
+    <div class="fav-form" id="favForm" hidden>
+      <input id="favName" type="text" placeholder="별명 (예: 딸)" maxlength="20" autocomplete="off" aria-label="별명">
+      <input id="favPhone" type="tel" inputmode="tel" placeholder="휴대폰 번호 (예: 010-1234-5678)" maxlength="20" autocomplete="off" aria-label="휴대폰 번호">
+      <button class="btn btn-primary" id="favSaveBtn" type="button">저장</button>
+      <button class="btn btn-secondary" id="favCancelBtn" type="button">취소</button>
+    </div>
+    <button class="btn btn-secondary fav-add-btn" id="favAddBtn" type="button">＋ 자주 보내는 사람 추가</button>
   </div>
 
   <div class="history-card">
@@ -352,8 +541,9 @@
     </div>
   </div>
 
-  <p class="foot-tip">지인에게 보낼 때는 [카톡 공유 문구 보기]를 눌러 나온 문구를 길게 눌러 복사한 뒤 카톡에 붙여넣으세요.</p>
+  <p class="foot-tip">[바로 보내기]를 누르면 카톡·문자·메일을 골라 바로 보낼 수 있어요. 기록은 이 폰에만 저장됩니다.</p>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const QUOTES = [
@@ -407,6 +597,18 @@ const streakBadge = document.getElementById('streakBadge');
 const historyTitle = document.getElementById('historyTitle');
 const archiveWrap = document.getElementById('archiveWrap');
 const archiveList = document.getElementById('archiveList');
+let toastTimer = null;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  toast.textContent = '';
+}
 
 function isoOf(d) {
   const y = d.getFullYear();
@@ -502,8 +704,8 @@ function render() {
   const saved = localStorage.getItem(keyForDate(selectedDate)) || '';
   myLine.value = saved;
   savedMark.textContent = saved.trim() ? '저장됨 ✓' : '';
-  document.getElementById('shareBox').style.display = 'none';
-  toast.textContent = '';
+  updateSharePreview();
+  hideToast();
   renderDots();
   updateStreak();
 }
@@ -531,23 +733,269 @@ document.getElementById('shuffleBtn').addEventListener('click', () => {
 document.getElementById('saveBtn').addEventListener('click', () => {
   localStorage.setItem(keyForDate(selectedDate), myLine.value.trim());
   savedMark.textContent = myLine.value.trim() ? '저장됨 ✓' : '';
-  toast.textContent = myLine.value.trim() ? '오늘의 말을 저장했어요!' : '비워 두어 기록을 지웠어요.';
+  updateSharePreview();
+  showToast(myLine.value.trim() ? '오늘의 말을 저장했어요!' : '비워 두어 기록을 지웠어요.');
   renderDots();
   updateStreak();
 });
 
-document.getElementById('shareBoxBtn').addEventListener('click', () => {
-  const box = document.getElementById('shareBox');
+/* ── 보내기 (2027-01-01) ─────────────────────────────────────────
+   · 바로 보내기: navigator.share 1탭(아이폰·안드로이드 공통)
+   · 문구 복사  : clipboard.writeText + 구형 textarea 폴백
+   · 문자 바로 열기: iOS는 sms:번호&body=, Android는 sms:번호?body=
+   · 자주 보내는 사람: 이 폰의 localStorage에만 저장(서버 전송 0건)
+   · 주소록에서 고르기: ContactsManager를 지원하는 안드로이드 크롬에서만 노출 ── */
+const FAV_KEY = 'today_sentence_favs_v1';
+const CONTACTS_NOTE_KEY = 'today_sentence_contacts_note_v1';
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+function buildShareText() {
   const item = quoteForDate(selectedDate);
   const mine = myLine.value.trim() || item.s;
-  box.textContent = `[오늘의 문장 · ${isoOf(selectedDate)}]\n“${item.q}”\n\n✍️ 나의 말\n${mine}`;
-  box.style.display = box.style.display === 'none' ? 'block' : 'none';
-  if (box.style.display === 'block') {
-    toast.textContent = '아래 문구를 길게 눌러 복사해서 카톡에 붙여넣으세요!';
+  return `[오늘의 문장 · ${isoOf(selectedDate)}]\n“${item.q}”\n\n✍️ 나의 말\n${mine}`;
+}
+
+function updateSharePreview() {
+  const box = document.getElementById('shareBox');
+  if (box) box.textContent = buildShareText();
+}
+
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+function smsHref(number, body) {
+  const num = String(number || '').replace(/[^0-9+]/g, '');
+  const b = encodeURIComponent(body);
+  return IS_IOS ? ('sms:' + num + '&body=' + b) : ('sms:' + num + '?body=' + b);
+}
+
+function openSms(number) {
+  window.location.href = smsHref(number, buildShareText());
+}
+
+function loadFavs() {
+  try {
+    const raw = localStorage.getItem(FAV_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (f) { return f && f.name && f.phone; });
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveFavs(list) {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function renderFavs() {
+  const list = loadFavs();
+  const wrap = document.getElementById('favList');
+  wrap.innerHTML = '';
+  document.getElementById('favHint').hidden = list.length > 0;
+  document.getElementById('favCount').textContent = list.length ? list.length + '명' : '';
+  list.forEach(function (f) {
+    const chip = document.createElement('div');
+    chip.className = 'fav-chip';
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'fav-go';
+    go.textContent = '💬 ' + f.name;
+    go.setAttribute('aria-label', f.name + '에게 문자 보내기');
+    go.addEventListener('click', function () { openSms(f.phone); });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'fav-del';
+    del.setAttribute('aria-label', f.name + ' 삭제');
+    del.textContent = '✕';
+    del.addEventListener('click', function () {
+      const cur = loadFavs().filter(function (x) { return !(x.name === f.name && x.phone === f.phone); });
+      saveFavs(cur);
+      renderFavs();
+      showToast(f.name + ' 님을 지웠어요.');
+    });
+    chip.appendChild(go);
+    chip.appendChild(del);
+    wrap.appendChild(chip);
+  });
+}
+
+function closeFavForm() {
+  document.getElementById('favForm').hidden = true;
+  document.getElementById('favAddBtn').hidden = false;
+  document.getElementById('favName').value = '';
+  document.getElementById('favPhone').value = '';
+}
+
+document.getElementById('favAddBtn').addEventListener('click', function () {
+  document.getElementById('favForm').hidden = false;
+  document.getElementById('favAddBtn').hidden = true;
+  document.getElementById('favName').focus();
+});
+document.getElementById('favCancelBtn').addEventListener('click', closeFavForm);
+document.getElementById('favSaveBtn').addEventListener('click', function () {
+  const name = document.getElementById('favName').value.trim();
+  const phone = document.getElementById('favPhone').value.trim();
+  if (!name) { showToast('별명을 적어 주세요.'); document.getElementById('favName').focus(); return; }
+  if (phone.replace(/[^0-9]/g, '').length < 7) { showToast('휴대폰 번호를 확인해 주세요.'); document.getElementById('favPhone').focus(); return; }
+  const list = loadFavs();
+  list.push({ name: name, phone: phone });
+  saveFavs(list);
+  closeFavForm();
+  renderFavs();
+  showToast(name + ' 님을 저장했어요! (내 폰에만 저장)');
+});
+document.getElementById('favPhone').addEventListener('keydown', function (ev) {
+  if (ev.key === 'Enter') { ev.preventDefault(); document.getElementById('favSaveBtn').click(); }
+});
+
+document.getElementById('shareNowBtn').addEventListener('click', function () {
+  const text = buildShareText();
+  if (navigator.share) {
+    navigator.share({ title: '오늘의 문장', text: text }).then(function () {
+      showToast('공유 창을 열었어요.');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      copyText(text).then(function (ok) {
+        showToast(ok ? '바로 보내기를 쓸 수 없어 문구를 복사했어요!' : '이 브라우저는 바로 보내기를 지원하지 않아요.');
+      });
+    });
+  } else {
+    copyText(text).then(function (ok) {
+      showToast(ok ? '이 브라우저는 바로 보내기를 지원하지 않아 문구를 복사했어요!' : '이 브라우저는 바로 보내기를 지원하지 않아요.');
+    });
   }
 });
 
+document.getElementById('copyBtn').addEventListener('click', function () {
+  copyText(buildShareText()).then(function (ok) {
+    showToast(ok ? '복사됐어요!' : '복사가 안 됐어요. [보낼 문구 미리보기]를 길게 눌러 복사해 주세요.');
+  });
+});
+
+document.getElementById('smsBtn').addEventListener('click', function () {
+  openSms('');
+});
+
+(function () {
+  const contactsBtn = document.getElementById('contactsBtn');
+  if ('contacts' in navigator && 'ContactsManager' in window) {
+    contactsBtn.hidden = false;
+    contactsBtn.addEventListener('click', function () {
+      navigator.contacts.select(['tel'], { multiple: false }).then(function (contacts) {
+        if (!contacts || !contacts.length) return;
+        const tels = contacts[0].tel || [];
+        const num = tels.find(function (t) { return t && String(t).trim(); });
+        if (!num) { showToast('번호가 없는 연락처예요.'); return; }
+        openSms(num);
+      }).catch(function () {
+        showToast('주소록을 열지 못했어요. [문자 바로 열기]를 써 주세요.');
+      });
+    });
+  } else if (IS_IOS) {
+    document.getElementById('iosNote').hidden = false;
+  }
+})();
+
+myLine.addEventListener('input', updateSharePreview);
+renderFavs();
+
 render();
+</script>
+<script>
+/* ── 홈 화면 설치 안내 (2027-01-01, iOS·Android 자동 판별) ─────
+   · 이미 홈 화면 앱(standalone)이면 숨김
+   · Android Chrome: beforeinstallprompt를 잡아 [홈 화면에 앱 설치] 1탭 버튼
+   · iOS Safari: 애플 정책상 자동 설치가 안 돼 [공유(↑) → 홈 화면에 추가] 1줄 안내
+   · 닫으면 이 폰(localStorage)에만 기억합니다. 서버 전송 0건 ── */
+(function () {
+  var DISMISS_KEY = 'today_sentence_install_tip_v1';
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+  var banner = document.getElementById('installBanner');
+  var text = document.getElementById('installText');
+  var installBtn = document.getElementById('installBtn');
+  var closeBtn = document.getElementById('installClose');
+  if (!banner) return;
+
+  function isStandalone() {
+    return (window.navigator.standalone === true) ||
+      !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  }
+  function dismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  closeBtn.addEventListener('click', function () {
+    try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+    banner.hidden = true;
+  });
+  if (isStandalone() || dismissed()) return;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var deferredPrompt = null;
+
+  function showBanner(msg, withButton) {
+    text.textContent = msg;
+    installBtn.hidden = !withButton;
+    banner.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!dismissed()) showBanner('📲 홈 화면에 앱으로 설치하면 앱처럼 바로 열려요', true);
+  });
+
+  installBtn.addEventListener('click', function () {
+    if (!deferredPrompt) return;
+    var p = deferredPrompt;
+    deferredPrompt = null;
+    p.prompt();
+    if (p.userChoice && p.userChoice.then) {
+      p.userChoice.then(function () { banner.hidden = true; });
+    } else {
+      banner.hidden = true;
+    }
+  });
+
+  window.addEventListener('appinstalled', function () { banner.hidden = true; });
+
+  if (isIOS) {
+    showBanner('📱 홈 화면에 설치: 사파리 하단 공유(↑) → [홈 화면에 추가]', false);
+  } else if (isAndroid) {
+    setTimeout(function () {
+      if (deferredPrompt || !banner.hidden || dismissed()) return;
+      showBanner('📱 홈 화면에 설치: 크롬 오른쪽 위 ⋮ → [홈 화면에 추가]', false);
+    }, 2500);
+  }
+})();
 </script>
 <script>
 /* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
@@ -555,7 +1003,7 @@ render();
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20261228-1';
+var APP_VER = '20270101-1';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now());
 };
