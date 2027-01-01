@@ -184,10 +184,33 @@
     gap: 10px;
   }
   .hstat {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    position: relative;
+    width: 100%;
     background: rgb(255 255 255 / .11);
+    border: 1px solid rgb(255 255 255 / .18);
     border-radius: 14px;
     padding: 12px;
     min-width: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .hstat:active { transform: scale(.98); background: rgb(255 255 255 / .19); }
+  .hstat:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+  .hstat-chev {
+    position: absolute;
+    top: 9px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    opacity: .58;
+    pointer-events: none;
   }
   .hstat-label {
     font-size: 12px;
@@ -239,9 +262,59 @@
   .date-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     margin-bottom: 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+  }
+  /* ── 날짜 이동 화살표 (2027-01-01 v2) — ◀◀ ◀ 2027. 1. 1. ▶ ▶▶ 1줄 유지, 탭 영역 44×44
+     · 글자 대신 단색 인라인 SVG 삼각형이라 아이폰에서 파란 이모지로 바뀌지 않습니다.
+     · ◀ / ▶ = 1일, ◀◀ / ▶▶ = 1달 이동. 가운데 날짜를 누르면 달력 피커가 열립니다. ── */
+  .date-nav {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--fill);
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .date-nav svg { display: block; fill: currentColor; }
+  .date-nav.dbl { color: var(--run); }
+  .date-nav:active { transform: scale(.95); }
+  .date-nav:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .date-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 46px;
+    padding: 0 4px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border: 1.5px solid var(--fill);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.12;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .date-btn:active { background: var(--fill); }
+  .date-btn:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .date-main { font-size: 17px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
+  .date-sub { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  @media (max-width: 350px) {
+    .date-nav { width: 40px; }
+    .date-main { font-size: 15.5px; }
   }
   input[type="date"], input[type="number"], input[type="text"] {
     appearance: none;
@@ -731,6 +804,232 @@
   .btn, button, input, select, textarea { font-weight: 700; }
   .btn { font-size: 16px; }
   .log-row, .stat-label { font-weight: 600; }
+
+  /* ── 상세 시트 · 달력 피커 · 목표 편집 (2027-01-01 v20270101-2) ── */
+  .today-chip {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .today-chip[hidden] { display: none; }
+  .today-chip:active { transform: scale(.96); }
+  .today-chip:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgb(0 0 0 / .64);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-overlay[hidden] { display: none; }
+  .sheet {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 22px 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -10px 40px rgb(0 0 0 / .35);
+    animation: sheetUp 180ms ease-out;
+  }
+  @keyframes sheetUp { from { transform: translateY(26px); opacity: .65; } to { transform: none; opacity: 1; } }
+  @media (min-width: 680px) {
+    .sheet-overlay { align-items: center; padding: 24px; }
+    .sheet { border-radius: 22px; }
+  }
+  .sheet-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px 10px 20px;
+    border-bottom: 1px solid var(--fill);
+  }
+  .sheet-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    min-width: 0;
+  }
+  .sheet-close {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .sheet-close:active { transform: scale(.96); }
+  .sheet-close:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .sheet-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 14px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  .sum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sum-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .sum-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-bottom: 3px; white-space: nowrap; }
+  .sum-val { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+  .sum-unit { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 2px; }
+  .sum-val .sum-unit.u-block { display: block; margin-left: 0; margin-top: 2px; font-size: 11.5px; line-height: 1.1; }
+  .sheet-sub { font-size: 14.5px; font-weight: 800; color: var(--quiet); margin: 14px 0 8px; }
+  .rec-list { display: flex; flex-direction: column; gap: 6px; }
+  .rec-row {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--fill);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .rec-row:active { background: var(--fill); }
+  .rec-row:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .rec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+  .rec-date { font-size: 15.5px; font-weight: 800; }
+  .rec-line { font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+  .rec-line .q { color: var(--quiet); font-weight: 700; margin-right: 2px; }
+  .rec-memo { font-size: 12.5px; font-weight: 600; color: var(--quiet); margin-top: 2px; line-height: 1.45; }
+  .empty-box {
+    text-align: center;
+    padding: 26px 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--quiet);
+    line-height: 1.6;
+  }
+  .goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .goal-field label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; }
+  .goal-field input { width: 100%; text-align: center; font-size: 24px; font-weight: 800; min-height: 56px; }
+  .goal-msg { min-height: 22px; font-size: 13.5px; font-weight: 700; color: var(--ok); margin: 2px 0 8px; line-height: 1.4; }
+  .goal-msg.err { color: var(--high); }
+  .goal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .goal-note { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.55; margin: 10px 0 0; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 0 0 8px; }
+  .cal-title { flex: 1 1 auto; min-width: 0; margin: 0; text-align: center; white-space: nowrap; font-size: 19px; font-weight: 800; line-height: 1.25; }
+  .cal-nav {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--fill);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .cal-nav svg { display: block; fill: currentColor; }
+  .cal-nav.cal-nav-year { color: var(--run); }
+  .cal-nav:active { background: var(--fill); }
+  .cal-nav:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .cal-return { display: flex; justify-content: center; margin: 0 0 8px; }
+  .cal-return[hidden] { display: none; }
+  .cal-return-btn {
+    min-height: 40px;
+    padding: 4px 14px;
+    border: 1.5px solid var(--run);
+    border-radius: 999px;
+    background: var(--run-bg);
+    color: var(--run);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .cal-return-btn:active { opacity: .8; }
+  .cal-return-btn:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: var(--quiet); text-align: center; }
+  .cal-dow span:first-child { color: var(--sys); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .cal-cell {
+    min-height: 48px;
+    padding: 3px 0 2px;
+    border-radius: 11px;
+    border: 1.5px solid var(--fill);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    touch-action: manipulation;
+    line-height: 1;
+  }
+  .cal-cell.empty { border: none; pointer-events: none; }
+  .cal-cell:active { background: var(--fill); }
+  .cal-cell:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  .cal-cell.today { border-color: var(--key); }
+  .cal-cell.sel { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  .cal-cell.done { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .cal-cell.sel.done { box-shadow: inset 0 0 0 2px var(--ok); }
+  .cal-cell.static { cursor: default; pointer-events: none; }
+  .cal-marks { display: flex; align-items: center; justify-content: center; gap: 2px; height: 5px; }
+  .mk { width: 5px; height: 5px; border-radius: 999px; display: inline-block; }
+  .mk.bp { background: var(--sys); }
+  .mk.med { background: var(--ok); }
+  .mk.ex { background: var(--run); }
+  .cal-cell.sel .mk { box-shadow: 0 0 0 1px var(--card); }
+  @media (max-width: 350px) {
+    .cal-head { gap: 3px; }
+    .cal-nav { width: 40px; height: 40px; }
+    .cal-title { font-size: 16.5px; }
+  }
 </style>
 </head>
 <body>
@@ -759,33 +1058,44 @@
       </div>
     </div>
     <div class="hero-stats">
-      <div class="hstat">
+      <button type="button" class="hstat" id="statAvg" data-sheet="avg" aria-label="가정 평균 상세 기록 열기">
+        <svg class="hstat-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="hstat-label">가정 평균</div>
         <div class="hstat-val" id="avgHome">--/--<span class="hstat-unit"></span></div>
-      </div>
-      <div class="hstat">
+      </button>
+      <button type="button" class="hstat" id="statGoal" data-sheet="goal" aria-label="내 목표 보기·수정">
+        <svg class="hstat-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="hstat-label">내 목표</div>
-        <div class="hstat-val">140/90<span class="hstat-unit">mmHg</span></div>
-      </div>
-      <div class="hstat">
+        <div class="hstat-val"><span id="goalHome">140/90</span><span class="hstat-unit">mmHg</span></div>
+      </button>
+      <button type="button" class="hstat" id="statMed" data-sheet="med" aria-label="복약 체크 상세 기록 열기">
+        <svg class="hstat-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="hstat-label">복약 체크</div>
         <div class="hstat-val" id="medCount">0<span class="hstat-unit">일</span></div>
-      </div>
-      <div class="hstat">
+      </button>
+      <button type="button" class="hstat" id="statRun" data-sheet="run" aria-label="운동 상세 기록 열기">
+        <svg class="hstat-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="hstat-label">운동</div>
         <div class="hstat-val" id="runSummary">0<span class="hstat-unit">일 · 0km</span></div>
-      </div>
+      </button>
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="todayCard">
     <div class="card-head">
       <h2 class="card-title">오늘 기록</h2>
+      <button type="button" class="today-chip" id="todayBtn" hidden aria-label="오늘 날짜로 돌아가기">오늘</button>
       <span class="caption" id="saveStatus">자동 저장 · 날짜별 보관</span>
     </div>
-    <div class="date-row">
-      <input type="date" id="dateInput" aria-label="기록 날짜">
-      <span class="shift-pill" id="shiftBadge">오늘</span>
+    <div class="date-row" id="dateRow">
+      <button type="button" class="date-nav dbl" id="prevMonthBtn" aria-label="한 달 전 날짜로"><svg width="29" height="17" viewBox="0 0 24 14" aria-hidden="true" focusable="false"><path d="M10.4 1.2 1.5 7l8.9 5.8z"/><path d="M21.5 1.2 12.6 7l8.9 5.8z"/></svg></button>
+      <button type="button" class="date-nav" id="prevDayBtn" aria-label="하루 전 날짜로"><svg width="16" height="19" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M11.2 1.2 1.4 7l9.8 5.8z"/></svg></button>
+      <button type="button" class="date-btn" id="dateBtn" aria-haspopup="dialog" aria-label="날짜 선택 달력 열기">
+        <span class="date-main" id="dateMain">2027. 1. 1.</span>
+        <span class="date-sub" id="shiftBadge">오늘</span>
+      </button>
+      <button type="button" class="date-nav" id="nextDayBtn" aria-label="하루 후 날짜로"><svg width="16" height="19" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M0.8 1.2 10.6 7 .8 12.8z"/></svg></button>
+      <button type="button" class="date-nav dbl" id="nextMonthBtn" aria-label="한 달 후 날짜로"><svg width="29" height="17" viewBox="0 0 24 14" aria-hidden="true" focusable="false"><path d="M2.5 1.2 11.4 7l-8.9 5.8z"/><path d="M13.6 1.2 22.5 7l-8.9 5.8z"/></svg></button>
     </div>
     <div class="seg" role="tablist">
       <button type="button" id="tabAM" class="active" data-slot="am">아침</button>
@@ -961,13 +1271,13 @@
   <section class="card">
     <div class="card-head">
       <h2 class="card-title">추이 그래프</h2>
-      <span class="caption">점선: 목표 140 · 참고 90</span>
+      <span class="caption" id="bpGoalCaption">점선: 목표 140 · 참고 90</span>
     </div>
     <div class="chart-wrap" id="chartWrap"></div>
     <div class="legend">
       <span class="leg-item"><span class="dot" style="background:var(--sys)"></span>최고(수축기)</span>
       <span class="leg-item"><span class="dot" style="background:var(--dia)"></span>최저(이완기)</span>
-      <span class="leg-item"><span class="dot" style="background:var(--quiet)"></span>점선 140 / 90 기준</span>
+      <span class="leg-item"><span class="dot" style="background:var(--quiet)"></span><span id="bpGoalLegend">점선 140 / 90 기준</span></span>
     </div>
   </section>
 
@@ -1025,14 +1335,37 @@
   </section>
 </div>
 
+<div class="sheet-overlay" id="sheetOverlay" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="sheetTitle">상세</h2>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕ 닫기</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   const PREFIX = "bp.";
   const SEED = {}; // 빈 상태에서 시작 (개인 데이터 0건)
 
   const $ = id => document.getElementById(id);
-  const dateInput = $("dateInput");
+  const dateMain = $("dateMain");
+  const dateBtn = $("dateBtn");
   const shiftBadge = $("shiftBadge");
+  const todayBtn = $("todayBtn");
+  const saveStatus = $("saveStatus");
+  const prevDayBtn = $("prevDayBtn");
+  const nextDayBtn = $("nextDayBtn");
+  const prevMonthBtn = $("prevMonthBtn");
+  const nextMonthBtn = $("nextMonthBtn");
+  const goalHome = $("goalHome");
+  const sheetOverlay = $("sheetOverlay");
+  const sheet = $("sheet");
+  const sheetTitle = $("sheetTitle");
+  const sheetBody = $("sheetBody");
+  const sheetClose = $("sheetClose");
   const tabAM = $("tabAM");
   const tabPM = $("tabPM");
   const tabRun = $("tabRun");
@@ -1082,6 +1415,31 @@
   let slot = "am";
   let currentTags = new Set();
   let currentMed = false;
+  let selDate = "";
+
+  /* ── 목표 (기본 140/90) ──
+     · localStorage 키는 "bpGoal" 하나만 새로 추가한다. (기존 bp.YYYY-MM-DD 기록은 그대로)
+     · "bp."로 시작하지 않으므로 loadAll()이 날짜 기록으로 착각하지 않는다. ── */
+  const GOAL_KEY = "bpGoal";
+  const DEFAULT_GOAL = { sys: 140, dia: 90 };
+  function getGoal() {
+    try {
+      const raw = localStorage.getItem(GOAL_KEY);
+      if (raw) {
+        const g = JSON.parse(raw);
+        const sys = Number(g && g.sys), dia = Number(g && g.dia);
+        if (Number.isFinite(sys) && Number.isFinite(dia) && sys >= 80 && sys <= 250 && dia >= 40 && dia <= 160 && dia < sys) return { sys: Math.round(sys), dia: Math.round(dia) };
+      }
+    } catch (e) {}
+    return { sys: DEFAULT_GOAL.sys, dia: DEFAULT_GOAL.dia };
+  }
+  function setGoal(sys, dia) {
+    localStorage.setItem(GOAL_KEY, JSON.stringify({ sys, dia }));
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
 
   function legacyTypeToKey(type) {
     if (type === "걷기") return "walk";
@@ -1175,6 +1533,56 @@
     return `${y}-${m}-${day}`;
   }
 
+  /* ── 날짜 선택 줄 + 달력 피커 (2027-01-01 v20270101-2) ──
+     · ◀ / ▶: 1일 이동  · ◀◀ / ▶▶: 1달 이동  · 가운데 날짜 탭 → 달력 피커
+     · 모든 날짜는 "YYYY-MM-DD" 문자열(기존 bp.YYYY-MM-DD 키와 동일) 그대로 쓴다. ── */
+  const WD_KR = ["일", "월", "화", "수", "목", "금", "토"];
+  function parseISO(dt) {
+    const p = String(dt).split("-").map(Number);
+    return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+  }
+  function isoOf(d) {
+    const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+  function fmtDateKr(dt) {
+    const d = parseISO(dt);
+    return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+  }
+  function dateShort(dt) {
+    const d = parseISO(dt);
+    return `${d.getMonth() + 1}.${d.getDate()}`;
+  }
+  function dateLong(dt) {
+    const d = parseISO(dt);
+    return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. (${WD_KR[d.getDay()]})`;
+  }
+  function addDays(dt, n) {
+    const d = parseISO(dt);
+    d.setDate(d.getDate() + n);
+    return isoOf(d);
+  }
+  function addMonths(dt, n) {
+    const d = parseISO(dt);
+    const y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+    const last = new Date(y, m + 1, 0).getDate();
+    return isoOf(new Date(y, m, Math.min(day, last)));
+  }
+  function renderDateBar() {
+    dateMain.textContent = fmtDateKr(selDate);
+    shiftBadge.textContent = dateBadgeText(selDate);
+    const isToday = selDate === todayStr();
+    todayBtn.hidden = isToday;
+    saveStatus.hidden = !isToday;
+    dateBtn.setAttribute("aria-label", `${fmtDateKr(selDate)} 날짜 선택 달력 열기`);
+  }
+  function setSelDate(dt) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) return;
+    selDate = dt;
+    renderDateBar();
+    syncForm();
+  }
+
   function loadAll() {
     const map = {};
     for (const k of Object.keys(SEED)) map[k] = JSON.parse(JSON.stringify(SEED[k]));
@@ -1232,7 +1640,7 @@
   }
 
   function syncForm() {
-    const dt = dateInput.value;
+    const dt = selDate;
     shiftBadge.textContent = dateBadgeText(dt);
     const rec = getRecord(dt);
     const isRun = slot === "run";
@@ -1286,8 +1694,9 @@
   }
 
   function statusOf(sys, dia) {
-    if (sys >= 140 || dia >= 90) return { cls: "high", label: "주의" };
-    if (sys >= 135 || dia >= 85) return { cls: "warn", label: "관찰" };
+    const g = getGoal();
+    if (sys >= g.sys || dia >= g.dia) return { cls: "high", label: "주의" };
+    if (sys >= g.sys - 5 || dia >= g.dia - 5) return { cls: "warn", label: "관찰" };
     return { cls: "ok", label: "양호" };
   }
 
@@ -1316,11 +1725,15 @@
     const yOf = v => pt + (maxY - Math.max(minY, Math.min(maxY, v))) / (maxY - minY) * (H - pt - pb);
     const xOf = i => pts.length <= 1 ? (pl + (W - pr)) / 2 : pl + i / (pts.length - 1) * (W - pl - pr);
 
-    const gridYs = [80, 90, 120, 140, 160];
+    const gridYs = (() => {
+      const gg = getGoal();
+      return Array.from(new Set([80, 120, 160, gg.sys, gg.dia])).sort((a, b) => a - b);
+    })();
+    const goalRef = getGoal();
     let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="혈압 추이">`;
     gridYs.forEach(gy => {
       const y = yOf(gy);
-      const isRef = gy === 140 || gy === 90;
+      const isRef = gy === goalRef.sys || gy === goalRef.dia;
       svg += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="currentColor" stroke-opacity="${isRef ? 0.35 : 0.1}" stroke-dasharray="${isRef ? "4 4" : ""}"/>`;
       svg += `<text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--quiet)">${gy}</text>`;
     });
@@ -1545,6 +1958,11 @@
     $("runGoalCaption").textContent = runDays ? `누적 ${runTotalMin}분 · ${runTotalKm.toFixed(1)}km (${subParts.join(" / ")})` : "목표 30분 · 점선 기준";
     $("rowCount").textContent = `${dates.length}일 기록`;
 
+    const goalNow = getGoal();
+    goalHome.textContent = `${goalNow.sys}/${goalNow.dia}`;
+    $("bpGoalCaption").textContent = `점선: 목표 ${goalNow.sys} · 참고 ${goalNow.dia}`;
+    $("bpGoalLegend").textContent = `점선 ${goalNow.sys} / ${goalNow.dia} 기준`;
+
     const list = $("logList");
     list.innerHTML = "";
     if (!dates.length) {
@@ -1597,8 +2015,7 @@
         ${badgeInfo ? `<span class="badge ${badgeInfo.cls}">${badgeInfo.label}</span>` : ""}
       `;
       row.addEventListener("click", () => {
-        dateInput.value = dt;
-        syncForm();
+        setSelDate(dt);
         window.scrollTo({ top: 140, behavior: "smooth" });
       });
       list.appendChild(row);
@@ -1649,7 +2066,13 @@
   tabPM.addEventListener("click", () => setSlot("pm"));
   tabRun.addEventListener("click", () => setSlot("run"));
   tabWt.addEventListener("click", () => setSlot("wt"));
-  dateInput.addEventListener("change", syncForm);
+
+  prevDayBtn.addEventListener("click", () => setSelDate(addDays(selDate, -1)));
+  nextDayBtn.addEventListener("click", () => setSelDate(addDays(selDate, 1)));
+  prevMonthBtn.addEventListener("click", () => setSelDate(addMonths(selDate, -1)));
+  nextMonthBtn.addEventListener("click", () => setSelDate(addMonths(selDate, 1)));
+  todayBtn.addEventListener("click", () => setSelDate(todayStr()));
+  dateBtn.addEventListener("click", () => openCalendarPicker());
 
   quickSlow30.addEventListener("click", () => {
     slowMinInput.value = "30";
@@ -1690,7 +2113,7 @@
   });
 
   function toggleMed() {
-    const dt = dateInput.value || todayStr();
+    const dt = selDate || todayStr();
     currentMed = !currentMed;
     medToggle.classList.toggle("done", currentMed);
     medToggle.setAttribute("aria-checked", currentMed ? "true" : "false");
@@ -1709,7 +2132,7 @@
 
   document.querySelectorAll("#tagChips .chip").forEach(ch => {
     ch.addEventListener("click", () => {
-      const dt = dateInput.value || todayStr();
+      const dt = selDate || todayStr();
       const t = ch.dataset.tag;
       if (currentTags.has(t)) currentTags.delete(t);
       else currentTags.add(t);
@@ -1725,7 +2148,7 @@
   });
 
   saveBtn.addEventListener("click", () => {
-    const dt = dateInput.value || todayStr();
+    const dt = selDate || todayStr();
     const rec = getRecord(dt);
     if (slot === "run") {
       const readEx = (minEl, kmEl, hrEl) => {
@@ -1894,7 +2317,400 @@
     reader.readAsText(f, "utf-8");
   });
 
-  dateInput.value = todayStr();
+  /* ── 바텀시트/모달 공통 (2027-01-01 v20270101-2) ─────────────────────
+     · 카드 4개(가정 평균·내 목표·복약 체크·운동)와 날짜 달력 피커가 같이 씀
+     · 닫기: 우상단 [✕ 닫기](44×44+) · 배경 탭 · ESC ── */
+  let sheetOpener = null;
+  function onSheetKey(e) {
+    if (sheetOverlay.hidden) return;
+    if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); closeSheet(); return; }
+    if (e.key === "Tab") {
+      const f = Array.from(sheet.querySelectorAll("button:not([disabled]), input:not([disabled]), [href], select, textarea")).filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function openSheet(title, buildBody) {
+    sheetOpener = document.activeElement;
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = "";
+    buildBody(sheetBody);
+    sheetOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    sheetBody.scrollTop = 0;
+    document.addEventListener("keydown", onSheetKey);
+    setTimeout(() => { try { sheetClose.focus({ preventScroll: true }); } catch (e) { try { sheetClose.focus(); } catch (e2) {} } }, 30);
+  }
+  function closeSheet() {
+    if (sheetOverlay.hidden) return;
+    sheetOverlay.hidden = true;
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", onSheetKey);
+    const op = sheetOpener;
+    sheetOpener = null;
+    if (op && op.focus) { try { op.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  sheetClose.addEventListener("click", closeSheet);
+  sheetOverlay.addEventListener("click", e => { if (e.target === sheetOverlay) closeSheet(); });
+
+  function goToDate(dt, nextSlot) {
+    closeSheet();
+    setSelDate(dt);
+    if (nextSlot) setSlot(nextSlot);
+    const card = $("todayCard");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast.textContent = `${dateLong(dt)} 기록으로 이동했어요`;
+    clearTimeout(goToDate._t);
+    goToDate._t = setTimeout(() => { toast.textContent = ""; }, 2400);
+  }
+
+  function recDates(all) {
+    return Object.keys(all).filter(dt => /^\d{4}-\d{2}-\d{2}$/.test(dt)).sort().reverse();
+  }
+  function hasBp(rec) {
+    return !!(rec && ((rec.am && rec.am.sys && rec.am.dia) || (rec.pm && rec.pm.sys && rec.pm.dia)));
+  }
+  function hasEx(rec) {
+    if (!rec) return false;
+    const ex = getExercises(rec);
+    if (ex.slow || ex.walk || ex.run) return true;
+    const st = getStrength(rec);
+    return !!(st.pushup || st.grip || st.hang || st.squat || st.lunge);
+  }
+  function slotInfo(s) {
+    if (!s || !s.sys || !s.dia) return null;
+    const rs = (Array.isArray(s.readings) && s.readings.length ? s.readings : [{ sys: s.sys, dia: s.dia, hr: s.hr || null }]).filter(x => x && x.sys && x.dia);
+    if (!rs.length) return null;
+    return { rs, sys: Number(s.sys), dia: Number(s.dia), hr: s.hr ? Number(s.hr) : null };
+  }
+  function slotLineHtml(label, s) {
+    const info = slotInfo(s);
+    if (!info) return "";
+    let txt;
+    if (info.rs.length >= 2) {
+      txt = `${info.rs.map((x, i) => `${i + 1}회 ${x.sys}/${x.dia}`).join(" · ")} → <strong>평균 ${info.sys}/${info.dia}</strong>`;
+    } else {
+      txt = `<strong>${info.sys}/${info.dia}</strong>`;
+    }
+    const hr = info.hr ? ` · 맥박 ${info.hr}` : "";
+    return `<div class="rec-line"><span class="q">${label}</span>${txt}${hr}</div>`;
+  }
+
+  /* 1) 가정 평균 — 혈압 측정된 날 최신순: 아침 1·2회/평균, 저녁 1·2회/평균, 맥박, 목표 대비 상태 */
+  function openAvgSheet() {
+    openSheet("가정 평균 상세", (body) => {
+      const all = loadAll();
+      const dts = recDates(all);
+      const reads = [];
+      const rows = [];
+      dts.forEach(dt => {
+        const r = all[dt] || {};
+        const am = r.am && r.am.sys && r.am.dia ? r.am : null;
+        const pm = r.pm && r.pm.sys && r.pm.dia ? r.pm : null;
+        if (am) reads.push(am);
+        if (pm) reads.push(pm);
+        if (am || pm) rows.push({ dt, am, pm });
+      });
+      if (!rows.length) {
+        body.innerHTML = `<div class="empty-box">아직 혈압 기록이 없어요.<br>위 <strong>오늘 기록</strong>에서 첫 혈압을 적어 보세요.</div>`;
+        return;
+      }
+      const as = Math.round(reads.reduce((a, b) => a + Number(b.sys), 0) / reads.length);
+      const ad = Math.round(reads.reduce((a, b) => a + Number(b.dia), 0) / reads.length);
+      const g = getGoal();
+      const avgStatus = statusOf(as, ad);
+      let html = `<div class="sum-grid">
+        <div class="sum-box"><div class="sum-label">전체 가정 평균</div><div class="sum-val">${as}/${ad}<span class="sum-unit u-block">mmHg</span></div></div>
+        <div class="sum-box"><div class="sum-label">측정한 날</div><div class="sum-val">${rows.length}<span class="sum-unit">일 · ${reads.length}회</span></div></div>
+        <div class="sum-box"><div class="sum-label">목표 ${g.sys}/${g.dia} 대비</div><div class="sum-val" style="color:var(--${avgStatus.cls})">${avgStatus.label}</div></div>
+      </div>
+      <div class="sheet-sub">날짜별 기록 (최신순 · 날짜를 누르면 그날로 이동)</div>
+      <div class="rec-list">`;
+      rows.forEach(({ dt, am, pm }) => {
+        const vals = [am, pm].filter(Boolean);
+        const ds = Math.round(vals.reduce((a, b) => a + Number(b.sys), 0) / vals.length);
+        const dd = Math.round(vals.reduce((a, b) => a + Number(b.dia), 0) / vals.length);
+        const st = statusOf(ds, dd);
+        html += `<button type="button" class="rec-row" data-dt="${dt}">
+          <div class="rec-top"><span class="rec-date">${dateLong(dt)}</span><span class="badge ${st.cls}">${st.label}</span></div>
+          ${slotLineHtml("아침", am)}${slotLineHtml("저녁", pm)}
+        </button>`;
+      });
+      html += `</div>`;
+      body.innerHTML = html;
+      body.querySelectorAll(".rec-row").forEach(el => el.addEventListener("click", () => goToDate(el.dataset.dt, "am")));
+    });
+  }
+
+  /* 2) 내 목표 — 현재 목표 표시 + 바로 수정·저장 (기본 140/90, 저장 키 bpGoal) */
+  function openGoalSheet() {
+    openSheet("내 목표", (body) => {
+      const g = getGoal();
+      body.innerHTML = `
+        <div class="sum-grid" style="grid-template-columns:1fr">
+          <div class="sum-box"><div class="sum-label">지금 목표</div><div class="sum-val" id="goalNowVal">${g.sys}/${g.dia}<span class="sum-unit">mmHg</span></div></div>
+        </div>
+        <div class="goal-grid">
+          <div class="goal-field"><label for="goalSysInput">최고 (수축기)</label><input type="number" id="goalSysInput" inputmode="numeric" min="80" max="250" value="${g.sys}"></div>
+          <div class="goal-field"><label for="goalDiaInput">최저 (이완기)</label><input type="number" id="goalDiaInput" inputmode="numeric" min="40" max="160" value="${g.dia}"></div>
+        </div>
+        <div class="goal-msg" id="goalMsg" role="status"></div>
+        <div class="goal-actions">
+          <button type="button" class="btn sub" id="goalResetBtn">기본값 140/90</button>
+          <button type="button" class="btn" id="goalSaveBtn">목표 저장</button>
+        </div>
+        <p class="goal-note">가정혈압 목표는 보통 140/90 미만이에요. 담당 의사가 정한 목표가 있으면 그 수치를 넣어 주세요. 저장하면 카드 숫자·그래프 점선·상태 표시(양호·관찰·주의)가 이 목표에 맞춰 바로 바뀝니다. 기존 기록은 그대로 남아요.</p>`;
+      const sysIn = body.querySelector("#goalSysInput"), diaIn = body.querySelector("#goalDiaInput"), msg = body.querySelector("#goalMsg");
+      const nowVal = body.querySelector("#goalNowVal");
+      function save() {
+        const sys = Number(sysIn.value), dia = Number(diaIn.value);
+        if (!Number.isInteger(sys) || !Number.isInteger(dia) || sys < 80 || sys > 250 || dia < 40 || dia > 160) {
+          msg.textContent = "숫자를 확인해 주세요 (최고 80~250, 최저 40~160)";
+          msg.classList.add("err");
+          return;
+        }
+        if (dia >= sys) {
+          msg.textContent = "최저(이완기)는 최고(수축기)보다 낮아야 해요";
+          msg.classList.add("err");
+          return;
+        }
+        setGoal(sys, dia);
+        msg.classList.remove("err");
+        msg.textContent = `목표를 ${sys}/${dia} mmHg로 저장했어요 ✓`;
+        nowVal.innerHTML = `${sys}/${dia}<span class="sum-unit">mmHg</span>`;
+        render();
+      }
+      body.querySelector("#goalSaveBtn").addEventListener("click", save);
+      body.querySelector("#goalResetBtn").addEventListener("click", () => { sysIn.value = DEFAULT_GOAL.sys; diaIn.value = DEFAULT_GOAL.dia; save(); });
+    });
+  }
+
+  /* 3) 복약 체크 — 완료한 날짜 최신순 + 총 일수·연속 일수 + 해당 달 미니 달력 */
+  function medStreak(all) {
+    let d = parseISO(todayStr());
+    if (!(all[todayStr()] && all[todayStr()].med)) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (n < 3660) {
+      const k = isoOf(d);
+      if (all[k] && all[k].med) { n++; d.setDate(d.getDate() - 1); } else break;
+    }
+    return n;
+  }
+  function openMedSheet() {
+    openSheet("복약 체크 상세", (body) => {
+      const all = loadAll();
+      const dts = recDates(all);
+      const medDts = dts.filter(dt => all[dt] && all[dt].med);
+      const streak = medStreak(all);
+      const sd = parseISO(selDate);
+      let viewY = sd.getFullYear(), viewM = sd.getMonth();
+      body.innerHTML = `
+        <div class="sum-grid">
+          <div class="sum-box"><div class="sum-label">복용 완료</div><div class="sum-val">${medDts.length}<span class="sum-unit">일</span></div></div>
+          <div class="sum-box"><div class="sum-label">연속 복용</div><div class="sum-val">${streak}<span class="sum-unit">일</span></div></div>
+          <div class="sum-box"><div class="sum-label">최근 복용일</div><div class="sum-val" style="font-size:17px">${medDts.length ? dateShort(medDts[0]) : "--"}</div></div>
+        </div>
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="medCalPrev" aria-label="이전 달 보기"><svg width="16" height="19" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M11.2 1.2 1.4 7l9.8 5.8z"/></svg></button>
+          <p class="cal-title" id="medCalTitle" style="font-size:17px"></p>
+          <button type="button" class="cal-nav" id="medCalNext" aria-label="다음 달 보기"><svg width="16" height="19" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M0.8 1.2 10.6 7 .8 12.8z"/></svg></button>
+        </div>
+        <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="medCalGrid"></div>
+        <div class="sheet-sub">복용한 날 (최신순 · 날짜를 누르면 그날로 이동)</div>
+        <div class="rec-list" id="medList"></div>`;
+      const grid = body.querySelector("#medCalGrid");
+      const title = body.querySelector("#medCalTitle");
+      const list = body.querySelector("#medList");
+      function renderMiniCal() {
+        title.textContent = `${viewY}년 ${viewM + 1}월 · 복약`;
+        const pm = new Date(viewY, viewM - 1, 1), nm = new Date(viewY, viewM + 1, 1);
+        body.querySelector("#medCalPrev").setAttribute("aria-label", `이전 달 (${pm.getFullYear()}년 ${pm.getMonth() + 1}월) 보기`);
+        body.querySelector("#medCalNext").setAttribute("aria-label", `다음 달 (${nm.getFullYear()}년 ${nm.getMonth() + 1}월) 보기`);
+        grid.innerHTML = "";
+        const firstDow = new Date(viewY, viewM, 1).getDay();
+        const days = new Date(viewY, viewM + 1, 0).getDate();
+        const today = todayStr();
+        for (let i = 0; i < firstDow; i++) {
+          const b = document.createElement("span");
+          b.className = "cal-cell empty";
+          b.setAttribute("aria-hidden", "true");
+          grid.appendChild(b);
+        }
+        for (let d = 1; d <= days; d++) {
+          const iso = isoOf(new Date(viewY, viewM, d));
+          const done = !!(all[iso] && all[iso].med);
+          const cell = document.createElement("span");
+          cell.className = "cal-cell static";
+          if (iso === today) cell.classList.add("today");
+          if (iso === selDate) cell.classList.add("sel");
+          if (done) cell.classList.add("done");
+          cell.innerHTML = `<span class="cal-num">${d}</span><span class="cal-marks">${done ? '<span class="mk med"></span>' : ""}</span>`;
+          cell.setAttribute("aria-label", `${viewM + 1}월 ${d}일${done ? " 복약 완료" : ""}`);
+          grid.appendChild(cell);
+        }
+      }
+      body.querySelector("#medCalPrev").addEventListener("click", () => { const m = new Date(viewY, viewM - 1, 1); viewY = m.getFullYear(); viewM = m.getMonth(); renderMiniCal(); });
+      body.querySelector("#medCalNext").addEventListener("click", () => { const m = new Date(viewY, viewM + 1, 1); viewY = m.getFullYear(); viewM = m.getMonth(); renderMiniCal(); });
+      renderMiniCal();
+      if (!medDts.length) {
+        list.innerHTML = `<div class="empty-box">아직 복약 체크 기록이 없어요.<br><strong>오늘 기록</strong>에서 <strong>혈압약 복용</strong>을 눌러 체크해 보세요.</div>`;
+        return;
+      }
+      list.innerHTML = medDts.map(dt => `<button type="button" class="rec-row" data-dt="${dt}">
+          <div class="rec-top"><span class="rec-date">${dateLong(dt)}</span><span class="badge ok">복용 ✓</span></div>
+        </button>`).join("");
+      list.querySelectorAll(".rec-row").forEach(el => el.addEventListener("click", () => goToDate(el.dataset.dt)));
+    });
+  }
+
+  /* 4) 운동 — 운동 기록된 날짜 최신순 + 총 일수·총 거리·총 시간 (기존 필드 그대로) */
+  function openRunSheet() {
+    openSheet("운동 상세", (body) => {
+      const all = loadAll();
+      const dts = recDates(all);
+      const rows = [];
+      let totalMin = 0, totalKm = 0;
+      dts.forEach(dt => {
+        const r = all[dt];
+        if (!hasEx(r)) return;
+        const ex = getExercises(r);
+        const st = getStrength(r);
+        let min = 0, km = 0;
+        EX_TYPES.forEach(({ key }) => { if (ex[key]) { min += ex[key].min; if (ex[key].km) km += ex[key].km; } });
+        totalMin += min;
+        totalKm += km;
+        rows.push({ dt, r, ex, st });
+      });
+      if (!rows.length) {
+        body.innerHTML = `<div class="empty-box">아직 운동 기록이 없어요.<br>위 <strong>운동</strong> 탭에서 슬로조깅·걷기·달리기를 기록해 보세요.</div>`;
+        return;
+      }
+      const ST_LABEL = [
+        ["pushup", "팔굽혀펴기", "pushup-tag"],
+        ["grip", "완력기", "grip-tag"],
+        ["hang", "매달리기(1분)", "hang-tag"],
+        ["squat", "스쿼트", "squat-tag"],
+        ["lunge", "런지", "lunge-tag"]
+      ];
+      let html = `<div class="sum-grid">
+        <div class="sum-box"><div class="sum-label">운동한 날</div><div class="sum-val">${rows.length}<span class="sum-unit">일</span></div></div>
+        <div class="sum-box"><div class="sum-label">총 거리</div><div class="sum-val">${totalKm.toFixed(1)}<span class="sum-unit">km</span></div></div>
+        <div class="sum-box"><div class="sum-label">총 시간</div><div class="sum-val">${totalMin}<span class="sum-unit">분</span></div></div>
+      </div>
+      <div class="sheet-sub">날짜별 운동 (최신순 · 날짜를 누르면 그날로 이동)</div>
+      <div class="rec-list">`;
+      rows.forEach(({ dt, r, ex, st }) => {
+        const lines = [];
+        EX_TYPES.forEach(({ key, label, cls }) => {
+          const v = ex[key];
+          if (!v) return;
+          const parts = [`${v.min}분`];
+          if (v.km) parts.push(`${v.km.toFixed(1)}km`);
+          if (v.hr) parts.push(`${v.hr}bpm`);
+          lines.push(`<div class="rec-line"><span class="${cls}">${label}</span> ${parts.join(" · ")}</div>`);
+        });
+        const stParts = [];
+        ST_LABEL.forEach(([k, name, cls]) => { if (st[k]) stParts.push(`<span class="${cls}">${name} ${st[k]}</span>`); });
+        if (stParts.length) lines.push(`<div class="rec-line">${stParts.join(" · ")}</div>`);
+        if (r.memo) lines.push(`<div class="rec-memo">메모: ${esc(r.memo)}</div>`);
+        html += `<button type="button" class="rec-row" data-dt="${dt}">
+          <div class="rec-top"><span class="rec-date">${dateLong(dt)}</span></div>
+          ${lines.join("")}
+        </button>`;
+      });
+      html += `</div>`;
+      body.innerHTML = html;
+      body.querySelectorAll(".rec-row").forEach(el => el.addEventListener("click", () => goToDate(el.dataset.dt, "run")));
+    });
+  }
+
+  /* ── 달력 피커 (오늘의 문장 v20270101-5와 같은 모양) ──
+     · ◀◀ / ▶▶: 1년 이동 · ◀ / ▶: 1달 이동 · 기록 있는 날은 작은 점 표시
+     · 날짜를 누르면 그 날짜로 이동하며 닫힘 · 지금 달이 아닐 때만 [이번 달] 칩 ── */
+  let calY = 2027, calM = 0;
+  function openCalendarPicker() {
+    const d = parseISO(selDate);
+    calY = d.getFullYear();
+    calM = d.getMonth();
+    openSheet("날짜 선택", (body) => {
+      body.innerHTML = `
+        <div class="cal-head">
+          <button type="button" class="cal-nav cal-nav-year" id="calPrevYearBtn" aria-label="이전 해 보기"><svg width="29" height="17" viewBox="0 0 24 14" aria-hidden="true" focusable="false"><path d="M10.4 1.2 1.5 7l8.9 5.8z"/><path d="M21.5 1.2 12.6 7l8.9 5.8z"/></svg></button>
+          <button type="button" class="cal-nav" id="calPrevBtn" aria-label="이전 달 보기"><svg width="16" height="19" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M11.2 1.2 1.4 7l9.8 5.8z"/></svg></button>
+          <p class="cal-title" id="calTitle">2027년 1월</p>
+          <button type="button" class="cal-nav" id="calNextBtn" aria-label="다음 달 보기"><svg width="16" height="19" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M0.8 1.2 10.6 7 .8 12.8z"/></svg></button>
+          <button type="button" class="cal-nav cal-nav-year" id="calNextYearBtn" aria-label="다음 해 보기"><svg width="29" height="17" viewBox="0 0 24 14" aria-hidden="true" focusable="false"><path d="M2.5 1.2 11.4 7l-8.9 5.8z"/><path d="M13.6 1.2 22.5 7l-8.9 5.8z"/></svg></button>
+        </div>
+        <div class="cal-return" id="calReturnRow" hidden><button type="button" class="cal-return-btn" id="calThisMonthBtn" aria-label="이번 달 달력으로 돌아가기">이번 달</button></div>
+        <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend" style="margin-top:12px;justify-content:center;gap:14px">
+          <span class="leg-item"><span class="mk bp"></span>혈압</span>
+          <span class="leg-item"><span class="mk med"></span>복약</span>
+          <span class="leg-item"><span class="mk ex"></span>운동</span>
+        </div>`;
+      const grid = body.querySelector("#calGrid");
+      const title = body.querySelector("#calTitle");
+      const retRow = body.querySelector("#calReturnRow");
+      const prevY = body.querySelector("#calPrevYearBtn"), prevM = body.querySelector("#calPrevBtn"), nextM = body.querySelector("#calNextBtn"), nextY = body.querySelector("#calNextYearBtn");
+      function renderCal() {
+        const now = parseISO(todayStr());
+        const all = loadAll();
+        title.textContent = `${calY}년 ${calM + 1}월`;
+        const pm = new Date(calY, calM - 1, 1), nm = new Date(calY, calM + 1, 1);
+        prevY.setAttribute("aria-label", `이전 해 (${calY - 1}년 ${calM + 1}월) 보기`);
+        prevM.setAttribute("aria-label", `이전 달 (${pm.getFullYear()}년 ${pm.getMonth() + 1}월) 보기`);
+        nextM.setAttribute("aria-label", `다음 달 (${nm.getFullYear()}년 ${nm.getMonth() + 1}월) 보기`);
+        nextY.setAttribute("aria-label", `다음 해 (${calY + 1}년 ${calM + 1}월) 보기`);
+        retRow.hidden = (calY === now.getFullYear() && calM === now.getMonth());
+        grid.innerHTML = "";
+        const firstDow = new Date(calY, calM, 1).getDay();
+        const days = new Date(calY, calM + 1, 0).getDate();
+        const today = todayStr();
+        for (let i = 0; i < firstDow; i++) {
+          const b = document.createElement("span");
+          b.className = "cal-cell empty";
+          b.setAttribute("aria-hidden", "true");
+          grid.appendChild(b);
+        }
+        for (let dd = 1; dd <= days; dd++) {
+          const iso = isoOf(new Date(calY, calM, dd));
+          const r = all[iso];
+          const marks = [];
+          if (hasBp(r)) marks.push('<span class="mk bp"></span>');
+          if (r && r.med) marks.push('<span class="mk med"></span>');
+          if (hasEx(r)) marks.push('<span class="mk ex"></span>');
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-cell";
+          if (iso === today) btn.classList.add("today");
+          if (iso === selDate) btn.classList.add("sel");
+          btn.setAttribute("data-dt", iso);
+          btn.setAttribute("aria-label", `${calY}년 ${calM + 1}월 ${dd}일${marks.length ? " · 기록 있음" : ""} — 이 날짜 보기`);
+          btn.innerHTML = `<span class="cal-num">${dd}</span><span class="cal-marks">${marks.join("")}</span>`;
+          btn.addEventListener("click", () => goToDate(iso));
+          grid.appendChild(btn);
+        }
+      }
+      prevY.addEventListener("click", () => { const m = new Date(calY, calM - 12, 1); calY = m.getFullYear(); calM = m.getMonth(); renderCal(); });
+      prevM.addEventListener("click", () => { const m = new Date(calY, calM - 1, 1); calY = m.getFullYear(); calM = m.getMonth(); renderCal(); });
+      nextM.addEventListener("click", () => { const m = new Date(calY, calM + 1, 1); calY = m.getFullYear(); calM = m.getMonth(); renderCal(); });
+      nextY.addEventListener("click", () => { const m = new Date(calY, calM + 12, 1); calY = m.getFullYear(); calM = m.getMonth(); renderCal(); });
+      body.querySelector("#calThisMonthBtn").addEventListener("click", () => { const now = new Date(); calY = now.getFullYear(); calM = now.getMonth(); renderCal(); });
+      renderCal();
+    });
+  }
+
+  $("statAvg").addEventListener("click", openAvgSheet);
+  $("statGoal").addEventListener("click", openGoalSheet);
+  $("statMed").addEventListener("click", openMedSheet);
+  $("statRun").addEventListener("click", openRunSheet);
+
+  selDate = todayStr();
+  renderDateBar();
   syncForm();
   render();
 })();
@@ -1905,7 +2721,7 @@
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270101-1';
+var APP_VER = '20270101-2';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now());
 };
