@@ -101,75 +101,82 @@
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
-    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
   }
   .wrap {
     max-width: 760px;
     margin: 0 auto;
-    padding: 0 16px 24px;
+    padding: 0 16px 6px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 6px;
   }
   .hero {
     background: linear-gradient(160deg, #0e5b4f 0%, #0a3f37 100%);
     color: #FFFFFF;
-    border-radius: 0 0 22px 22px;
+    border-radius: 0 0 18px 18px;
     margin: 0 -16px;
-    padding: calc(18px + env(safe-area-inset-top)) 34px 20px;
+    padding: calc(6px + env(safe-area-inset-top)) 30px 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 4px;
   }
   .hero-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    gap: 8px;
   }
   html { font-size: 18.5px; -webkit-text-size-adjust: 100%; }
   body { font-weight: 600; }
   .hero-title {
     margin: 0;
-    font-size: 24px;
+    font-size: 22px;
+    line-height: 1.15;
     font-weight: 800;
     letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .hero-sub {
-    margin: 4px 0 0;
-    font-size: 15px;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.3;
     font-weight: 600;
     color: rgb(255 255 255 / .88);
+    white-space: nowrap;
   }
   .dday {
     background: rgb(255 255 255 / .18);
     border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 14px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    line-height: 1.25;
     font-weight: 700;
     white-space: nowrap;
   }
   .hero-tools {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    flex: 0 1 auto;
+    min-width: 0;
   }
   .refresh-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    min-height: 34px;
-    padding: 5px 12px;
+    gap: 3px;
+    min-height: 26px;
+    padding: 4px 9px;
     border-radius: 999px;
     border: 1px solid rgb(255 255 255 / .45);
     background: rgb(255 255 255 / .16);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 11.5px;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
@@ -181,7 +188,7 @@
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 6px;
   }
   .hstat {
     appearance: none;
@@ -191,8 +198,8 @@
     width: 100%;
     background: rgb(255 255 255 / .11);
     border: 1px solid rgb(255 255 255 / .18);
-    border-radius: 14px;
-    padding: 12px;
+    border-radius: 12px;
+    padding: 5px 10px 6px;
     min-width: 0;
     color: inherit;
     font: inherit;
@@ -205,28 +212,29 @@
   .hstat:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
   .hstat-chev {
     position: absolute;
-    top: 9px;
-    right: 8px;
-    width: 18px;
-    height: 18px;
+    top: 7px;
+    right: 6px;
+    width: 15px;
+    height: 15px;
     opacity: .58;
     pointer-events: none;
   }
   .hstat-label {
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.2;
     color: rgb(255 255 255 / .72);
-    margin-bottom: 4px;
+    margin-bottom: 1px;
   }
   .hstat-val {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.08;
     letter-spacing: -0.02em;
   }
   .hstat-unit {
     display: inline-block;
     white-space: nowrap;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 500;
     color: rgb(255 255 255 / .78);
     margin-left: 2px;
@@ -234,14 +242,14 @@
   .card {
     background: var(--card);
     border-radius: 20px;
-    padding: 18px;
+    padding: 14px;
   }
   .card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 6px;
   }
   .card-title {
     margin: 0;
@@ -262,45 +270,47 @@
   .date-row {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 6px;
     flex-wrap: nowrap;
   }
-  /* ── 날짜 이동 화살표 (2027-01-01 v2) — ◀◀ ◀ 2027. 1. 1. ▶ ▶▶ 1줄 유지, 탭 영역 44×44
+  /* ── 날짜 이동 화살표 (2027-01-01 v3) — ◀◀ ◀ 2027. 12. 31. ▶ ▶▶ 1줄 유지, 날짜 글자와 화살표가 절대 겹치지 않게
      · 글자 대신 단색 인라인 SVG 삼각형이라 아이폰에서 파란 이모지로 바뀌지 않습니다.
-     · ◀ / ▶ = 1일, ◀◀ / ▶▶ = 1달 이동. 가운데 날짜를 누르면 달력 피커가 열립니다. ── */
+     · ◀ / ▶ = 1일, ◀◀ / ▶▶ = 1달 이동. 가운데 날짜를 누르면 달력 피커가 열립니다.
+     · 화살표 폭을 40px(≤364px: 36px, ≤334px: 32px)로 줄이고 가운데 날짜 버튼이 남는 폭을 모두 씁니다. ── */
   .date-nav {
     flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 42px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 1.5px solid var(--fill);
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--fill);
     color: var(--text);
     line-height: 1;
     cursor: pointer;
     touch-action: manipulation;
   }
-  .date-nav svg { display: block; fill: currentColor; }
+  .date-nav svg { display: block; width: 24px; height: 14px; fill: currentColor; }
+  .date-nav:not(.dbl) svg { width: 14px; height: 16px; }
   .date-nav.dbl { color: var(--run); }
   .date-nav:active { transform: scale(.95); }
   .date-nav:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
   .date-btn {
     flex: 1 1 auto;
     min-width: 0;
-    height: 46px;
-    padding: 0 4px;
+    height: 44px;
+    padding: 0 6px;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1px;
+    gap: 0;
     border: 1.5px solid var(--fill);
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--card);
     color: var(--text);
     font: inherit;
@@ -310,11 +320,26 @@
   }
   .date-btn:active { background: var(--fill); }
   .date-btn:focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
-  .date-main { font-size: 17px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
-  .date-sub { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
-  @media (max-width: 350px) {
-    .date-nav { width: 40px; }
-    .date-main { font-size: 15.5px; }
+  .date-main { display: block; max-width: 100%; font-size: 17px; font-weight: 800; line-height: 1.2; white-space: nowrap; letter-spacing: -0.01em; }
+  .date-sub { display: block; font-size: 10.5px; font-weight: 700; line-height: 1.2; color: var(--quiet); white-space: nowrap; }
+  /* 좁은 화면: 화살표를 더 슬림하게, 날짜 글자는 한 줄 그대로 — 360px·320px에서도 겹침 0 */
+  @media (max-width: 364px) {
+    .date-row { gap: 5px; }
+    .date-nav { width: 36px; height: 40px; }
+    .date-main { font-size: 16px; }
+    #todayCard { padding-left: 12px; padding-right: 12px; }
+  }
+  @media (max-width: 334px) {
+    .date-row { gap: 4px; }
+    .date-nav { width: 32px; height: 40px; }
+    .date-nav svg { width: 20px; height: 12px; }
+    .date-nav:not(.dbl) svg { width: 12px; height: 14px; }
+    .date-main { font-size: 15px; }
+    #todayCard { padding-left: 10px; padding-right: 10px; }
+    .hero { padding-left: 22px; padding-right: 22px; }
+    .hero-title { font-size: 20px; }
+    .dday { font-size: 11px; padding: 4px 7px; }
+    .refresh-btn { font-size: 11px; padding: 4px 7px; }
   }
   input[type="date"], input[type="number"], input[type="text"] {
     appearance: none;
@@ -358,10 +383,10 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     background: var(--fill);
-    border-radius: 12px;
-    padding: 4px;
-    gap: 4px;
-    margin-bottom: 14px;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 6px;
   }
   .seg button {
     appearance: none;
@@ -369,10 +394,10 @@
     background: transparent;
     color: var(--quiet);
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    min-height: 40px;
-    border-radius: 9px;
+    min-height: 30px;
+    border-radius: 8px;
     cursor: pointer;
     padding: 0 4px;
     transition: transform 120ms ease-out, opacity 120ms ease-out;
@@ -543,27 +568,41 @@
   }
   .ex-mini-btn:active { transform: scale(.97); }
   .round-label {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    line-height: 1.15;
+    font-weight: 800;
     color: var(--quiet);
-    margin: 2px 0 6px;
+    margin: 0 0 2px;
   }
   .avg-preview {
     background: var(--fill);
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-size: 13px;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 12.5px;
     color: var(--quiet);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    min-height: 42px;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    margin-bottom: 6px;
+    min-height: 0;
+    line-height: 1.3;
   }
+  /* 자동 평균 — 2027-01-01 v3: '자동 평균 · 140/98 mmHg · 맥박 59' 딱 1줄 */
+  #avgPreview {
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  #avgPreview .avg-extra { color: var(--quiet); }
   .avg-preview strong {
     color: var(--text);
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14.5px;
+    font-weight: 800;
+    white-space: nowrap;
   }
   .wt-tag {
     color: var(--wt);
@@ -586,32 +625,36 @@
   .num-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   .field label {
     display: block;
-    font-size: 12px;
+    font-size: 12.5px;
+    line-height: 1.2;
     color: var(--quiet);
-    margin-bottom: 6px;
-    font-weight: 500;
+    margin-bottom: 2px;
+    font-weight: 600;
+    white-space: nowrap;
   }
   .field input {
     width: 100%;
     text-align: center;
-    font-size: 20px;
-    font-weight: 700;
-    min-height: 52px;
+    font-size: 22px;
+    font-weight: 800;
+    min-height: 40px;
+    border-radius: 10px;
   }
   .med-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     background: var(--fill);
-    border-radius: 14px;
-    padding: 12px 14px;
-    min-height: 52px;
-    margin-bottom: 12px;
+    border-radius: 12px;
+    padding: 5px 12px;
+    min-height: 34px;
+    margin-bottom: 6px;
     cursor: pointer;
     user-select: none;
     transition: transform 120ms ease-out;
@@ -621,16 +664,26 @@
   }
   .med-left {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
   }
   .med-name {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .med-toggle .caption {
+    font-size: 11.5px;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .check {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border-radius: 999px;
     border: 1.5px solid var(--quiet);
     display: inline-flex;
@@ -645,11 +698,12 @@
     border-color: var(--key);
   }
   .med-toggle:not(.done) .check svg { opacity: 0; }
+  /* 상태 태그 6개 — 2027-01-01 v3: 3×2 그리드(2줄) */
   .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 6px;
   }
   .chip {
     appearance: none;
@@ -657,22 +711,28 @@
     background: var(--fill);
     color: var(--quiet);
     font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    min-height: 36px;
-    padding: 0 12px;
+    font-size: clamp(11px, 3.2vw, 12.5px);
+    font-weight: 600;
+    min-height: 28px;
+    padding: 0 3px;
     border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.1;
+    text-align: center;
     transition: transform 120ms ease-out;
   }
   .chip.on {
     background: var(--key);
     color: var(--on-key);
   }
-  .memo-input {
+  input.memo-input {
     width: 100%;
-    font-size: 14px;
-    margin-bottom: 14px;
+    font-size: 13.5px;
+    min-height: 36px;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    border-radius: 10px;
   }
   .btn {
     appearance: none;
@@ -682,8 +742,8 @@
     font: inherit;
     font-size: 15px;
     font-weight: 600;
-    min-height: 48px;
-    border-radius: 14px;
+    min-height: 44px;
+    border-radius: 12px;
     width: 100%;
     cursor: pointer;
     display: inline-flex;
@@ -707,12 +767,13 @@
   }
   .toast {
     text-align: center;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ok);
-    font-weight: 600;
-    min-height: 18px;
-    margin-top: 8px;
+    font-weight: 700;
+    min-height: 0;
+    margin-top: 4px;
   }
+  .toast:empty { display: none; }
   .chart-wrap {
     width: 100%;
     overflow-x: auto;
@@ -1030,6 +1091,81 @@
     .cal-nav { width: 40px; height: 40px; }
     .cal-title { font-size: 16.5px; }
   }
+
+  /* ══ 2027-01-01 v20270101-3 — 한 화면 압축 + 추이·기록 시트 ══ */
+  #todayCard { padding-top: 9px; padding-bottom: 9px; border-radius: 18px; }
+  #todayCard .card-title { font-size: 18px; line-height: 1.2; }
+  #todayCard .card-head .caption { font-size: 12px; line-height: 1.25; }
+  .today-chip { min-height: 30px; padding: 0 11px; font-size: 12.5px; }
+  #saveBtn { min-height: 40px; }
+  /* 기록 저장하기 바로 아래 — 추이·기록 목록은 별도 버튼으로 열기 */
+  .btn.sub.trend-btn {
+    margin-top: 6px;
+    min-height: 40px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+  /* 추이·기록 목록 시트 안에서는 카드 껍데기를 벗겨 시트 본문에 바로 붙게 */
+  #trendHome[hidden] { display: none !important; }
+  .trend-wrap .card { padding: 0; background: transparent; border-radius: 0; }
+  .trend-wrap .card + .card { margin-top: 14px; padding-top: 14px; border-top: 1.5px solid var(--fill); }
+  .trend-wrap .card-head { margin-bottom: 8px; }
+  .trend-wrap .card-title { font-size: 17px; }
+  .trend-wrap .caption, .trend-wrap .safety { font-size: 13px; }
+  .trend-wrap .btn-row { margin-top: 8px; }
+  .trend-wrap .log-row { padding: 10px 8px; }
+
+  /* 낮은 화면(390×760·360×740 등) — 여백만 더 조여 딱 1화면 */
+  @media (max-height: 800px) {
+    .hero { padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 6px; gap: 3px; }
+    .hstat { padding: 4px 10px 5px; }
+    #todayCard { padding-top: 8px; padding-bottom: 8px; }
+    .card-head { margin-bottom: 4px; }
+    .date-row { margin-bottom: 4px; }
+    .seg { margin-bottom: 4px; }
+    .seg button { min-height: 28px; }
+    .num-grid { margin-bottom: 4px; }
+    .field input { min-height: 38px; }
+    .avg-preview { padding: 2px 10px; margin-bottom: 4px; }
+    .med-toggle { min-height: 32px; padding: 4px 12px; margin-bottom: 4px; }
+    .chip { min-height: 26px; }
+    .chips { margin-bottom: 4px; }
+    input.memo-input { min-height: 34px; margin-bottom: 4px; }
+    #saveBtn { min-height: 38px; }
+    .btn.sub.trend-btn { min-height: 36px; margin-top: 4px; }
+  }
+  /* 아주 낮은 화면(320×693 = 아이폰 글자 크게 보기 + 상태바·홈바 여백까지 한 화면) — 한 단계 더 */
+  @media (max-height: 710px) {
+    .hero { padding-top: calc(3px + env(safe-area-inset-top)); padding-bottom: 4px; gap: 2px; }
+    .hero-title { font-size: 19px; }
+    .hero-sub { font-size: 11px; }
+    .refresh-btn { min-height: 24px; padding: 3px 8px; }
+    .hero-stats { gap: 5px; }
+    .hstat { padding: 2px 10px 3px; }
+    .hstat-label { font-size: 10.5px; }
+    .hstat-val { font-size: 19px; line-height: 1.05; }
+    #todayCard { padding-top: 5px; padding-bottom: 5px; border-radius: 16px; }
+    .card-head { margin-bottom: 2px; }
+    #todayCard .card-title { font-size: 17px; }
+    .date-row { margin-bottom: 2px; }
+    .date-btn { height: 36px; }
+    .date-nav { height: 34px; }
+    .date-sub { font-size: 10px; }
+    .seg { padding: 2px; margin-bottom: 2px; }
+    .seg button { min-height: 26px; font-size: 13px; }
+    .round-label { font-size: 11px; line-height: 1.1; margin-bottom: 0; }
+    .field label { font-size: 11px; line-height: 1.15; margin-bottom: 0; }
+    .field input { min-height: 36px; font-size: 22px; }
+    .num-grid { margin-bottom: 3px; }
+    .avg-preview { padding: 1px 10px; margin-bottom: 2px; font-size: 12px; }
+    .avg-preview strong { font-size: 14px; }
+    .med-toggle { min-height: 30px; padding: 3px 12px; margin-bottom: 2px; }
+    .chips { gap: 4px; margin-bottom: 2px; }
+    .chip { min-height: 24px; }
+    input.memo-input { min-height: 32px; margin-bottom: 2px; }
+    #saveBtn { min-height: 36px; }
+    .btn.sub.trend-btn { min-height: 34px; margin-top: 2px; }
+  }
 </style>
 </head>
 <body>
@@ -1048,15 +1184,13 @@
 
   <section class="hero">
     <div class="hero-top">
-      <div>
-        <h1 class="hero-title">혈압결</h1>
-        <p class="hero-sub">매일 아침·저녁 혈압과 운동을 가볍게 기록</p>
-      </div>
+      <h1 class="hero-title">혈압결</h1>
       <div class="hero-tools">
-        <div class="dday" id="ddayLabel">기록은 이 기기에만 저장</div>
+        <span class="dday" id="ddayLabel" title="기록은 이 기기에만 저장">기기에만 저장</span>
         <button type="button" id="btnRefresh" class="refresh-btn" onclick="forceRefreshApp()" aria-label="최신판으로 새로고침">🔄 최신판</button>
       </div>
     </div>
+    <p class="hero-sub">매일 혈압·운동 간편 기록</p>
     <div class="hero-stats">
       <button type="button" class="hstat" id="statAvg" data-sheet="avg" aria-label="가정 평균 상세 기록 열기">
         <svg class="hstat-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1247,7 +1381,7 @@
     <div class="med-toggle" id="medToggle" role="checkbox" aria-checked="false" tabindex="0">
       <div class="med-left">
         <span class="med-name">혈압약 복용</span>
-        <span class="caption">처방대로 매일 같은 시간에</span>
+        <span class="caption">매일 같은 시간</span>
       </div>
       <span class="check" aria-hidden="true">
         <svg class="glyph" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1263,11 +1397,16 @@
       <button type="button" class="chip" data-tag="음주">음주</button>
     </div>
 
-    <input type="text" class="memo-input" id="memoInput" placeholder="메모 (예: 운동 후, 수면 시간, 짠 음식 등)">
+    <input type="text" class="memo-input" id="memoInput" placeholder="메모 (운동 후·수면·짠 음식 등)">
     <button type="button" class="btn" id="saveBtn">기록 저장하기</button>
+    <button type="button" class="btn sub trend-btn" id="openTrendBtn" aria-haspopup="dialog">📈 추이 · 기록 목록 보기</button>
     <div class="toast" id="toast"></div>
   </section>
 
+  <!-- ▼ 추이 그래프·운동·몸무게·기록 목록·안전 안내: 2027-01-01 v3부터 메인 화면에서 분리, [📈 추이 · 기록 목록 보기] 버튼으로 여는 시트 안에서만 보입니다.
+       (내용·기능은 그대로: render()가 이 안의 요소들을 계속 갱신합니다) -->
+  <div id="trendSlot" hidden>
+  <div id="trendHome" class="trend-wrap">
   <section class="card">
     <div class="card-head">
       <h2 class="card-title">추이 그래프</h2>
@@ -1333,6 +1472,8 @@
       <br>입력한 기록은 서버로 전송되지 않고 이 기기의 브라우저에만 저장됩니다.
     </p>
   </section>
+  </div>
+  </div>
 </div>
 
 <div class="sheet-overlay" id="sheetOverlay" hidden>
@@ -1634,9 +1775,9 @@
       avgPreview.innerHTML = `<span>자동 평균</span><strong>-- / --</strong>`;
       return;
     }
-    const cnt = res.readings.length === 2 ? "2회 평균" : "1회 값";
-    const hrTxt = res.hr ? ` · 맥박 ${res.hr}` : "";
-    avgPreview.innerHTML = `<span>자동 평균 (${cnt})</span><strong>${res.sys} / ${res.dia} mmHg${hrTxt}</strong>`;
+    /* 2027-01-01 v3: '자동 평균 · 140/98 mmHg · 맥박 59' 딱 1줄 */
+    const hrTxt = res.hr ? `<span class="avg-extra">· 맥박 ${res.hr}</span>` : "";
+    avgPreview.innerHTML = `<span>자동 평균</span><strong>${res.sys}/${res.dia} mmHg</strong>${hrTxt}`;
   }
 
   function syncForm() {
@@ -2015,8 +2156,13 @@
         ${badgeInfo ? `<span class="badge ${badgeInfo.cls}">${badgeInfo.label}</span>` : ""}
       `;
       row.addEventListener("click", () => {
-        setSelDate(dt);
-        window.scrollTo({ top: 140, behavior: "smooth" });
+        if (trendHome.contains(row)) {
+          /* 시트 안에서 날짜를 때리면 그 날짜로 이동하며 시트를 닫는다 */
+          goToDate(dt);
+        } else {
+          setSelDate(dt);
+          window.scrollTo({ top: 140, behavior: "smooth" });
+        }
       });
       list.appendChild(row);
     });
@@ -2321,6 +2467,8 @@
      · 카드 4개(가정 평균·내 목표·복약 체크·운동)와 날짜 달력 피커가 같이 씀
      · 닫기: 우상단 [✕ 닫기](44×44+) · 배경 탭 · ESC ── */
   let sheetOpener = null;
+  const trendSlot = $("trendSlot");
+  const trendHome = $("trendHome");
   function onSheetKey(e) {
     if (sheetOverlay.hidden) return;
     if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); closeSheet(); return; }
@@ -2345,6 +2493,8 @@
   }
   function closeSheet() {
     if (sheetOverlay.hidden) return;
+    /* 시트 안에 있던 추이·기록 목록을 숨김 보관 자리로 되돌린다 (다음에 열 때 다시 이동) */
+    if (trendHome && trendHome.parentNode !== trendSlot) trendSlot.appendChild(trendHome);
     sheetOverlay.hidden = true;
     document.body.style.overflow = "";
     document.removeEventListener("keydown", onSheetKey);
@@ -2354,6 +2504,16 @@
   }
   sheetClose.addEventListener("click", closeSheet);
   sheetOverlay.addEventListener("click", e => { if (e.target === sheetOverlay) closeSheet(); });
+
+  /* 5) 추이·기록 목록 — 2027-01-01 v3: 메인 화면 아래에 길게 있던 추이 그래프·운동·몸무게·기록 목록·안전 안내를
+        별도 버튼 [📈 추이 · 기록 목록 보기]으로 여는 시트로 분리. 내용·기능(CSV·요약 복사·백업·가져오기)은 그대로. */
+  function openTrendSheet() {
+    openSheet("추이 · 기록 목록", (body) => {
+      body.appendChild(trendHome);
+      render();
+    });
+  }
+  $("openTrendBtn").addEventListener("click", openTrendSheet);
 
   function goToDate(dt, nextSlot) {
     closeSheet();
@@ -2721,7 +2881,7 @@
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270101-2';
+var APP_VER = '20270101-3';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now());
 };
