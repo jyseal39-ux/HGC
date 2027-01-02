@@ -860,10 +860,14 @@
       var hol = HOLIDAYS[key] || null;
 
       if (inMonth) {
-        counts[shift] = (counts[shift] || 0) + 1;
+        /* 휴일 = 일요일·공휴일에 주간·주자 근무한 날 (휴가로 표시한 날은 실제 근무가 아니므로 제외)
+           v7: 휴일 주간·주자는 휴일로만 세고 주간·주자에서는 빼서 중복 집계하지 않는다 (달력 칸 표시는 그대로) */
+        if ((shift === '주간' || shift === '주자') && (dow === 0 || Boolean(hol)) && !isVac) {
+          counts['휴일']++;
+        } else {
+          counts[shift] = (counts[shift] || 0) + 1;
+        }
         if (isVac) counts['휴가']++;
-        /* 휴일 = 일요일·공휴일에 주간 근무한 날 (휴가로 표시한 날은 실제 근무가 아니므로 제외) */
-        if ((dow === 0 || !!hol) && shift === '주간' && !isVac) counts['휴일']++;
       }
 
       var btn = document.createElement('button');
@@ -1977,10 +1981,10 @@
 <script>
 /* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
    앱을 수정해 배포할 때는 이 APP_VER 값과 같은 폴더 version.json의 "ver"을
-   같은 새 값(예: 20270103-6)으로 함께 바꿔 주세요.
+   같은 새 값(예: 20270103-7)으로 함께 바꿔 주세요.
    · localStorage 기록·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270103-6';
+var APP_VER = '20270103-7';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now() + (location.hash || ''));
 };
