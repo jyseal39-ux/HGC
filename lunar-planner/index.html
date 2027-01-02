@@ -221,6 +221,25 @@ details.howto li{margin:6px 0}
 .tool-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tool-row .btn{flex:1 1 140px}
 .ics-status{margin-top:10px;font-weight:700;font-size:.95rem;line-height:1.5;background:var(--green-soft);border-radius:11px;padding:9px 11px}
+/* ---------- 📅 근무표로 보내기 (2027-01-03) ---------- */
+#shiftBackdrop .modal{padding-bottom:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.shift-lead{font-size:.95rem;font-weight:700;line-height:1.45;margin:4px 0 10px;color:#33302C}
+.shift-lab{font-weight:800;font-size:.95rem;margin:4px 0 6px}
+.shift-years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shift-y{min-height:46px;border:2px solid var(--line-strong);border-radius:12px;background:#fff;color:var(--ink);
+  font-size:.95rem;font-weight:800;padding:0 2px;cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums}
+.shift-y[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.shift-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.shift-q{min-height:40px;padding:4px 13px;border:2px solid var(--line-strong);border-radius:999px;background:#fff;color:var(--ink);
+  font-size:.86rem;font-weight:800;cursor:pointer;touch-action:manipulation}
+.shift-sum{margin-top:10px;background:var(--green-soft);border-radius:12px;padding:9px 11px;font-size:.95rem;font-weight:800;line-height:1.45}
+.shift-sum.warn{background:#FFF2CC}
+.shift-sum.err{background:var(--danger-soft);color:#7F1D1D}
+#shiftBackdrop .btn-big{margin-top:8px}
+#shiftBackdrop a.btn{text-decoration:none}
+.shift-file{font-size:.82rem;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.4;overflow-wrap:anywhere}
+.shift-tip{background:#FFF6D9;border-radius:11px;padding:8px 10px;font-size:.86rem;font-weight:600;margin-top:10px;line-height:1.5}
+.shift-sent{margin-top:8px;font-size:.9rem;font-weight:800;color:#0B4F49;line-height:1.45}
 .danger-zone{border-color:#E7A6A0}
 .license{margin:0 0 10px;background:#fff;border:2px solid var(--line);border-radius:14px}
 .license summary{cursor:pointer;font-weight:800;padding:12px 14px;min-height:48px;display:flex;align-items:center;gap:8px;font-size:.93rem}
@@ -342,7 +361,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
 <div id="hgcInstallBar" hidden style="display:none;box-sizing:border-box;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:2px solid #0F766E;background:#E6F4F1;color:#0B4F49;font-family:inherit;font-size:17px;font-weight:800;line-height:1.45;flex-wrap:wrap;align-items:center;gap:8px 10px;">
   <div style="flex:1 1 220px;min-width:0;">
     <div id="hgcInstallText">📱 홈 화면에 앱으로 설치하면 앱처럼 바로 열려요</div>
-    <div style="font-size:14px;font-weight:700;opacity:.82;margin-top:3px;line-height:1.35;word-break:keep-all;">🆕 2027-01-01 업데이트 · 홈 화면 자동 설치 안내 추가</div>
+    <div style="font-size:14px;font-weight:700;opacity:.82;margin-top:3px;line-height:1.35;word-break:keep-all;">🆕 2027-01-03 업데이트 · 📅 근무표로 보내기 추가</div>
   </div>
   <button type="button" id="hgcInstallBtn" hidden style="border:none;border-radius:12px;background:#0F766E;color:#ffffff;font-family:inherit;font-size:17px;font-weight:800;padding:12px 18px;min-height:48px;cursor:pointer;white-space:nowrap;">📲 홈 화면에 앱 설치</button>
   <button type="button" id="hgcInstallClose" aria-label="안내 닫기" style="border:none;background:transparent;color:#0F766E;font-family:inherit;font-size:20px;font-weight:800;min-width:44px;min-height:44px;cursor:pointer;">✕</button>
@@ -455,6 +474,12 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.45}
       <div class="tip">💡 받은 <b>.ics 파일을 눌러 [모두 추가]</b> 하면 끝!<br>
       환갑·칠순·팔순·구순·백수는 <b>30일 전 · 7일 전 · 하루 전</b> 오전 9시 알림 3개가 자동으로 들어가요.<br>
       이미 한 번 넣었다면 다시 넣지 마세요(같은 일정이 두 개 생겨요).</div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🔗 1-2. 근무표로 보내기</h3>
+      <p class="desc">가족 생일·기일·자유 일정을 <b>양력 날짜</b>로 바꿔 <b>근무표</b> 앱으로 보내요. 근무표에 이미 적어 둔 <b>근무·휴가·밑줄·메모는 그대로 두고 합쳐요</b>.</p>
+      <button id="btnShiftSend" class="btn btn-primary btn-big" type="button">📅 근무표로 보내기</button>
     </div>
 
     <div class="tool-card">
@@ -639,6 +664,32 @@ SOFTWARE.</pre>
 
 <!-- ▼ 사진 고르기 (카드 공란·모달에서 함께 사용) -->
 <input id="photoFile" type="file" accept="image/*" hidden>
+
+<!-- ▼ 📅 근무표로 보내기 (2027-01-03) -->
+<div id="shiftBackdrop" class="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shiftTitle">
+    <div class="modal-top">
+      <h2 id="shiftTitle">📅 근무표로 보내기</h2>
+      <button type="button" class="x-btn" id="shiftClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="shift-lead">가족 생일·기일·일정을 <b>양력 날짜</b>로 바꿔 근무표에 보내요. 근무표에 이미 있는 기록은 <b>지우지 않고 합쳐요</b>.</p>
+    <div class="shift-lab">보낼 연도 (여러 개 고를 수 있어요)</div>
+    <div class="shift-years" id="shiftYears" role="group" aria-label="보낼 연도"></div>
+    <div class="shift-quick">
+      <button type="button" class="shift-q" data-preset="all">전체</button>
+      <button type="button" class="shift-q" data-preset="lastThis">2026~2027</button>
+      <button type="button" class="shift-q" data-preset="thisNext">올해+내년</button>
+    </div>
+    <div class="shift-sum" id="shiftSum" role="status"></div>
+    <button type="button" class="btn btn-primary btn-big" id="shiftCopy">📋 복사하기 (JSON)</button>
+    <button type="button" class="btn btn-big" id="shiftSave">💾 파일로 저장</button>
+    <div class="shift-file" id="shiftFile"></div>
+    <a class="btn btn-green btn-big" id="shiftGo" href="#" hidden>🔗 근무표 바로 열기</a>
+    <p class="shift-sent" id="shiftSent" role="status" hidden></p>
+    <p class="shift-tip">📱 <b>아이폰 홈 화면 앱끼리는 보안상 저장소가 분리돼</b> 있어요. 그래서 <b>[복사하기]</b>나 <b>[파일로 저장]</b>으로 옮기는 방식이에요.<br>
+    근무표 → <b>⚙️ 패턴·백업 → 🌿 챙김이 연동</b>에서 <b>붙여넣기 칸</b>에 붙여넣고 <b>[📋 붙여넣은 내용 불러오기]</b>를 누르거나, <b>[📂 챙김이 파일]</b>로 골라 주세요.</p>
+  </div>
+</div>
 
 <!-- ▼ 확인 상자 (alert/confirm 대체) -->
 <div id="confirmBackdrop" class="backdrop" hidden>
@@ -1483,7 +1534,7 @@ function icsSummary(e, o){
     var ai = ageInfo(e, o);
     return '🎂 ' + nm + ' ' + honorific(e) + (ai && ai.tag ? ' · ' + ai.tag : '');
   }
-  if (e.kind === 'custom') return '📌 ' + nm + (e.customTag ? ' (' + e.customTag + ')' : '');
+  if (e.kind === 'custom') return '📌 ' + nm + ((e.customTag && nm.indexOf(e.customTag) < 0) ? ' (' + e.customTag + ')' : '');
   return '🕯 ' + nm + ' 기일';
 }
 function icsDescription(e, o){
@@ -1670,6 +1721,181 @@ function onBackupFileChosen(ev){
   reader.onerror = function(){ toast('파일을 읽지 못했어요'); };
   reader.readAsText(f);
   ev.target.value = '';
+}
+
+/* ---------------- 📅 근무표로 보내기 (2027-01-03) ----------------
+   같은 주소(HGC)의 자매 앱 '근무표'(../shift-calendar/)로 가족 생일·기일·일정을 보낸다.
+   · 양력 날짜로만 담는다.  { app:'shift-calendar', schema:1, merge:true, from:'챙김이', days:{ 'YYYY-MM-DD': { memo, kind } } }
+   · merge:true 를 보고 근무표는 '통째로 덮어쓰기' 대신 '합치기'를 한다(근무·휴가·밑줄·메모 보존). */
+var SHIFT_MEMO_MAX = 28;
+var SHIFT_URL_BASE = '../shift-calendar/';
+var SHIFT_URL_MAX = 6000;      /* 링크로 보낼 수 있는 최대 길이(넘으면 파일·복사 안내) */
+var SHIFT_KIND_RANK = { bday: 4, trip: 3, mem: 2, '': 0 };
+var shiftSel = [];             /* 선택한 양력 연도 */
+var shiftCache = null;         /* 마지막 계산 결과 */
+
+function shiftAllYears(){ var a = []; for (var y = RANGE_START; y <= RANGE_END; y++) a.push(y); return a; }
+function shiftDefaultYears(){
+  var cy = new Date().getFullYear(), out = [];
+  [cy - 1, cy, cy + 1].forEach(function(y){ if (y >= RANGE_START && y <= RANGE_END && out.indexOf(y) < 0) out.push(y); });
+  if (!out.length) out.push(Math.min(RANGE_END, Math.max(RANGE_START, cy)));
+  return out;
+}
+function shiftKindOf(e){ return e.kind === 'birth' ? 'bday' : (e.kind === 'memorial' ? 'mem' : ''); }
+function shiftMemoOf(e, o){
+  var nm = shortName(e), s;
+  if (e.kind === 'memorial') s = nm + ' 기일';
+  else if (e.kind === 'custom') s = nm + (e.customTag && nm.indexOf(e.customTag) < 0 ? ' (' + e.customTag + ')' : '');
+  else {
+    s = nm + ' ' + honorific(e);
+    var ai = ageInfo(e, o);
+    if (ai && ai.tag) s += ' · ' + ai.tag;
+  }
+  return s.replace(/\s+/g, ' ').trim().slice(0, SHIFT_MEMO_MAX);
+}
+function shiftAdd(days, u, memo, kind){
+  if (!memo) return;
+  var d = fromU(u), key = d.y + '-' + pad2(d.m) + '-' + pad2(d.d);
+  var rec = days[key] || (days[key] = {});
+  if (!rec.memo){ rec.memo = memo; if (kind) rec.kind = kind; return; }
+  if (rec.memo === memo || rec.memo.indexOf(memo) >= 0){ if (!rec.kind && kind) rec.kind = kind; return; }
+  if (memo.indexOf(rec.memo) >= 0){ rec.memo = memo; if (kind && SHIFT_KIND_RANK[kind] > (SHIFT_KIND_RANK[rec.kind || ''] || 0)) rec.kind = kind; return; }
+  var joined = rec.memo + ' · ' + memo;
+  if (joined.length <= SHIFT_MEMO_MAX){
+    rec.memo = joined;
+    if (kind && SHIFT_KIND_RANK[kind] > (SHIFT_KIND_RANK[rec.kind || ''] || 0)) rec.kind = kind;
+  }
+}
+function shiftCollect(){
+  var ySet = {};
+  shiftSel.forEach(function(y){ ySet[y] = 1; });
+  var days = {}, clean = {}, stat = { n: 0, bday: 0, mem: 0, other: 0 };
+  entries.forEach(function(e){
+    if (e.sample) return;
+    computeOccurrences(e).forEach(function(o){
+      if (!ySet[o.solarYear]) return;
+      shiftAdd(days, o.u, shiftMemoOf(e, o), shiftKindOf(e));
+    });
+  });
+  var keys = Object.keys(days).sort();
+  keys.forEach(function(k){
+    var r = days[k];
+    if (!r || !r.memo) return;
+    clean[k] = r;
+    stat.n++;
+    if (r.kind === 'bday') stat.bday++; else if (r.kind === 'mem') stat.mem++; else stat.other++;
+  });
+  var ck = Object.keys(clean).sort();
+  return { days: clean, stat: stat, from: ck.length ? ck[0] : '', to: ck.length ? ck[ck.length - 1] : '' };
+}
+function b64urlEnc(str){
+  var bytes = unescape(encodeURIComponent(str));
+  return window.btoa(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function shiftFileName(){
+  var ys = shiftSel.slice().sort(function(a, b){ return a - b; });
+  if (!ys.length) return '근무표-챙김이연동.json';
+  if (ys.length === 1) return '근무표-챙김이연동-' + ys[0] + '.json';
+  var contig = true;
+  for (var i = 1; i < ys.length; i++) if (ys[i] !== ys[i - 1] + 1) contig = false;
+  return contig ? ('근무표-챙김이연동-' + ys[0] + '-' + ys[ys.length - 1] + '.json')
+                : ('근무표-챙김이연동-' + ys.join('-') + '.json');
+}
+function shiftBuild(){
+  var c = shiftCollect();
+  var obj = {
+    app: 'shift-calendar', schema: 1, merge: true, from: '챙김이',
+    exportedAt: new Date().toISOString(),
+    range: { from: c.from, to: c.to },
+    days: c.days
+  };
+  return {
+    json: JSON.stringify(obj, null, 2),
+    url: SHIFT_URL_BASE + '#sync=' + b64urlEnc(JSON.stringify(obj)),
+    days: c.days, stat: c.stat, from: c.from, to: c.to
+  };
+}
+function refreshShiftPanel(){
+  var yb = document.getElementById('shiftYears'), html = '';
+  shiftAllYears().forEach(function(y){
+    var on = shiftSel.indexOf(y) >= 0;
+    html += '<button type="button" class="shift-y" data-y="' + y + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + y + '년">' + y + '</button>';
+  });
+  yb.innerHTML = html;
+
+  var c = shiftBuild();
+  shiftCache = c;
+  var sum = document.getElementById('shiftSum');
+  var sent = document.getElementById('shiftSent');
+  sent.hidden = true; sent.textContent = '';
+  var copyBtn = document.getElementById('shiftCopy');
+  var saveBtn = document.getElementById('shiftSave');
+  var go = document.getElementById('shiftGo');
+  var fileLine = document.getElementById('shiftFile');
+  go.hidden = true; go.setAttribute('href', '#');
+  fileLine.textContent = '';
+  if (!shiftSel.length){
+    sum.className = 'shift-sum warn';
+    sum.textContent = '보낼 연도를 하나 이상 골라 주세요.';
+    copyBtn.disabled = true; saveBtn.disabled = true;
+    return;
+  }
+  if (!c.stat.n){
+    sum.className = 'shift-sum warn';
+    sum.textContent = shiftSel.join('·') + '년에는 보낼 가족 생일·일정이 없어요.';
+    copyBtn.disabled = true; saveBtn.disabled = true;
+    return;
+  }
+  var yrs = shiftSel.slice().sort(function(a, b){ return a - b; });
+  sum.className = 'shift-sum';
+  sum.innerHTML = '✅ <b>' + yrs.join('·') + '년</b> → 메모 ' + c.stat.n + '일<br>생일 ' + c.stat.bday + ' · 기일 ' + c.stat.mem +
+    (c.stat.other ? ' · 일정 ' + c.stat.other : '') +
+    '<br><span style="font-weight:600;font-size:.86rem">' + c.from + ' ~ ' + c.to + '</span>';
+  copyBtn.disabled = false; saveBtn.disabled = false;
+  fileLine.textContent = '파일 이름: ' + shiftFileName();
+  if (c.url.length <= SHIFT_URL_MAX){ go.hidden = false; go.setAttribute('href', c.url); }
+  else { fileLine.textContent += ' · 내용이 길어 링크로는 안 돼요 → 파일·복사로 옮겨 주세요'; }
+}
+function openShiftPanel(){
+  var real = entries.filter(function(e){ return !e.sample; });
+  if (!real.length){ toast('먼저 가족을 추가해 주세요. (예시는 보내지 않아요)', 3200); return; }
+  if (!shiftSel.length) shiftSel = shiftDefaultYears();
+  refreshShiftPanel();
+  document.getElementById('shiftBackdrop').hidden = false;
+  document.body.classList.add('modal-open');
+  document.querySelector('#shiftBackdrop .modal').scrollTop = 0;
+}
+function closeShiftPanel(){
+  document.getElementById('shiftBackdrop').hidden = true;
+  document.body.classList.remove('modal-open');
+}
+function shiftSay(msg){
+  var s = document.getElementById('shiftSent');
+  s.hidden = false; s.textContent = msg;
+}
+function onShiftCopy(){
+  if (!shiftCache || !shiftCache.stat.n) return;
+  var txt = shiftCache.json;
+  function ok(){ shiftSay('복사했어요 ✅ 근무표 → ⚙️ 패턴·백업 → 붙여넣기 칸에 붙여넣고 [📋 붙여넣은 내용 불러오기]를 누르세요.'); toast('복사했어요 ✅'); }
+  function fallback(){
+    try {
+      var ta = document.getElementById('backupOut');
+      ta.value = txt; ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var done = document.execCommand && document.execCommand('copy');
+      if (done) ok(); else shiftSay('복사가 막혔어요. [💾 파일로 저장]을 눌러 주세요.');
+    } catch (err){ shiftSay('복사가 막혔어요. [💾 파일로 저장]을 눌러 주세요.'); }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fallback); return; }
+  } catch (err){}
+  fallback();
+}
+function onShiftSave(){
+  if (!shiftCache || !shiftCache.stat.n) return;
+  var name = shiftFileName();
+  var ok = downloadText(name, shiftCache.json, 'application/json;charset=utf-8');
+  if (ok){ shiftSay('저장했어요 ✅ ' + name + ' → 근무표 → ⚙️ 패턴·백업 → [📂 챙김이 파일]로 골라 주세요.'); toast('파일로 저장했어요 ✅'); }
+  else { shiftSay('저장이 막혔어요. [📋 복사하기 (JSON)]를 눌러 주세요.'); toast('저장이 막혔어요', 3200); }
 }
 
 /* ---------------- 인쇄 ---------------- */
@@ -1879,6 +2105,33 @@ document.getElementById('btnHideStandaloneTip').addEventListener('click', functi
 });
 
 document.getElementById('btnIcs').addEventListener('click', onIcs);
+
+/* 📅 근무표로 보내기 (2027-01-03) */
+document.getElementById('btnShiftSend').addEventListener('click', openShiftPanel);
+document.getElementById('shiftClose').addEventListener('click', closeShiftPanel);
+document.getElementById('shiftBackdrop').addEventListener('click', function(ev){ if (ev.target === this) closeShiftPanel(); });
+document.getElementById('shiftCopy').addEventListener('click', onShiftCopy);
+document.getElementById('shiftSave').addEventListener('click', onShiftSave);
+document.getElementById('shiftYears').addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest('.shift-y') : null;
+  if (!b) return;
+  var y = parseInt(b.getAttribute('data-y'), 10);
+  var i = shiftSel.indexOf(y);
+  if (i >= 0) shiftSel.splice(i, 1); else shiftSel.push(y);
+  shiftSel.sort(function(a, b2){ return a - b2; });
+  refreshShiftPanel();
+});
+document.querySelectorAll('#shiftBackdrop .shift-q').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var p = btn.getAttribute('data-preset');
+    var cy = new Date().getFullYear();
+    if (p === 'all') shiftSel = shiftAllYears();
+    else if (p === 'thisNext') shiftSel = [cy, cy + 1].filter(function(y){ return y >= RANGE_START && y <= RANGE_END; });
+    else shiftSel = [cy - 1, cy].filter(function(y){ return y >= RANGE_START && y <= RANGE_END; });
+    if (!shiftSel.length) shiftSel = shiftDefaultYears();
+    refreshShiftPanel();
+  });
+});
 document.getElementById('btnSaveMyYear').addEventListener('click', function(){
   var raw = document.getElementById('myBirthYearInput').value.trim();
   if (!raw){ myBirthYear = null; persist(); render(); toast('내 출생연도를 비웠어요 (만 60세 기준 적용)'); return; }
@@ -1916,6 +2169,7 @@ document.getElementById('btnClearAll').addEventListener('click', function(){
 document.addEventListener('keydown', function(ev){
   if (ev.key === 'Escape'){
     if (!document.getElementById('confirmBackdrop').hidden){ closeConfirm(); return; }
+    if (!document.getElementById('shiftBackdrop').hidden){ closeShiftPanel(); return; }
     if (!document.getElementById('modalBackdrop').hidden){ attemptCloseModal(); }
   }
 });
@@ -1960,7 +2214,7 @@ init();
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270101-1';
+var APP_VER = '20270103-1';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now());
 };

@@ -144,13 +144,14 @@
     gap: 6px;
     padding: 0 2px;
   }
-  .month-nav { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 auto; }
+  .month-nav { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1 1 auto; }
   .icon-btn {
     appearance: none; border: 0; background: var(--fill); color: var(--text);
-    width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px;
+    width: 40px; height: 42px; flex: 0 0 auto; border-radius: 12px;
     font-size: 26px; font-weight: 700; line-height: 1; display: grid; place-items: center;
     cursor: pointer; transition: transform 120ms ease-out;
   }
+  .icon-btn.yr { font-size: 24px; font-weight: 800; padding-bottom: 2px; }
   .icon-btn:active { transform: scale(.94); }
   .month-title {
     flex: 1 1 auto; min-width: 0; text-align: center;
@@ -166,6 +167,7 @@
   .chip-btn:active { transform: scale(.95); }
   .tools { display: flex; gap: 6px; }
   .tool-btn { flex: 1 1 0; min-width: 0; padding: 0 8px; }
+  #todayBtn { flex: 0 0 auto; padding: 0 12px; }
 
   /* ── 이번 달 요약 ── */
   .summary {
@@ -249,10 +251,12 @@
     border-radius: 5px; padding: 1px 4px; line-height: 1.1; white-space: nowrap;
   }
   .memo-list { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 0 1px; }
+  /* 메모 알약: 한 줄 말줄임 → 2줄 줄바꿈(4자 너비에 맞춰 접힘), 2줄을 넘으면 말줄임 (2027-01-03 개선 요청) */
   .memo-pill {
-    display: block; width: 100%; font-size: 10px; font-weight: 700; line-height: 1.15;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    width: 100%; font-size: 10px; font-weight: 700; line-height: 1.05;
     padding: 1px 2px; border-radius: 4px; background: var(--fill); color: var(--text);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+    white-space: normal; word-break: break-all; overflow-wrap: anywhere; overflow: hidden; text-align: center;
   }
   .memo-pill.trip { background: rgba(45, 212, 191, 0.25); color: var(--c-trip); }
   .memo-pill.bday { background: rgba(163, 230, 53, 0.22); color: var(--c-bday); }
@@ -398,8 +402,28 @@
   }
   .link-btn.danger { color: var(--c-sun); }
 
+  /* ── A조 · B조 프리셋 버튼 ── */
+  .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .preset-btn {
+    appearance: none; border: 2px solid var(--fill); background: var(--fill); color: var(--text);
+    height: 48px; border-radius: 13px; font-size: 18px; font-weight: 800; cursor: pointer;
+    transition: transform 110ms ease-out;
+  }
+  .preset-btn:active { transform: scale(.96); }
+  .preset-btn.on { background: var(--key); color: var(--on-key); }
+
+  /* ── 🌿 챙김이 연동 ── */
+  .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  .seg-btn2 {
+    appearance: none; border: 0; background: var(--fill); color: var(--text);
+    height: 42px; border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .seg-btn2.on { background: var(--key); color: var(--on-key); }
+
   /* ── 360px 이상 ── */
   @media (min-width: 360px) {
+    .month-nav { gap: 4px; }
+    .icon-btn { width: 44px; height: 44px; }
     .month-title { font-size: 26px; }
     .dnum { font-size: 16px; }
     .hol-tag { font-size: 10px; }
@@ -442,7 +466,7 @@
   <div id="hgcInstallBar" class="install-bar" hidden>
     <div class="ib-text">
       <div id="hgcInstallText">📱 홈 화면에 앱으로 설치하면 앱처럼 바로 열려요</div>
-      <div class="ib-sub">🆕 2027-01-03 첫 배포 · 광고 없이 이 기기에만 저장</div>
+      <div class="ib-sub">🆕 2027-01-03 업데이트 · 챙김이 연동 · 연도 넘김 · A/B조</div>
     </div>
     <button type="button" id="hgcInstallBtn" class="ib-btn" hidden>📲 홈 화면에 앱 설치</button>
     <button type="button" id="hgcInstallClose" class="ib-close" aria-label="안내 닫기">✕</button>
@@ -451,15 +475,17 @@
 
   <div class="topbar">
     <div class="month-nav">
+      <button type="button" class="icon-btn yr" id="prevYearBtn" aria-label="이전 해">«</button>
       <button type="button" class="icon-btn" id="prevBtn" aria-label="이전 달">‹</button>
       <div class="month-title" id="monthTitle">2027년 1월</div>
       <button type="button" class="icon-btn" id="nextBtn" aria-label="다음 달">›</button>
+      <button type="button" class="icon-btn yr" id="nextYearBtn" aria-label="다음 해">»</button>
     </div>
-    <button type="button" class="chip-btn" id="todayBtn" aria-label="이번 달로 이동">오늘</button>
   </div>
 
   <div class="tools">
     <button type="button" class="chip-btn tool-btn" id="patternBtn">⚙️ 패턴·백업</button>
+    <button type="button" class="chip-btn tool-btn" id="todayBtn" aria-label="이번 달로 이동">오늘</button>
     <button type="button" class="chip-btn tool-btn" id="refreshBtn" onclick="forceRefreshApp()" aria-label="최신판으로 새로고침">🔄 최신판</button>
   </div>
 
@@ -531,6 +557,11 @@
 
     <section>
       <div class="sec-title">근무 순환 패턴</div>
+      <div class="preset-row" role="group" aria-label="조 프리셋 선택">
+        <button type="button" class="preset-btn" id="presetA" aria-pressed="false">A조</button>
+        <button type="button" class="preset-btn" id="presetB" aria-pressed="false">B조</button>
+      </div>
+      <div class="tip" id="presetTip">A조는 주간·야간은 같고 심야만 5일마다 바뀌어요 · 누르면 바로 적용</div>
       <div class="len-row" style="margin-top:10px;">
         <span class="len-label">순환 일수</span>
         <button type="button" class="step-btn" id="lenMinus" aria-label="순환 일수 하루 줄이기">−</button>
@@ -562,6 +593,20 @@
       <div class="data-line" id="dataSummary"></div>
       <button type="button" class="link-btn danger" id="wipeBtn">모든 기록 지우기</button>
     </section>
+
+    <section class="backup-sec" id="syncSec">
+      <div class="sec-title">🌿 챙김이 연동 (가져오기)</div>
+      <div class="tip" style="margin-top:4px;">챙김이(가족 음력 플래너)의 생일·기일·일정을 <b>양력 날짜</b>로 바꿔 <b>합쳐요</b>. 근무 변경·휴가·밑줄·메모는 지우지 않아요.</div>
+      <button type="button" class="wide-btn primary" id="syncLocalBtn" hidden>🌿 챙김이에서 바로 불러오기</button>
+      <button type="button" class="wide-btn" id="syncFileBtn">📂 챙김이 파일 (.ics · .json)</button>
+      <input type="file" id="syncFileInput" accept=".ics,.json,.txt,text/calendar,application/json,text/plain" hidden>
+      <div class="seg-row" role="group" aria-label="가져올 기간">
+        <button type="button" class="seg-btn2" id="rangeAll" aria-pressed="true">전체 (2026~2035년)</button>
+        <button type="button" class="seg-btn2" id="range2y" aria-pressed="false">올해+내년</button>
+      </div>
+      <div class="tip" id="syncPasteTip">챙김이에서 <b>[복사]</b>한 내용은 위 <b>붙여넣기 칸</b>에 붙여넣고 <b>[📋 붙여넣은 내용 불러오기]</b>를 누르면 합쳐져요.</div>
+      <div class="status" id="syncStatus" role="status"></div>
+    </section>
   </div>
 </div>
 
@@ -585,6 +630,12 @@
     cycle: ['주간', '야간', '심야', '휴무', '비번', '주간', '야간', '휴무', '비번', '비번'],
     anchor: '2027-01-31'
   };
+  /* A조·B조 프리셋 (둘 다 2027-01-31 기준) — A조는 B조와 주간·야간 날짜가 같고 심야만 5일마다 바뀐다 */
+  var PRESETS = {
+    A: { cycle: ['주간', '야간', '휴무', '비번', '비번', '주간', '야간', '심야', '휴무', '비번'], anchor: '2027-01-31' },
+    B: { cycle: ['주간', '야간', '심야', '휴무', '비번', '주간', '야간', '휴무', '비번', '비번'], anchor: '2027-01-31' }
+  };
+  var PRESET_TIP = 'A조는 주간·야간은 같고 심야만 5일마다 바뀌어요 · 누르면 바로 적용';
   var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var MEMO_MAX = 28;
 
@@ -707,9 +758,18 @@
     render();
   }
 
+  function monthLabel(y, m) {
+    var d = new Date(y, m, 1);
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
+  }
+
   function render() {
     $('monthTitle').textContent = viewY + '년 ' + (viewM + 1) + '월';
     $('todayBtn').classList.toggle('active', viewY === now.getFullYear() && viewM === now.getMonth());
+    $('prevBtn').setAttribute('aria-label', '이전 달 ' + monthLabel(viewY, viewM - 1));
+    $('nextBtn').setAttribute('aria-label', '다음 달 ' + monthLabel(viewY, viewM + 1));
+    $('prevYearBtn').setAttribute('aria-label', '이전 해 ' + monthLabel(viewY - 1, viewM));
+    $('nextYearBtn').setAttribute('aria-label', '다음 해 ' + monthLabel(viewY + 1, viewM));
 
     var grid = $('calGrid');
     grid.innerHTML = '';
@@ -933,9 +993,36 @@
   }
 
   /* ── 패턴·백업 시트 ───────────────────────────────────── */
+  function samePattern(p) {
+    if (!p || S.pattern.anchor !== p.anchor) return false;
+    if (S.pattern.cycle.length !== p.cycle.length) return false;
+    for (var i = 0; i < p.cycle.length; i++) if (S.pattern.cycle[i] !== p.cycle[i]) return false;
+    return true;
+  }
+  function markPresets() {
+    var a = samePattern(PRESETS.A), b = samePattern(PRESETS.B);
+    $('presetA').classList.toggle('on', a);
+    $('presetA').setAttribute('aria-pressed', a ? 'true' : 'false');
+    $('presetB').classList.toggle('on', b);
+    $('presetB').setAttribute('aria-pressed', b ? 'true' : 'false');
+  }
+  function applyPreset(id) {
+    var p = PRESETS[id];
+    if (!p) return;
+    S.pattern.cycle = p.cycle.slice();
+    S.pattern.anchor = p.anchor;
+    save();
+    renderPatternSheet();
+    render();
+    $('presetTip').textContent = (id === 'A' ? 'A조' : 'B조') + ' 패턴을 적용했어요 · ' +
+      (id === 'A' ? '주간·야간은 B조와 같고 심야만 5일마다 바뀌어요' : '기본 10일 순환 패턴이에요');
+    setStatus((id === 'A' ? 'A조' : 'B조') + ' 패턴으로 바꿨어요. 달력에 바로 반영됐어요.');
+  }
+
   function renderPatternSheet() {
     var c = S.pattern.cycle;
     $('lenVal').textContent = c.length + '일';
+    markPresets();
 
     var grid = $('cycleGrid');
     grid.innerHTML = '';
@@ -984,10 +1071,425 @@
   }
 
   function openPattern() {
+    $('presetTip').textContent = PRESET_TIP;
     renderPatternSheet();
     updateDataSummary();
     setStatus('');
+    setSyncStatus('');
+    setSyncRange(syncRangeMode);
+    refreshSyncLocal();
     openSheet('patBackdrop');
+  }
+
+  /* ── 🌿 챙김이(가족 음력 플래너) 연동 ───────────────────────
+     · 챙김이 = 같은 주소(HGC)의 lunar-planner. 저장 키 'family-lunar-planner-v1'.
+     · 가져오기 4가지: ① 같은 브라우저 저장소 감지 ② .ics 파일 ③ 챙김이 JSON(백업·보내기) ④ #sync= 링크
+     · 어떤 방식이든 '합치기(merge)' — 기존 근무·휴가·밑줄·메모는 절대 지우지 않는다. */
+  var LP_STORE_KEY = 'family-lunar-planner-v1';
+  /* 챙김이와 같은 음력↔양력 표 (2025~2036년, 한국천문연구원 음양력 기준 · korean-lunar-calendar 0.4.0 데이터, 개인정보 없음)
+     months: [음력년, 월, 양력 시작일(YYYYMMDD, 그 음력달 1일), 그 달의 날수(29|30), 윤달여부(0|1)] */
+  var LUNAR_TABLE = {"from":2025,"to":2036,"months":[[2025,1,20250129,30,0],[2025,2,20250228,29,0],[2025,3,20250329,30,0],[2025,4,20250428,29,0],[2025,5,20250527,29,0],[2025,6,20250625,30,0],[2025,6,20250725,29,1],[2025,7,20250823,30,0],[2025,8,20250922,29,0],[2025,9,20251021,30,0],[2025,10,20251120,30,0],[2025,11,20251220,30,0],[2025,12,20260119,29,0],[2026,1,20260217,30,0],[2026,2,20260319,29,0],[2026,3,20260417,30,0],[2026,4,20260517,29,0],[2026,5,20260615,29,0],[2026,6,20260714,30,0],[2026,7,20260813,29,0],[2026,8,20260911,30,0],[2026,9,20261011,29,0],[2026,10,20261109,30,0],[2026,11,20261209,30,0],[2026,12,20270108,30,0],[2027,1,20270207,29,0],[2027,2,20270308,30,0],[2027,3,20270407,29,0],[2027,4,20270506,30,0],[2027,5,20270605,29,0],[2027,6,20270704,29,0],[2027,7,20270802,30,0],[2027,8,20270901,29,0],[2027,9,20270930,29,0],[2027,10,20271029,30,0],[2027,11,20271128,30,0],[2027,12,20271228,30,0],[2028,1,20280127,29,0],[2028,2,20280225,30,0],[2028,3,20280326,30,0],[2028,4,20280425,29,0],[2028,5,20280524,30,0],[2028,5,20280623,29,1],[2028,6,20280722,29,0],[2028,7,20280820,30,0],[2028,8,20280919,29,0],[2028,9,20281018,29,0],[2028,10,20281116,30,0],[2028,11,20281216,30,0],[2028,12,20290115,29,0],[2029,1,20290213,30,0],[2029,2,20290315,30,0],[2029,3,20290414,29,0],[2029,4,20290513,30,0],[2029,5,20290612,30,0],[2029,6,20290712,29,0],[2029,7,20290810,29,0],[2029,8,20290908,30,0],[2029,9,20291008,29,0],[2029,10,20291106,29,0],[2029,11,20291205,30,0],[2029,12,20300104,30,0],[2030,1,20300203,29,0],[2030,2,20300304,30,0],[2030,3,20300403,29,0],[2030,4,20300502,30,0],[2030,5,20300601,30,0],[2030,6,20300701,29,0],[2030,7,20300730,30,0],[2030,8,20300829,29,0],[2030,9,20300927,30,0],[2030,10,20301027,29,0],[2030,11,20301125,30,0],[2030,12,20301225,29,0],[2031,1,20310123,30,0],[2031,2,20310222,29,0],[2031,3,20310323,30,0],[2031,3,20310422,29,1],[2031,4,20310521,30,0],[2031,5,20310620,29,0],[2031,6,20310719,30,0],[2031,7,20310818,30,0],[2031,8,20310917,29,0],[2031,9,20311016,30,0],[2031,10,20311115,29,0],[2031,11,20311214,30,0],[2031,12,20320113,29,0],[2032,1,20320211,30,0],[2032,2,20320312,29,0],[2032,3,20320410,29,0],[2032,4,20320509,30,0],[2032,5,20320608,29,0],[2032,6,20320707,30,0],[2032,7,20320806,30,0],[2032,8,20320905,29,0],[2032,9,20321004,30,0],[2032,10,20321103,30,0],[2032,11,20321203,29,0],[2032,12,20330101,30,0],[2033,1,20330131,29,0],[2033,2,20330301,30,0],[2033,3,20330331,29,0],[2033,4,20330429,29,0],[2033,5,20330528,30,0],[2033,6,20330627,29,0],[2033,7,20330726,30,0],[2033,8,20330825,29,0],[2033,9,20330923,30,0],[2033,10,20331023,30,0],[2033,11,20331122,30,0],[2033,11,20331222,29,1],[2033,12,20340120,30,0],[2034,1,20340219,29,0],[2034,2,20340320,30,0],[2034,3,20340419,29,0],[2034,4,20340518,29,0],[2034,5,20340616,30,0],[2034,6,20340716,29,0],[2034,7,20340814,30,0],[2034,8,20340913,29,0],[2034,9,20341012,30,0],[2034,10,20341111,30,0],[2034,11,20341211,30,0],[2034,12,20350110,29,0],[2035,1,20350208,30,0],[2035,2,20350310,29,0],[2035,3,20350408,30,0],[2035,4,20350508,29,0],[2035,5,20350606,29,0],[2035,6,20350705,30,0],[2035,7,20350804,29,0],[2035,8,20350902,29,0],[2035,9,20351001,30,0],[2035,10,20351031,30,0],[2035,11,20351130,29,0],[2035,12,20351229,30,0],[2036,1,20360128,30,0],[2036,2,20360227,30,0],[2036,3,20360328,29,0],[2036,4,20360426,30,0],[2036,5,20360526,29,0],[2036,6,20360624,29,0],[2036,6,20360723,30,1],[2036,7,20360822,29,0],[2036,8,20360920,29,0],[2036,9,20361019,30,0],[2036,10,20361118,30,0],[2036,11,20361218,29,0],[2036,12,20370116,30,0]],"leap":{"2025":6,"2026":0,"2027":0,"2028":5,"2029":0,"2030":0,"2031":3,"2032":0,"2033":11,"2034":0,"2035":0,"2036":6}};
+  var LUNAR = (function () {
+    var byYear = {};
+    LUNAR_TABLE.months.forEach(function (row) {
+      if (row[4]) return;                 /* 윤달은 평달 기준 → 건너뜀 */
+      var s = row[2], sy = Math.floor(s / 10000), sm = Math.floor(s / 100) % 100, sd = s % 100;
+      if (!byYear[row[0]]) byYear[row[0]] = {};
+      byYear[row[0]][row[1]] = { startU: Date.UTC(sy, sm - 1, sd), days: row[3] };
+    });
+    return { byYear: byYear };
+  })();
+  var KIND_RANK = { 'bday': 4, 'trip': 3, 'mem': 2, '': 0 };
+  var syncRangeMode = 'all';   /* 'all' = 전체(2026~2035) · '2y' = 올해+내년 */
+
+  function syncPeriod() {
+    if (syncRangeMode === '2y') {
+      var y = now.getFullYear();
+      return { from: y, to: y + 1 };
+    }
+    return { from: 2026, to: 2035 };
+  }
+  function daysInSolarMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function lunarSolar(ly, m, d) {
+    var ms = LUNAR.byYear[ly] && LUNAR.byYear[ly][m];
+    if (!ms) return null;
+    var dd = d > ms.days ? ms.days : d;
+    var dt = new Date(ms.startU + (dd - 1) * 86400000);
+    var y = dt.getUTCFullYear();
+    return { key: ymd(y, dt.getUTCMonth(), dt.getUTCDate()), y: y };
+  }
+
+  /* 챙김이 항목 → 근무표 메모 문구 (챙김이 .ics SUMMARY와 같은 규칙) */
+  function lpShortName(name) {
+    var s = String(name == null ? '' : name).trim();
+    return s.replace(/\s*(생신|생일|기일|제사)$/, '').trim() || s;
+  }
+  function lpHonorific(e, myBirthYear) {
+    if (e.kind === 'memorial') return '기일';
+    if (e.kind === 'custom') return e.customTag || '일정';
+    if (e.label === '생일' || e.label === '생신') return e.label;
+    if (e.year) {
+      if (myBirthYear) return (myBirthYear - e.year >= 10) ? '생신' : '생일';
+      return (now.getFullYear() - e.year >= 60) ? '생신' : '생일';
+    }
+    return '생일';
+  }
+  function lpMilestone(e, lunarYear, solarYear) {
+    if (e.kind !== 'birth' || !e.year) return '';
+    var se = (e.cal === 'lunar' ? lunarYear : solarYear) - e.year + 1;
+    if (se === 61) return '환갑';
+    if (se === 70) return '칠순';
+    if (se === 80) return '팔순';
+    if (se === 90) return '구순';
+    if (se === 100) return '백수';
+    return '';
+  }
+  function lpMemo(e, myBirthYear, lunarYear, solarYear) {
+    var nm = lpShortName(e.name);
+    if (e.kind === 'memorial') return (nm + ' 기일').trim();
+    if (e.kind === 'custom') return (nm + (e.customTag && nm.indexOf(e.customTag) < 0 ? ' (' + e.customTag + ')' : '')).trim();
+    var msg = (nm + ' ' + lpHonorific(e, myBirthYear)).trim();
+    var ms = lpMilestone(e, lunarYear, solarYear);
+    if (ms) msg += ' · ' + ms;
+    return msg;
+  }
+  function lpKind(e) { return e.kind === 'birth' ? 'bday' : (e.kind === 'memorial' ? 'mem' : ''); }
+  function lpNormEntry(raw) {
+    if (!raw || typeof raw !== 'object' || raw.sample) return null;
+    var name = String(raw.name == null ? '' : raw.name).trim();
+    if (!name) return null;
+    var kind = raw.kind === 'memorial' ? 'memorial' : (raw.kind === 'custom' ? 'custom' : 'birth');
+    var cal = raw.cal === 'solar' ? 'solar' : 'lunar';
+    var month = parseInt(raw.month, 10), day = parseInt(raw.day, 10);
+    if (!(month >= 1 && month <= 12) || !(day >= 1 && day <= 30)) return null;
+    var year = raw.year ? parseInt(raw.year, 10) : null;
+    if (year && (year < 1900 || year > 2026)) year = null;
+    var onceYear = raw.onceYear ? parseInt(raw.onceYear, 10) : null;
+    return {
+      name: name, kind: kind, cal: cal, month: month, day: day, year: year,
+      label: (raw.label === '생일' || raw.label === '생신') ? raw.label : 'auto',
+      customTag: String(raw.customTag == null ? '' : raw.customTag).trim().slice(0, 14),
+      repeat: raw.repeat === 'once' ? 'once' : 'yearly',
+      onceYear: (onceYear >= 2026 && onceYear <= 2035) ? onceYear : null
+    };
+  }
+  function lpOccurrences(e, fromY, toY) {
+    var out = [];
+    function inRange(y) { return y >= fromY && y <= toY; }
+    if (e.kind === 'custom' && e.repeat === 'once' && e.onceYear) {
+      if (e.cal === 'solar') {
+        if (e.day <= daysInSolarMonth(e.onceYear, e.month) && inRange(e.onceYear)) {
+          out.push({ key: ymd(e.onceYear, e.month - 1, e.day), solarYear: e.onceYear, lunarYear: null });
+        }
+      } else {
+        var r0 = lunarSolar(e.onceYear, e.month, e.day);
+        if (r0 && inRange(r0.y)) out.push({ key: r0.key, solarYear: r0.y, lunarYear: e.onceYear });
+      }
+      return out;
+    }
+    if (e.cal === 'solar') {
+      for (var y = fromY; y <= toY; y++) {
+        if (e.day <= daysInSolarMonth(y, e.month)) out.push({ key: ymd(y, e.month - 1, e.day), solarYear: y, lunarYear: null });
+      }
+      return out;
+    }
+    for (var yy = fromY; yy <= toY; yy++) {
+      for (var ly = yy - 1; ly <= yy; ly++) {
+        var lr = lunarSolar(ly, e.month, e.day);
+        if (lr && lr.y === yy) out.push({ key: lr.key, solarYear: yy, lunarYear: ly });
+      }
+    }
+    return out;
+  }
+  /* 같은 날 일정이 겹치면 ' · '로 잇는다 (28자 안에서) */
+  function addMemoTo(days, key, memo, kind) {
+    if (!parseKey(key) || !memo) return;
+    var rec = days[key] || (days[key] = {});
+    if (!rec.memo) { rec.memo = memo; if (kind) rec.kind = kind; return; }
+    if (rec.memo === memo || rec.memo.indexOf(memo) >= 0) { if (!rec.kind && kind) rec.kind = kind; return; }
+    if (memo.indexOf(rec.memo) >= 0) {
+      rec.memo = memo;
+      if (kind && (KIND_RANK[kind] || 0) > (KIND_RANK[rec.kind] || 0)) rec.kind = kind;
+      return;
+    }
+    var joined = rec.memo + ' · ' + memo;
+    if (joined.length <= MEMO_MAX) {
+      rec.memo = joined.slice(0, MEMO_MAX);
+      if (kind && (KIND_RANK[kind] || 0) > (KIND_RANK[rec.kind] || 0)) rec.kind = kind;
+    }
+  }
+  function summarizeDays(days) {
+    var s = { n: 0, bday: 0, mem: 0, trip: 0, other: 0, vac: 0, line: 0, shift: 0, from: '', to: '' };
+    Object.keys(days).sort().forEach(function (k) {
+      var r = days[k] || {};
+      if (r.memo) {
+        s.n++;
+        if (r.kind === 'bday') s.bday++; else if (r.kind === 'mem') s.mem++; else if (r.kind === 'trip') s.trip++; else s.other++;
+      }
+      if (r.vac) s.vac++;
+      if (r.line) s.line++;
+      if (r.shift) s.shift++;
+      if (parseKey(k)) { if (!s.from || k < s.from) s.from = k; if (!s.to || k > s.to) s.to = k; }
+    });
+    return s;
+  }
+  function rangeText(s) { return s.from ? (s.from + ' ~ ' + s.to) : ''; }
+  function summaryLine(s) {
+    var t = '메모 ' + s.n + '일 · 생일 ' + s.bday + '일 · 기념 ' + s.mem + '일';
+    if (s.trip) t += ' · 여행 ' + s.trip + '일';
+    if (s.other) t += ' · 기타 ' + s.other + '일';
+    return t;
+  }
+
+  /* ── 합치기: 기존 기록은 그대로 두고, 빈 곳에만 채운다 ── */
+  function mergeDays(src) {
+    var res = { added: 0, updated: 0, same: 0, kept: 0 };
+    Object.keys(src).sort().forEach(function (k) {
+      if (!parseKey(k)) return;
+      var inc = src[k] || {};
+      var memo = typeof inc.memo === 'string' ? inc.memo.replace(/\s+/g, ' ').trim().slice(0, MEMO_MAX) : '';
+      var kind = (typeof inc.kind === 'string' && KIND_IDS.indexOf(inc.kind) >= 0) ? inc.kind : '';
+      if (!memo) return;
+      var cur = S.days[k];
+      if (!cur) {
+        var nw = { memo: memo };
+        if (kind) nw.kind = kind;
+        S.days[k] = nw;
+        res.added++;
+        return;
+      }
+      var out = {};
+      ['shift', 'vac', 'line', 'memo', 'kind'].forEach(function (f) { if (cur[f] !== undefined) out[f] = cur[f]; });
+      if (!out.memo) {
+        out.memo = memo; if (kind) out.kind = kind; res.added++;
+      } else if (out.memo === memo || out.memo.indexOf(memo) >= 0) {
+        res.same++; if (!out.kind && kind) out.kind = kind;
+      } else if (memo.indexOf(out.memo) >= 0) {
+        out.memo = memo;
+        if (kind && (KIND_RANK[kind] || 0) > (KIND_RANK[out.kind] || 0)) out.kind = kind;
+        res.updated++;
+      } else {
+        var joined = out.memo + ' · ' + memo;
+        if (joined.length <= MEMO_MAX) {
+          out.memo = joined;
+          if (kind && (KIND_RANK[kind] || 0) > (KIND_RANK[out.kind] || 0)) out.kind = kind;
+          res.updated++;
+        } else {
+          res.kept++;
+        }
+      }
+      S.days[k] = out;
+    });
+    return res;
+  }
+  function setSyncStatus(msg, isErr) {
+    var el = $('syncStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('err', !!isErr);
+  }
+  function mergeReportText(res) {
+    var t = '챙김이 내용을 합쳤어요 · 새 메모 ' + res.added + '일';
+    if (res.updated) t += ' · 보태기 ' + res.updated + '일';
+    if (res.same) t += ' · 그대로 ' + res.same + '일';
+    if (res.kept) t += ' · 자리 없음 ' + res.kept + '일';
+    return t;
+  }
+  function confirmAndMerge(days, title) {
+    var sum = summarizeDays(days);
+    if (!sum.n) throw new Error('합칠 생일·일정이 없어요.');
+    var msg = title + '\n\n' + summaryLine(sum) + '\n기간: ' + rangeText(sum) +
+      '\n\n기존 근무·휴가·밑줄·메모는 그대로 두고 합쳐요.';
+    if (!window.confirm(msg)) { setSyncStatus('합치기를 취소했어요.'); return false; }
+    var res = mergeDays(days);
+    save();
+    render();
+    renderPatternSheet();
+    updateDataSummary();
+    setStatus('');
+    var txt = mergeReportText(res);
+    setSyncStatus(txt);
+    if (!$('patBackdrop').classList.contains('open')) window.alert(txt);
+    return true;
+  }
+
+  /* ── .ics 해석 (챙김이_가족일정.ics 등) ── */
+  function unfoldIcs(text) {
+    var raw = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+    var lines = [];
+    for (var i = 0; i < raw.length; i++) {
+      if ((raw[i].charAt(0) === ' ' || raw[i].charAt(0) === '\t') && lines.length) lines[lines.length - 1] += raw[i].slice(1);
+      else lines.push(raw[i]);
+    }
+    return lines;
+  }
+  function icsUnescape(s) {
+    return String(s).replace(/\\n/gi, ' ').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\');
+  }
+  function icsSummaryToMemo(summary) {
+    var s = String(summary == null ? '' : summary).trim();
+    var kind = '';
+    if (s.indexOf('🎂') === 0) kind = 'bday';
+    else if (s.indexOf('🕯') === 0) kind = 'mem';
+    s = s.replace(/^(?:🎂|🕯|📌)\s*/, '').replace(/\s+/g, ' ').trim();
+    if (!kind) {
+      if (/기일$/.test(s)) kind = 'mem';
+      else if (/(생일|생신)(\s*·.*)?$/.test(s)) kind = 'bday';
+    }
+    return { memo: s.slice(0, MEMO_MAX), kind: kind };
+  }
+  function icsToDays(text, fromY, toY) {
+    var lines = unfoldIcs(text), days = {}, events = 0, cur = null;
+    lines.forEach(function (line) {
+      var L = line.replace(/\s+$/, '');
+      if (/^BEGIN:VEVENT/i.test(L)) { cur = {}; return; }
+      if (/^END:VEVENT/i.test(L)) {
+        if (cur && cur.key) {
+          var y = parseInt(cur.key.slice(0, 4), 10);
+          if (y >= fromY && y <= toY) {
+            var s = icsSummaryToMemo(cur.summary);
+            if (s.memo) { addMemoTo(days, cur.key, s.memo, s.kind); events++; }
+          }
+        }
+        cur = null;
+        return;
+      }
+      if (!cur) return;
+      var idx = L.indexOf(':');
+      if (idx < 0) return;
+      var head = L.slice(0, idx).toUpperCase(), val = L.slice(idx + 1);
+      if (head.indexOf('DTSTART') === 0) {
+        var m = val.match(/(\d{4})(\d{2})(\d{2})/);
+        if (m) cur.key = m[1] + '-' + m[2] + '-' + m[3];
+      } else if (head === 'SUMMARY') {
+        cur.summary = icsUnescape(val);
+      }
+    });
+    return { days: days, events: events };
+  }
+
+  /* ── 챙김이 항목(백업 JSON) → 양력 날짜 메모 ── */
+  function lpEntriesToDays(entries, myBirthYear, fromY, toY) {
+    var days = {}, events = 0, used = 0;
+    (entries || []).forEach(function (raw) {
+      var e = lpNormEntry(raw);
+      if (!e) return;
+      used++;
+      lpOccurrences(e, fromY, toY).forEach(function (o) {
+        var memo = lpMemo(e, myBirthYear, o.lunarYear, o.solarYear).replace(/\s+/g, ' ').trim().slice(0, MEMO_MAX);
+        if (!memo) return;
+        addMemoTo(days, o.key, memo, lpKind(e));
+        events++;
+      });
+    });
+    return { days: days, events: events, used: used };
+  }
+
+  /* ── 가져오기 길잡이: 내용을 보고 '합치기' 또는 '통째 복원'을 고른다 ── */
+  function routeImport(txt, opts) {
+    opts = opts || {};
+    var t = String(txt == null ? '' : txt).replace(/^\uFEFF/, '').trim();
+    if (!t) throw new Error('내용이 비어 있어요.');
+    var per = syncPeriod();
+    if (t.indexOf('BEGIN:VEVENT') >= 0) {
+      var ics = icsToDays(t, per.from, per.to);
+      if (!ics.events) throw new Error('가져올 일정이 없어요.');
+      confirmAndMerge(ics.days, '챙김이 .ics 내용을 근무표에 합칠까요?');
+      return true;
+    }
+    var obj;
+    try { obj = JSON.parse(t); }
+    catch (e) { throw new Error('내용을 읽지 못했어요. 챙김이 파일(.ics)이나 근무표 JSON인지 확인해 주세요.'); }
+    if (obj && obj.app === 'family-lunar-planner' && Object.prototype.toString.call(obj.entries) === '[object Array]') {
+      var my = (obj.myBirthYear >= 1900 && obj.myBirthYear <= 2026) ? parseInt(obj.myBirthYear, 10) : 0;
+      var r2 = lpEntriesToDays(obj.entries, my, per.from, per.to);
+      if (!r2.events) throw new Error('가져올 가족 생일·일정이 없어요.');
+      confirmAndMerge(r2.days, '챙김이 백업 내용을 근무표에 합칠까요?');
+      return true;
+    }
+    if (obj && obj.app === 'shift-calendar' && (obj.merge === true || obj.from === '챙김이')) {
+      var st = normalizeState({ days: obj.days || {} });
+      if (!summarizeDays(st.days).n) throw new Error('합칠 메모가 없어요.');
+      confirmAndMerge(st.days, '챙김이에서 보낸 내용을 근무표에 합칠까요?');
+      return true;
+    }
+    if (obj && opts.forceMerge && obj.days && typeof obj.days === 'object' && Object.prototype.toString.call(obj.days) !== '[object Array]') {
+      var st2 = normalizeState({ days: obj.days });
+      if (!summarizeDays(st2.days).n) throw new Error('합칠 메모가 없어요.');
+      confirmAndMerge(st2.days, '이 내용을 근무표에 합칠까요?');
+      return true;
+    }
+    applyImport(importObject(obj));   /* 일반 근무표 백업 → 기존처럼 통째로 복원 */
+    return false;
+  }
+
+  /* ── 같은 브라우저 저장소에 챙김이 기록이 있으면 1탭 버튼 ── */
+  function detectLunarPlanner() {
+    try {
+      var raw = localStorage.getItem(LP_STORE_KEY);
+      if (!raw) return [];
+      var o = JSON.parse(raw);
+      if (!o || Object.prototype.toString.call(o.entries) !== '[object Array]') return [];
+      return o.entries.filter(function (e) { return e && !e.sample && e.name; });
+    } catch (e) { return []; }
+  }
+  function refreshSyncLocal() {
+    var btn = $('syncLocalBtn');
+    if (!btn) return;
+    var list = detectLunarPlanner();
+    if (list.length) {
+      btn.hidden = false;
+      btn.textContent = '🌿 챙김이에서 바로 불러오기 (' + list.length + '건)';
+    } else {
+      btn.hidden = true;
+    }
+  }
+  function syncFromLocal() {
+    try {
+      var raw = localStorage.getItem(LP_STORE_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o || Object.prototype.toString.call(o.entries) !== '[object Array]') throw new Error('이 브라우저에 챙김이 기록이 없어요. 챙김이에서 [📅 근무표로 보내기]로 옮겨 주세요.');
+      var my = (o.myBirthYear >= 1900 && o.myBirthYear <= 2026) ? parseInt(o.myBirthYear, 10) : 0;
+      var per = syncPeriod();
+      var r = lpEntriesToDays(o.entries, my, per.from, per.to);
+      if (!r.events) throw new Error('이 기간에 보낼 생일·일정이 없어요.');
+      confirmAndMerge(r.days, '챙김이 기록을 근무표에 합칠까요?');
+    } catch (e) {
+      setSyncStatus(e && e.message ? e.message : '불러오지 못했어요.', true);
+    }
+  }
+  function setSyncRange(mode) {
+    syncRangeMode = (mode === '2y') ? '2y' : 'all';
+    $('rangeAll').classList.toggle('on', syncRangeMode === 'all');
+    $('range2y').classList.toggle('on', syncRangeMode === '2y');
+    $('rangeAll').setAttribute('aria-pressed', syncRangeMode === 'all' ? 'true' : 'false');
+    $('range2y').setAttribute('aria-pressed', syncRangeMode === '2y' ? 'true' : 'false');
+  }
+
+  /* ── #sync= 링크로 열었을 때 (챙김이 [🔗 근무표 바로 열기]) ── */
+  function b64urlDecode(s) {
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(window.atob(s)));
+  }
+  function clearSyncHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (e) { try { location.hash = ''; } catch (e2) {} }
+  }
+  function handleSyncHash() {
+    var h = location.hash || '';
+    var m = h.match(/[#&]sync=([A-Za-z0-9\-_]+)/);
+    if (!m) return;
+    var payload = null;
+    try { payload = JSON.parse(b64urlDecode(m[1])); } catch (e) { payload = null; }
+    clearSyncHash();
+    if (!payload || !payload.days || typeof payload.days !== 'object') {
+      window.alert('챙김이 연동 내용을 읽지 못했어요. 챙김이에서 [📅 근무표로 보내기]를 다시 눌러 주세요.');
+      return;
+    }
+    var st = normalizeState({ days: payload.days });
+    try { confirmAndMerge(st.days, '챙김이에서 보낸 내용을 근무표에 합칠까요?'); }
+    catch (e) { window.alert(e && e.message ? e.message : '챙김이 내용을 읽지 못했어요.'); }
   }
 
   /* ── 백업(JSON 내보내기·가져오기) ─────────────────────── */
@@ -1105,7 +1607,7 @@
 
   function tryImport(txt) {
     try {
-      applyImport(parseBackupText(txt));
+      routeImport(txt);
     } catch (e) {
       setStatus(e && e.message ? e.message : '불러오지 못했어요.', true);
     }
@@ -1130,6 +1632,8 @@
   $('nextBtn').addEventListener('click', function () {
     if (viewM === 11) setMonth(viewY + 1, 0); else setMonth(viewY, viewM + 1);
   });
+  $('prevYearBtn').addEventListener('click', function () { setMonth(viewY - 1, viewM); });
+  $('nextYearBtn').addEventListener('click', function () { setMonth(viewY + 1, viewM); });
   $('todayBtn').addEventListener('click', function () { setMonth(now.getFullYear(), now.getMonth()); });
 
   $('closeDay').addEventListener('click', function () { ed = null; closeSheet('dayBackdrop'); });
@@ -1143,6 +1647,8 @@
   $('closePat').addEventListener('click', function () { closeSheet('patBackdrop'); });
   $('patBackdrop').addEventListener('click', function (e) { if (e.target === $('patBackdrop')) closeSheet('patBackdrop'); });
 
+  $('presetA').addEventListener('click', function () { applyPreset('A'); });
+  $('presetB').addEventListener('click', function () { applyPreset('B'); });
   $('lenPlus').addEventListener('click', function () {
     if (S.pattern.cycle.length >= 31) return;
     S.pattern.cycle.push('휴무');
@@ -1193,6 +1699,25 @@
   });
   $('wipeBtn').addEventListener('click', wipeAll);
 
+  /* 🌿 챙김이 연동 버튼 */
+  $('syncLocalBtn').addEventListener('click', syncFromLocal);
+  $('syncFileBtn').addEventListener('click', function () { $('syncFileInput').click(); });
+  $('syncFileInput').addEventListener('change', function () {
+    var input = this;
+    var f = input.files && input.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try { routeImport(String(rd.result || ''), { forceMerge: true }); }
+      catch (e) { setSyncStatus(e && e.message ? e.message : '불러오지 못했어요.', true); }
+      input.value = '';
+    };
+    rd.onerror = function () { setSyncStatus('파일을 읽지 못했어요.', true); input.value = ''; };
+    rd.readAsText(f);
+  });
+  $('rangeAll').addEventListener('click', function () { setSyncRange('all'); });
+  $('range2y').addEventListener('click', function () { setSyncRange('2y'); });
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Esc') {
       if ($('dayBackdrop').classList.contains('open')) { ed = null; closeSheet('dayBackdrop'); }
@@ -1200,9 +1725,14 @@
     }
   });
 
+  window.addEventListener('hashchange', handleSyncHash);
+
   /* ── 시작 ─────────────────────────────────────────────── */
   render();
   updateDataSummary();
+  setSyncRange(syncRangeMode);
+  refreshSyncLocal();
+  handleSyncHash();
 })();
 </script>
 <script>
@@ -1211,9 +1741,9 @@
    같은 새 값(예: 20270103-2)으로 함께 바꿔 주세요.
    · localStorage 기록·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270103-1';
+var APP_VER = '20270103-2';
 window.forceRefreshApp = function () {
-  location.replace(location.pathname + '?u=' + Date.now());
+  location.replace(location.pathname + '?u=' + Date.now() + (location.hash || ''));
 };
 (function () {
   var busy = false;
@@ -1230,7 +1760,7 @@ window.forceRefreshApp = function () {
           if (sessionStorage.getItem(flag) === '1') return;
           sessionStorage.setItem(flag, '1');
         } catch (e) { return; }
-        location.replace(location.pathname + '?u=' + Date.now());
+        location.replace(location.pathname + '?u=' + Date.now() + (location.hash || ''));
       })
       .catch(function () { busy = false; });
   }
