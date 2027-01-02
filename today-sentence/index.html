@@ -697,6 +697,93 @@
     line-height: 1.35;
     word-break: keep-all;
   }
+
+  /* ── 기록 옮기기 · 백업 카드 (2027-01-03 v20270103-2) ──
+     · [기록 · 달력] 탭 맨 아래: 새 폰으로 옮기거나 지우기 전에 복사·불러오기
+     · 저장은 이 폰의 localStorage에만 (서버 전송 0건) ── */
+  .backup-card { padding: 12px 14px 12px; }
+  .backup-card .section-label { margin-bottom: 4px; }
+  .backup-desc {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .backup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .backup-btn {
+    min-height: 46px;
+    padding: 8px 4px;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .backup-panel { margin-top: 10px; }
+  .backup-help {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  /* 전역 textarea 규칙(76~110px·1줄 접기)보다 이 입력칸 전용 규칙을 우선 */
+  .backup-input {
+    width: 100%;
+    min-height: 96px;
+    max-height: 150px;
+    height: auto;
+    overflow-y: auto;
+    resize: none;
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    padding: 8px 12px;
+    background: var(--bg);
+    color: #1f1913;
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.38;
+    outline: none;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .backup-input:focus { border-color: var(--accent); }
+  .backup-status {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .backup-status .bs-main { display: block; }
+  .backup-status .bs-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .backup-status.error {
+    border-color: var(--clay);
+    background: transparent;
+    color: var(--clay);
+  }
+  .backup-status.error .bs-main { font-size: 14.5px; }
+  .backup-panel .backup-actions { margin-top: 8px; }
+  @media (max-width: 350px) {
+    .backup-btn { font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -796,6 +883,23 @@
       <div id="archiveWrap" style="margin-top:16px;display:none;">
         <p class="history-title" style="margin-bottom:8px;">🗂️ 그동안 남긴 나의 말 (누적)</p>
         <div class="archive-list" id="archiveList"></div>
+      </div>
+    </div>
+    <div class="card backup-card" id="backupCard">
+      <div class="section-label"><span>🔄 기록 옮기기 · 백업</span></div>
+      <p class="backup-desc">새 폰으로 옮기거나 지우기 전에 기록을 복사해 두거나, 복사해 둔 기록을 불러옵니다.</p>
+      <div class="backup-actions">
+        <button class="btn btn-secondary backup-btn" id="backupCopyBtn" type="button" aria-label="기록 전체 복사">📋 기록 복사</button>
+        <button class="btn btn-primary backup-btn" id="backupRestoreBtn" type="button" aria-label="복사해 둔 기록 불러오기" aria-expanded="false" aria-controls="backupPanel">📥 기록 불러오기</button>
+      </div>
+      <div class="backup-panel" id="backupPanel" hidden>
+        <p class="backup-help" id="backupHelp">복사해 둔 글 전체를 아래에 붙여넣고 [불러오기]를 눌러 주세요.</p>
+        <textarea class="backup-input" id="backupInput" placeholder="복사한 기록을 여기에 붙여넣기" aria-label="불러올 기록 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <div class="backup-status" id="backupStatus" role="status" aria-live="polite" hidden></div>
+        <div class="backup-actions">
+          <button class="btn btn-primary backup-btn" id="backupGoBtn" type="button">불러오기</button>
+          <button class="btn btn-secondary backup-btn" id="backupCancelBtn" type="button">닫기</button>
+        </div>
       </div>
     </div>
     <p class="foot-tip">날짜를 누르면 그날의 문장과 나의 말을 볼 수 있어요. 기록은 이 폰에만 저장됩니다.</p>
@@ -1306,6 +1410,283 @@ document.getElementById('smsBtn').addEventListener('click', function () {
   }
 })();
 
+/* ── 기록 옮기기 · 백업 (2027-01-03 v20270103-2) ──────────────────
+   · 📋 기록 복사: my_line_date_* 전체 + 자주 보내는 사람(FAV_KEY)을
+     {"app":"today-sentence","ver":1,"data":{...}} JSON 한 줄로 복사
+   · 📥 기록 불러오기: 붙여넣은 JSON을 확인 한 번 거쳐 합쳐 저장
+     - 이 폰에만 있는 날짜 기록은 그대로 남김 (비어 있는 날짜는 건드리지 않음)
+     - 같은 날짜는 [네, 불러오기]를 누를 때만 새 내용으로 덮어씀
+     - 자주 보내는 사람은 겹치지 않게 이어 붙임
+   · 서버 전송 0건 — 모든 저장은 이 폰의 localStorage에만 ── */
+const BACKUP_APP = 'today-sentence';
+const BACKUP_VER = 1;
+const BACKUP_LINE_PREFIX = 'my_line_date_';
+const BACKUP_HELP_PASTE = '복사해 둔 글 전체를 아래에 붙여넣고 [불러오기]를 눌러 주세요.';
+const BACKUP_HELP_FAIL = '복사가 안 됐어요. 아래 글 전체를 길게 눌러 복사해 주세요.';
+const backupCopyBtn = document.getElementById('backupCopyBtn');
+const backupRestoreBtn = document.getElementById('backupRestoreBtn');
+const backupPanel = document.getElementById('backupPanel');
+const backupHelp = document.getElementById('backupHelp');
+const backupInput = document.getElementById('backupInput');
+const backupStatus = document.getElementById('backupStatus');
+const backupGoBtn = document.getElementById('backupGoBtn');
+const backupCancelBtn = document.getElementById('backupCancelBtn');
+let backupMode = 'closed'; /* 'closed' | 'paste' | 'confirm' | 'copyfail' */
+let backupParsed = null;
+let backupPlan = null;
+
+function backupIsValidDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return false;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (!(y >= 1900 && y <= 2200)) return false;
+  const dt = new Date(y, mo - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+}
+
+/* 이 폰에 저장된 기록 + 자주 보내는 사람을 한 묶음으로 */
+function backupCollect() {
+  const data = {};
+  let lineCount = 0, favCount = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    if (k.indexOf(BACKUP_LINE_PREFIX) === 0) {
+      const v = (localStorage.getItem(k) || '').trim();
+      if (v) { data[k] = v; lineCount++; }
+    } else if (k === FAV_KEY) {
+      const list = loadFavs();
+      if (list.length) { data[k] = JSON.stringify(list); favCount = list.length; }
+    } else if (k === CONTACTS_NOTE_KEY) {
+      const v = localStorage.getItem(k);
+      if (v) data[k] = v;
+    }
+  }
+  return { data: data, lineCount: lineCount, favCount: favCount };
+}
+
+function buildBackupJson() {
+  const c = backupCollect();
+  return {
+    json: JSON.stringify({ app: BACKUP_APP, ver: BACKUP_VER, data: c.data }),
+    lineCount: c.lineCount,
+    favCount: c.favCount
+  };
+}
+
+/* 붙여넣은 글 검사 — 아는 키(my_line_date_YYYY-MM-DD · 자주 보내는 사람)만 받아들입니다. */
+function parseBackupText(text) {
+  let obj;
+  try { obj = JSON.parse(String(text || '').trim()); }
+  catch (e) { return { error: 'json' }; }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { error: 'json' };
+  if (obj.app && obj.app !== BACKUP_APP) return { error: 'app' };
+  if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { error: 'json' };
+  const lines = {};
+  let favs = null;
+  let notes = null;
+  Object.keys(obj.data).forEach(function (k) {
+    const v = obj.data[k];
+    if (k.indexOf(BACKUP_LINE_PREFIX) === 0) {
+      const date = k.slice(BACKUP_LINE_PREFIX.length);
+      if (!backupIsValidDate(date)) return;
+      const t = (typeof v === 'string' ? v : (v == null ? '' : String(v))).trim();
+      if (!t) return; /* 빈 날짜는 건너뜀 — 기존 기록을 지우지 않음 */
+      lines[date] = t;
+    } else if (k === FAV_KEY) {
+      try {
+        const arr = typeof v === 'string' ? JSON.parse(v) : v;
+        if (Array.isArray(arr)) {
+          favs = arr.filter(function (f) {
+            return f && typeof f.name === 'string' && typeof f.phone === 'string' && f.name.trim() && f.phone.trim();
+          }).map(function (f) {
+            return { name: f.name.trim().slice(0, 20), phone: f.phone.trim().slice(0, 20) };
+          });
+        }
+      } catch (e) {}
+    } else if (k === CONTACTS_NOTE_KEY) {
+      if (typeof v === 'string' && v.trim()) notes = v;
+    }
+  });
+  return { error: null, lines: lines, favs: favs, notes: notes };
+}
+
+function backupPlanImport(parsed) {
+  const dates = Object.keys(parsed.lines);
+  let addCount = 0, sameCount = 0, overwriteCount = 0;
+  dates.forEach(function (d) {
+    const cur = (localStorage.getItem(BACKUP_LINE_PREFIX + d) || '').trim();
+    if (!cur) addCount++;
+    else if (cur === parsed.lines[d]) sameCount++;
+    else overwriteCount++;
+  });
+  const have = loadFavs();
+  const newFavs = (parsed.favs || []).filter(function (f) {
+    return !have.some(function (x) { return x.name === f.name && x.phone === f.phone; });
+  });
+  return {
+    count: dates.length,
+    addCount: addCount,
+    sameCount: sameCount,
+    overwriteCount: overwriteCount,
+    newFavs: newFavs,
+    hasNotes: !!parsed.notes
+  };
+}
+
+function setBackupStatus(main, subs, isError) {
+  backupStatus.textContent = '';
+  const mainEl = document.createElement('span');
+  mainEl.className = 'bs-main';
+  mainEl.textContent = main;
+  backupStatus.appendChild(mainEl);
+  (subs || []).forEach(function (line) {
+    const s = document.createElement('span');
+    s.className = 'bs-sub';
+    s.textContent = line;
+    backupStatus.appendChild(s);
+  });
+  backupStatus.classList.toggle('error', !!isError);
+  backupStatus.hidden = false;
+}
+
+function backupResetPanel(close) {
+  backupMode = 'closed';
+  backupParsed = null;
+  backupPlan = null;
+  backupInput.value = '';
+  backupInput.readOnly = false;
+  backupStatus.hidden = true;
+  backupStatus.textContent = '';
+  backupStatus.classList.remove('error');
+  backupHelp.textContent = BACKUP_HELP_PASTE;
+  backupHelp.hidden = false;
+  backupGoBtn.textContent = '불러오기';
+  backupGoBtn.hidden = false;
+  backupCancelBtn.textContent = '닫기';
+  backupCancelBtn.hidden = false;
+  if (close) {
+    backupPanel.hidden = true;
+    backupRestoreBtn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+backupCopyBtn.addEventListener('click', function () {
+  const payload = buildBackupJson();
+  if (!payload.lineCount && !payload.favCount) {
+    showToast('복사할 기록이 없어요.');
+    return;
+  }
+  copyText(payload.json).then(function (ok) {
+    if (ok) {
+      if (backupMode !== 'closed') backupResetPanel(true);
+      showToast(payload.lineCount ? ('기록 ' + payload.lineCount + '건 복사했어요!') : ('자주 보내는 사람 ' + payload.favCount + '명 복사했어요!'));
+      return;
+    }
+    /* 클립보드가 막힌 브라우저: 복사할 글을 판에 그대로 띄워 길게 눌러 복사하게 함 */
+    backupMode = 'copyfail';
+    backupPanel.hidden = false;
+    backupRestoreBtn.setAttribute('aria-expanded', 'true');
+    backupHelp.textContent = BACKUP_HELP_FAIL;
+    backupInput.value = payload.json;
+    backupInput.readOnly = true;
+    backupStatus.hidden = true;
+    backupGoBtn.hidden = true;
+    backupCancelBtn.textContent = '닫기';
+    backupInput.focus();
+    try { backupInput.select(); } catch (e) {}
+    showToast('복사가 안 됐어요. 아래 글을 길게 눌러 복사해 주세요.');
+  });
+});
+
+backupRestoreBtn.addEventListener('click', function () {
+  if (backupMode === 'paste' || backupMode === 'confirm') { backupResetPanel(true); return; }
+  /* 닫힘·복사 실패 안내 중이면 붙여넣기 판으로 새로 엶 */
+  backupResetPanel(false);
+  backupMode = 'paste';
+  backupPanel.hidden = false;
+  backupRestoreBtn.setAttribute('aria-expanded', 'true');
+  backupInput.focus();
+});
+
+backupCancelBtn.addEventListener('click', function () {
+  backupResetPanel(true);
+});
+
+backupInput.addEventListener('input', function () {
+  if (backupMode === 'paste') {
+    backupStatus.hidden = true;
+    backupStatus.textContent = '';
+    backupStatus.classList.remove('error');
+  }
+});
+
+backupGoBtn.addEventListener('click', function () {
+  if (backupMode === 'confirm') {
+    /* 두 번째 누름 = 확인 완료 → 실제로 저장 */
+    if (!backupParsed || !backupPlan) return;
+    try {
+      Object.keys(backupParsed.lines).forEach(function (d) {
+        localStorage.setItem(BACKUP_LINE_PREFIX + d, backupParsed.lines[d]);
+      });
+      if (backupParsed.notes) localStorage.setItem(CONTACTS_NOTE_KEY, backupParsed.notes);
+      if (backupPlan.newFavs.length) saveFavs(loadFavs().concat(backupPlan.newFavs));
+    } catch (e) {
+      backupMode = 'paste';
+      backupParsed = null;
+      backupPlan = null;
+      backupInput.readOnly = false;
+      backupGoBtn.textContent = '불러오기';
+      backupCancelBtn.textContent = '닫기';
+      setBackupStatus('저장 공간이 부족해 불러오지 못했어요.', ['조금 지우고 다시 해 주세요.'], true);
+      return;
+    }
+    const n = backupPlan.count;
+    const f = backupPlan.newFavs.length;
+    backupResetPanel(true);
+    renderFavs();
+    render(); /* 누적 n일 · 달력 · 나의 말 바로 갱신 */
+    if (n && f) showToast('기록 ' + n + '건 · 자주 보내는 사람 ' + f + '명 불러왔어요!');
+    else if (n) showToast('기록 ' + n + '건 불러왔어요!');
+    else showToast('자주 보내는 사람 ' + f + '명 불러왔어요!');
+    return;
+  }
+  if (backupMode !== 'paste') return;
+  const parsed = parseBackupText(backupInput.value);
+  if (parsed.error === 'app') {
+    setBackupStatus('오늘의 문장 기록이 아니에요.', ['[📋 기록 복사]한 글을 그대로 붙여넣어 주세요.'], true);
+    return;
+  }
+  if (parsed.error) {
+    setBackupStatus('복사한 기록을 찾지 못했어요.', ['[📋 기록 복사]한 글 전체를 그대로 붙여넣어 주세요.'], true);
+    return;
+  }
+  const plan = backupPlanImport(parsed);
+  if (!plan.count && !plan.newFavs.length && !plan.hasNotes) {
+    setBackupStatus('불러올 기록이 없어요.', ['복사한 글에 나의 말 기록이 들어 있는지 확인해 주세요.'], true);
+    return;
+  }
+  if (!plan.addCount && !plan.overwriteCount && !plan.newFavs.length) {
+    setBackupStatus('이미 이 폰에 있는 기록과 똑같아요.', ['바뀔 내용이 없어 그대로 두었어요.'], true);
+    return;
+  }
+  backupParsed = parsed;
+  backupPlan = plan;
+  backupMode = 'confirm';
+  backupInput.readOnly = true;
+  const subs = [];
+  const bits = [];
+  if (plan.addCount) bits.push('새 날짜 ' + plan.addCount + '건 더하기');
+  if (plan.overwriteCount) bits.push('같은 날짜 ' + plan.overwriteCount + '건 새 내용으로 덮어쓰기');
+  if (plan.sameCount && !bits.length) bits.push('이미 같은 내용 ' + plan.sameCount + '건');
+  if (bits.length) subs.push(bits.join(' · '));
+  if (plan.newFavs.length) subs.push('자주 보내는 사람 ' + plan.newFavs.length + '명도 함께 불러와요.');
+  else subs.push('이 폰에만 있는 다른 날짜 기록은 그대로 남아요.');
+  setBackupStatus(plan.count ? ('총 ' + plan.count + '건 불러올까요?') : '자주 보내는 사람을 불러올까요?', subs, false);
+  backupGoBtn.textContent = '네, 불러오기';
+  backupCancelBtn.textContent = '취소';
+});
+
 myLine.addEventListener('input', function () {
   updateSharePreview();
   autoResizeMyLine();
@@ -1403,7 +1784,7 @@ if (QUERY_DATE || FROM_SHIFT) {
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270103-1';
+var APP_VER = '20270103-2';
 /* 새로고침해도 ?date=·?from= 같은 주소 값은 그대로 지켜 줍니다 (2027-01-03). */
 function refreshedUrl() {
   try {
