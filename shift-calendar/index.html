@@ -179,8 +179,8 @@
     border-radius: 16px;
     padding: 8px 4px;
     display: grid;
-    /* 9칸 한 줄: 주간·야간·심야·휴무·비번·주자·야자·휴가·휴일 (2027-01-03 v5 — 휴일 추가) */
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    /* 8칸 한 줄: 주간·야간·휴일·주자·야자·심야·휴비·휴가 (2027-01-03 v6 — 휴무+비번 = 휴비) */
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 2px;
     text-align: center;
   }
@@ -930,17 +930,16 @@
 
     var summary = $('summary');
     summary.innerHTML = '';
-    /* 요약은 항상 9칸 한 줄 — 주자·야자·휴일도 늘 같은 자리에 보여 준다 (2027-01-03 v5) */
+    /* 요약은 항상 8칸 한 줄 — 주간·야간·휴일·주자·야자·심야·휴비·휴가 (2027-01-03 v6: 휴무+비번 = 휴비) */
     [
       ['주간', counts['주간'], 's-day'],
       ['야간', counts['야간'], 's-eve'],
-      ['심야', counts['심야'], 's-night'],
-      ['휴무', counts['휴무'], 's-off'],
-      ['비번', counts['비번'], 's-rest'],
+      ['휴일', counts['휴일'], 's-hol'],
       ['주자', counts['주자'], 's-juja'],
       ['야자', counts['야자'], 's-yaja'],
-      ['휴가', counts['휴가'], 's-vac'],
-      ['휴일', counts['휴일'], 's-hol']
+      ['심야', counts['심야'], 's-night'],
+      ['휴비', counts['휴무'] + counts['비번'], 's-off'],
+      ['휴가', counts['휴가'], 's-vac']
     ].forEach(function (row) {
       var st = document.createElement('div');
       st.className = 'stat ' + row[2];
@@ -1978,10 +1977,10 @@
 <script>
 /* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
    앱을 수정해 배포할 때는 이 APP_VER 값과 같은 폴더 version.json의 "ver"을
-   같은 새 값(예: 20270103-5)으로 함께 바꿔 주세요.
+   같은 새 값(예: 20270103-6)으로 함께 바꿔 주세요.
    · localStorage 기록·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270103-5';
+var APP_VER = '20270103-6';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now() + (location.hash || ''));
 };
