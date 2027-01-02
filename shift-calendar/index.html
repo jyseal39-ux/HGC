@@ -37,6 +37,8 @@
     --c-night: #FBBF24;
     --c-off: #CBD5E1;
     --c-rest: #E2E8F0;
+    --c-juja: #22D3EE;
+    --c-yaja: #C084FC;
 
     --c-sat: #60A5FA;
     --c-sun: #F87171;
@@ -65,6 +67,8 @@
       --c-night: #D97706;
       --c-off: #475569;
       --c-rest: #334155;
+      --c-juja: #0E7490;
+      --c-yaja: #7E22CE;
 
       --c-sat: #2563EB;
       --c-sun: #DC2626;
@@ -188,6 +192,15 @@
   .stat.s-off .stat-v { color: var(--c-off); }
   .stat.s-rest .stat-v { color: var(--c-rest); }
   .stat.s-vac .stat-v { color: var(--c-vac); }
+  /* 주자·야자 일수는 6칸 요약을 늘리지 않고, 있을 때만 아래 작은 한 줄로 보여 준다 */
+  .stat-extra {
+    grid-column: 1 / -1; text-align: center;
+    font-size: 11.5px; font-weight: 800; color: var(--quiet);
+    line-height: 1.2; padding-top: 2px; letter-spacing: -0.01em;
+  }
+  .stat-extra .sx-juja { color: var(--c-juja); }
+  .stat-extra .sx-yaja { color: var(--c-yaja); }
+  .stat-extra .sx-sep { color: var(--quiet); }
 
   /* ── 달력 ── */
   .cal-card {
@@ -198,6 +211,14 @@
     flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
+  }
+  /* 좌우 스와이프로 달을 바꿀 때의 작은 전환(과하지 않게 160ms 페이드) */
+  @keyframes swInNext { from { opacity: 0.35; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+  @keyframes swInPrev { from { opacity: 0.35; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  .cal-card.sw-in-next { animation: swInNext 160ms ease-out; }
+  .cal-card.sw-in-prev { animation: swInPrev 160ms ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .cal-card.sw-in-next, .cal-card.sw-in-prev { animation: none; }
   }
   .dow-row {
     display: grid;
@@ -245,6 +266,8 @@
   .shift.night { color: var(--c-night); }
   .shift.off { color: var(--c-off); }
   .shift.rest { color: var(--c-rest); }
+  .shift.juja { color: var(--c-juja); }
+  .shift.yaja { color: var(--c-yaja); }
   .shift.lined { border-bottom: 3px solid currentColor; }
   .vac-badge {
     font-size: 10.5px; font-weight: 800; color: #052E16; background: var(--c-vac);
@@ -285,12 +308,15 @@
   .sheet-date { font-size: 21px; font-weight: 800; line-height: 1.2; }
   .sheet-sub { font-size: 13.5px; font-weight: 600; color: var(--quiet); margin-top: 3px; line-height: 1.3; }
   .label { font-size: 13.5px; font-weight: 800; color: var(--quiet); margin-bottom: 7px; }
-  .shift-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  /* 근무 변경 4×2 (주간·야간·심야·휴무 / 비번·주자·야자·기본값) — 320px에서도 높이 46px·가로 넘침 0 */
+  .shift-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
   .opt-btn {
     appearance: none; border: 0; background: var(--fill); color: var(--text);
-    height: 46px; border-radius: 13px; font-size: 17px; font-weight: 800; cursor: pointer;
+    height: 46px; min-width: 0; padding: 0 2px; border-radius: 13px;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; cursor: pointer;
     transition: transform 110ms ease-out;
   }
+  @media (max-width: 359px) { .opt-btn { font-size: 16px; } }
   .opt-btn:active { transform: scale(.96); }
   .opt-btn.selected { background: var(--key); color: var(--on-key); }
   .opt-btn .sw.day { color: var(--c-day); }
@@ -298,6 +324,8 @@
   .opt-btn .sw.night { color: var(--c-night); }
   .opt-btn .sw.off { color: var(--c-off); }
   .opt-btn .sw.rest { color: var(--c-rest); }
+  .opt-btn .sw.juja { color: var(--c-juja); }
+  .opt-btn .sw.yaja { color: var(--c-yaja); }
   .opt-btn.selected .sw { color: inherit; }
   .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .toggle-btn {
@@ -420,6 +448,18 @@
   }
   .seg-btn2.on { background: var(--key); color: var(--on-key); }
 
+  /* ── 📅 휴대폰 캘린더(.ics) 내보내기 ── */
+  .seg-grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .seg-grid4 .seg-btn2 { height: 44px; }
+  .chk-row {
+    display: flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 4px;
+    font-size: 15px; font-weight: 800; line-height: 1.3; cursor: pointer;
+  }
+  .chk-row input[type="checkbox"] {
+    width: 22px; height: 22px; flex: 0 0 auto; accent-color: var(--c-day); cursor: pointer;
+  }
+  .chk-row span { min-width: 0; }
+
   /* ── 360px 이상 ── */
   @media (min-width: 360px) {
     .month-nav { gap: 4px; }
@@ -432,6 +472,7 @@
     .memo-pill { font-size: 11px; }
     .stat-k { font-size: 12.5px; }
     .stat-v { font-size: 21px; }
+    .stat-extra { font-size: 12.5px; }
     .dow { font-size: 14.5px; }
     .hint { font-size: 13px; }
   }
@@ -444,6 +485,7 @@
     .summary { padding: 12px 10px; border-radius: 18px; }
     .stat-k { font-size: 14px; }
     .stat-v { font-size: 26px; }
+    .stat-extra { font-size: 14px; }
     .cal-card { padding: 12px 10px 14px; border-radius: 20px; }
     .dow { font-size: 16px; }
     .cal-grid { gap: 5px 4px; }
@@ -466,7 +508,7 @@
   <div id="hgcInstallBar" class="install-bar" hidden>
     <div class="ib-text">
       <div id="hgcInstallText">📱 홈 화면에 앱으로 설치하면 앱처럼 바로 열려요</div>
-      <div class="ib-sub">🆕 2027-01-03 업데이트 · 챙김이 연동 · 연도 넘김 · A/B조</div>
+      <div class="ib-sub">🆕 2027-01-03 업데이트 · 근무 변경에 주자·야자 추가 · 챙김이 연동</div>
     </div>
     <button type="button" id="hgcInstallBtn" class="ib-btn" hidden>📲 홈 화면에 앱 설치</button>
     <button type="button" id="hgcInstallClose" class="ib-close" aria-label="안내 닫기">✕</button>
@@ -491,7 +533,7 @@
 
   <div class="summary" id="summary" aria-label="이번 달 근무 일수"></div>
 
-  <div class="cal-card">
+  <div class="cal-card" id="calCard">
     <div class="dow-row">
       <div class="dow sun">일</div>
       <div class="dow">월</div>
@@ -504,7 +546,7 @@
     <div class="cal-grid" id="calGrid"></div>
   </div>
 
-  <div class="hint">날짜를 누르면 근무·휴가·밑줄·메모를 저장해요 · 패턴은 ⚙️에서</div>
+  <div class="hint">날짜를 누르면 편집 · 좌우로 밀면 달 이동 · 패턴은 ⚙️</div>
 </div>
 
 <!-- ▼ 날짜 편집 시트 -->
@@ -520,7 +562,7 @@
 
     <div>
       <div class="label">근무 변경</div>
-      <div class="shift-opts" id="shiftOpts"></div>
+      <div class="shift-opts" id="shiftOpts" role="group" aria-label="근무 변경 (주간·야간·심야·휴무 / 비번·주자·야자·기본값)"></div>
     </div>
 
     <div>
@@ -594,11 +636,27 @@
       <button type="button" class="link-btn danger" id="wipeBtn">모든 기록 지우기</button>
     </section>
 
+    <section class="backup-sec" id="icsSec">
+      <div class="sec-title">📅 휴대폰 캘린더(.ics) 내보내기</div>
+      <div class="tip" style="margin-top:4px;">근무표를 아이폰 기본 캘린더·갤럭시 삼성 캘린더·구글 캘린더로 가져올 수 있는 <b>.ics</b> 파일로 저장해요. 하루 종일 일정으로 들어가요.</div>
+      <div class="seg-grid4" id="icsRangeRow" role="group" aria-label="내보낼 기간">
+        <button type="button" class="seg-btn2" data-icsrange="month" aria-pressed="false">이번 달</button>
+        <button type="button" class="seg-btn2 on" data-icsrange="3m" aria-pressed="true">3개월</button>
+        <button type="button" class="seg-btn2" data-icsrange="6m" aria-pressed="false">6개월</button>
+        <button type="button" class="seg-btn2" data-icsrange="year" aria-pressed="false">올해 전체</button>
+      </div>
+      <label class="chk-row" for="icsShiftChk"><input type="checkbox" id="icsShiftChk" checked><span>근무 (주간·야간·심야·주자·야자·휴무·비번)</span></label>
+      <label class="chk-row" for="icsMemoChk"><input type="checkbox" id="icsMemoChk" checked><span>휴가·메모</span></label>
+      <button type="button" class="wide-btn primary" id="icsExportBtn">📅 휴대폰 캘린더(.ics) 내보내기</button>
+      <div class="status" id="icsStatus" role="status"></div>
+      <div class="tip">아이폰은 '캘린더에 추가', 갤럭시는 파일 열기→캘린더 저장 (웹앱은 보안상 실시간 자동 쓰기 불가, .ics로 안전 연동)</div>
+    </section>
+
     <section class="backup-sec" id="syncSec">
       <div class="sec-title">🌿 챙김이 연동 (가져오기)</div>
-      <div class="tip" style="margin-top:4px;">챙김이(가족 음력 플래너)의 생일·기일·일정을 <b>양력 날짜</b>로 바꿔 <b>합쳐요</b>. 근무 변경·휴가·밑줄·메모는 지우지 않아요.</div>
+      <div class="tip" style="margin-top:4px;">챙김이(가족 음력 플래너)의 생일·기일·일정을 <b>양력 날짜</b>로 바꿔 <b>합쳐요</b>. 근무 변경·휴가·밑줄·메모는 지우지 않아요. 폰 캘린더에서 내보낸 .ics 일정도 같은 버튼으로 가져올 수 있어요.</div>
       <button type="button" class="wide-btn primary" id="syncLocalBtn" hidden>🌿 챙김이에서 바로 불러오기</button>
-      <button type="button" class="wide-btn" id="syncFileBtn">📂 챙김이 파일 (.ics · .json)</button>
+      <button type="button" class="wide-btn" id="syncFileBtn">📂 챙김이·캘린더 파일 (.ics · .json)</button>
       <input type="file" id="syncFileInput" accept=".ics,.json,.txt,text/calendar,application/json,text/plain" hidden>
       <div class="seg-row" role="group" aria-label="가져올 기간">
         <button type="button" class="seg-btn2" id="rangeAll" aria-pressed="true">전체 (2026~2035년)</button>
@@ -616,8 +674,10 @@
 
   /* ── 상수 ─────────────────────────────────────────────── */
   var STORE_KEY = 'shiftcal.v1';
+  /* SHIFTS = 순환 패턴에 넣는 기본 5근무 · DAY_SHIFTS = 날짜 편집 '근무 변경'에서 고를 수 있는 7근무(주자·야자 포함) */
   var SHIFTS = ['주간', '야간', '심야', '휴무', '비번'];
-  var SHIFT_CLASS = { '주간': 'day', '야간': 'eve', '심야': 'night', '휴무': 'off', '비번': 'rest' };
+  var DAY_SHIFTS = ['주간', '야간', '심야', '휴무', '비번', '주자', '야자'];
+  var SHIFT_CLASS = { '주간': 'day', '야간': 'eve', '심야': 'night', '휴무': 'off', '비번': 'rest', '주자': 'juja', '야자': 'yaja' };
   var KINDS = [
     { id: '', label: '기본' },
     { id: 'trip', label: '여행' },
@@ -712,7 +772,7 @@
         var r = o.days[k];
         if (!r || typeof r !== 'object') return;
         var rec = {};
-        if (SHIFTS.indexOf(r.shift) >= 0) rec.shift = r.shift;
+        if (DAY_SHIFTS.indexOf(r.shift) >= 0) rec.shift = r.shift;
         if (r.vac === true || r.vac === 1 || r.vac === '1') rec.vac = 1;
         if (r.line === true || r.line === 1 || r.line === '1') rec.line = 1;
         if (typeof r.memo === 'string' && r.memo.replace(/\s+/g, ' ').trim()) {
@@ -753,8 +813,16 @@
   var viewY = now.getFullYear();
   var viewM = now.getMonth();
 
+  var swipeAnim = '';
   function setMonth(y, m) {
-    viewY = y; viewM = m;
+    viewY = y; viewM = m; swipeAnim = '';
+    render();
+  }
+  /* 달 이동 한 곳으로 모은다 — « ‹ › » 버튼과 좌우 스와이프가 같이 쓴다 */
+  function stepMonth(dir, bySwipe) {
+    swipeAnim = bySwipe ? (dir > 0 ? 'next' : 'prev') : '';
+    if (dir > 0) { if (viewM === 11) { viewY += 1; viewM = 0; } else viewM += 1; }
+    else { if (viewM === 0) { viewY -= 1; viewM = 11; } else viewM -= 1; }
     render();
   }
 
@@ -882,6 +950,38 @@
       st.appendChild(k); st.appendChild(v);
       summary.appendChild(st);
     });
+
+    /* 주자·야자가 있는 달에만 요약 아래 작은 한 줄 (예: 주자 1 · 야자 1) — 6칸 요약은 그대로 */
+    var extra = [];
+    if (counts['주자']) extra.push(['주자', counts['주자'], 'juja']);
+    if (counts['야자']) extra.push(['야자', counts['야자'], 'yaja']);
+    if (extra.length) {
+      var ex = document.createElement('div');
+      ex.className = 'stat-extra';
+      ex.id = 'summaryExtra';
+      extra.forEach(function (row, idx) {
+        if (idx) {
+          var sep = document.createElement('span');
+          sep.className = 'sx-sep';
+          sep.textContent = ' · ';
+          ex.appendChild(sep);
+        }
+        var sp = document.createElement('span');
+        sp.className = 'sx-' + row[2];
+        sp.textContent = row[0] + ' ' + row[1];
+        ex.appendChild(sp);
+      });
+      summary.appendChild(ex);
+    }
+
+    /* 스와이프로 달을 바꿨을 때만 작은 전환 (클래스는 다음 render에서 지워진다) */
+    var card = $('calCard');
+    var anim = swipeAnim; swipeAnim = '';
+    card.classList.remove('sw-in-next', 'sw-in-prev');
+    if (anim) {
+      void card.offsetWidth;
+      card.classList.add(anim === 'next' ? 'sw-in-next' : 'sw-in-prev');
+    }
   }
 
   /* ── 시트 열기/닫기 ───────────────────────────────────── */
@@ -898,6 +998,7 @@
   var ed = null;
 
   function openDay(key) {
+    if (Date.now() < swipeGuardUntil) return;   /* 스와이프 직후의 클릭은 날짜 편집을 열지 않는다 */
     var p = parseKey(key);
     if (!p) return;
     var rec = S.days[key] || {};
@@ -922,7 +1023,7 @@
     if (!ed) return;
     var box = $('shiftOpts');
     box.innerHTML = '';
-    SHIFTS.concat(['']).forEach(function (c) {
+    DAY_SHIFTS.concat(['']).forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'opt-btn' + (ed.shift === c ? ' selected' : '');
@@ -1077,6 +1178,8 @@
     setStatus('');
     setSyncStatus('');
     setSyncRange(syncRangeMode);
+    setIcsRange(icsRangeMode);
+    setIcsStatus('');
     refreshSyncLocal();
     openSheet('patBackdrop');
   }
@@ -1529,6 +1632,134 @@
       : '저장된 기록이 아직 없어요.';
   }
 
+  /* ── 📅 휴대폰 캘린더(.ics) 내보내기 ─────────────────────────
+     · RFC 5545 · 하루 종일 이벤트(DTSTART;VALUE=DATE / DTEND;VALUE=DATE = D+1)
+     · UID 결정적: 근무 shiftcal-YYYYMMDD@local · 휴가·메모 shiftcal-YYYYMMDD-memo@local → 다시 가져와도 중복 대신 갱신
+     · 기간: 이번 달 / 3개월 / 6개월 / 올해 전체 (오늘 기준 달력 월 단위) · 기기 밖으로 보내는 것 없음 ── */
+  var icsRangeMode = '3m';
+  var ICS_RANGE_LABEL = { month: '이번달', '3m': '3개월', '6m': '6개월', year: '올해전체' };
+  var ICS_RANGE_MONTHS = { month: 1, '3m': 3, '6m': 6, year: 12 };
+
+  function setIcsRange(mode) {
+    icsRangeMode = ICS_RANGE_MONTHS[mode] ? mode : '3m';
+    Array.prototype.forEach.call(document.querySelectorAll('#icsRangeRow .seg-btn2'), function (b) {
+      var on = b.getAttribute('data-icsrange') === icsRangeMode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function icsRangeBounds(mode) {
+    var y = now.getFullYear(), m = now.getMonth();
+    var months = ICS_RANGE_MONTHS[mode] || 3;
+    var startM = (mode === 'year') ? 0 : m;
+    return { startU: Date.UTC(y, startM, 1), endU: Date.UTC(y, startM + months, 1), months: months };
+  }
+  function icsDateNum(u) {
+    var d = new Date(u);
+    return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+  }
+  function icsKeyOf(u) {
+    var d = new Date(u);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function icsEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function icsUtf8Bytes(ch) {
+    var cp = ch.codePointAt(0);
+    return cp < 0x80 ? 1 : (cp < 0x800 ? 2 : (cp < 0x10000 ? 3 : 4));
+  }
+  /* RFC 5545 75옥텟(바이트) 줄 꺾기 — 한글·이모지가 중간에서 깨지지 않게 글자 단위로 센다 */
+  function icsFoldLine(line) {
+    var pts = String(line).match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [''];
+    var out = [], cur = '', bytes = 0;
+    pts.forEach(function (ch) {
+      var b = icsUtf8Bytes(ch);
+      if (bytes + b > 75) { out.push(cur); cur = ' ' + ch; bytes = 1 + b; }
+      else { cur += ch; bytes += b; }
+    });
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function icsStamp() {
+    return new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  }
+  function buildIcs() {
+    var b = icsRangeBounds(icsRangeMode);
+    var includeShift = $('icsShiftChk').checked;
+    var includeMemo = $('icsMemoChk').checked;
+    var stamp = icsStamp();
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HGC//Shift Calendar//KO',
+      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'X-WR-CALNAME:근무표', 'X-WR-CALDESC:근무표 근무 일정', 'X-WR-TIMEZONE:Asia/Seoul'
+    ];
+    var nShift = 0, nMemo = 0, nEvents = 0;
+    for (var u = b.startU; u < b.endU; u += 86400000) {
+      var key = icsKeyOf(u);
+      var rec = S.days[key] || null;
+      var shift = (rec && rec.shift) ? rec.shift : baseShift(key);
+      var d0 = icsDateNum(u), d1 = icsDateNum(u + 86400000);
+      if (includeShift) {
+        lines.push('BEGIN:VEVENT', 'UID:shiftcal-' + d0 + '@local', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + d0, 'DTEND;VALUE=DATE:' + d1,
+          'SUMMARY:' + icsEsc(shift), 'END:VEVENT');
+        nShift++; nEvents++;
+      }
+      if (includeMemo) {
+        var isVac = !!(rec && rec.vac);
+        var memo = (rec && rec.memo) ? rec.memo : '';
+        if (isVac || memo) {
+          var title = memo ? (isVac ? '휴가 · ' + memo : memo) : '휴가';
+          lines.push('BEGIN:VEVENT', 'UID:shiftcal-' + d0 + '-memo@local', 'DTSTAMP:' + stamp,
+            'DTSTART;VALUE=DATE:' + d0, 'DTEND;VALUE=DATE:' + d1,
+            'SUMMARY:' + icsEsc(title), 'END:VEVENT');
+          nMemo++; nEvents++;
+        }
+      }
+    }
+    lines.push('END:VCALENDAR');
+    var text = lines.map(icsFoldLine).join('\r\n') + '\r\n';
+    return {
+      text: text, nEvents: nEvents, nShift: nShift, nMemo: nMemo,
+      start: icsKeyOf(b.startU), last: icsKeyOf(b.endU - 86400000),
+      startYM: icsDateNum(b.startU).slice(0, 6)
+    };
+  }
+  function setIcsStatus(msg, isErr) {
+    var el = $('icsStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('err', !!isErr);
+  }
+  function exportIcs() {
+    try {
+      if (!$('icsShiftChk').checked && !$('icsMemoChk').checked) {
+        setIcsStatus('포함할 내용을 하나 이상 골라 주세요.', true);
+        return;
+      }
+      var r = buildIcs();
+      if (!r.nEvents) {
+        setIcsStatus('이 기간에 내보낼 근무·휴가·메모가 없어요.', true);
+        return;
+      }
+      var fname = '근무표-' + r.startYM + '-' + ICS_RANGE_LABEL[icsRangeMode] + '.ics';
+      var blob = new Blob([r.text], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      setIcsStatus('휴대폰 캘린더 파일을 저장했어요 · ' + r.start + ' ~ ' + r.last + ' · 근무 ' + r.nShift + '일 · 휴가·메모 ' + r.nMemo + '일');
+    } catch (e) {
+      setIcsStatus('파일 저장이 안 되면 브라우저 메뉴의 [다운로드]를 확인해 주세요.', true);
+    }
+  }
+
   function exportBackup() {
     var txt = JSON.stringify(buildBackup(), null, 2);
     var c = countData(S.days);
@@ -1625,13 +1856,39 @@
     setStatus('모든 기록을 지웠어요. 패턴은 그대로예요.');
   }
 
+  /* ── 달력 좌우 스와이프: 오른쪽→왼쪽 = 다음 달 · 왼쪽→오른쪽 = 이전 달 ──
+     · dx가 55px보다 크고 |dx| > |dy| × 1.4 일 때만 (세로 스크롤·짧은 탭과 충돌하지 않게)
+     · passive:true 이라 세로 스크롤을 막지 않는다 · 바텀시트가 열려 있으면 무시 ── */
+  var touchStart = null;
+  var swipeGuardUntil = 0;
+  function sheetOpen() { return !!document.querySelector('.backdrop.open'); }
+  function onCalTouchStart(e) {
+    touchStart = null;
+    if (sheetOpen()) return;
+    if (!e.touches || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    touchStart = { x: t.clientX, y: t.clientY };
+  }
+  function onCalTouchEnd(e) {
+    if (!touchStart) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    var start = touchStart;
+    touchStart = null;
+    if (!t || sheetOpen()) return;
+    var dx = t.clientX - start.x;
+    var dy = t.clientY - start.y;
+    if (Math.abs(dx) < 55) return;
+    if (Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+    swipeGuardUntil = Date.now() + 350;
+    stepMonth(dx < 0 ? 1 : -1, true);
+  }
+  $('calCard').addEventListener('touchstart', onCalTouchStart, { passive: true });
+  $('calCard').addEventListener('touchend', onCalTouchEnd, { passive: true });
+  $('calCard').addEventListener('touchcancel', function () { touchStart = null; }, { passive: true });
+
   /* ── 이벤트 연결 ─────────────────────────────────────── */
-  $('prevBtn').addEventListener('click', function () {
-    if (viewM === 0) setMonth(viewY - 1, 11); else setMonth(viewY, viewM - 1);
-  });
-  $('nextBtn').addEventListener('click', function () {
-    if (viewM === 11) setMonth(viewY + 1, 0); else setMonth(viewY, viewM + 1);
-  });
+  $('prevBtn').addEventListener('click', function () { stepMonth(-1); });
+  $('nextBtn').addEventListener('click', function () { stepMonth(1); });
   $('prevYearBtn').addEventListener('click', function () { setMonth(viewY - 1, viewM); });
   $('nextYearBtn').addEventListener('click', function () { setMonth(viewY + 1, viewM); });
   $('todayBtn').addEventListener('click', function () { setMonth(now.getFullYear(), now.getMonth()); });
@@ -1717,6 +1974,13 @@
   });
   $('rangeAll').addEventListener('click', function () { setSyncRange('all'); });
   $('range2y').addEventListener('click', function () { setSyncRange('2y'); });
+  Array.prototype.forEach.call(document.querySelectorAll('#icsRangeRow .seg-btn2'), function (b) {
+    b.addEventListener('click', function () {
+      setIcsRange(b.getAttribute('data-icsrange'));
+      setIcsStatus('');
+    });
+  });
+  $('icsExportBtn').addEventListener('click', exportIcs);
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Esc') {
@@ -1738,10 +2002,10 @@
 <script>
 /* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
    앱을 수정해 배포할 때는 이 APP_VER 값과 같은 폴더 version.json의 "ver"을
-   같은 새 값(예: 20270103-2)으로 함께 바꿔 주세요.
+   같은 새 값(예: 20270103-3)으로 함께 바꿔 주세요.
    · localStorage 기록·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270103-2';
+var APP_VER = '20270103-3';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now() + (location.hash || ''));
 };
