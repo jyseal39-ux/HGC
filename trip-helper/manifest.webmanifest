@@ -1,0 +1,31 @@
+{
+  "name": "올인원 여행 도우미",
+  "short_name": "여행 도우미",
+  "description": "일정표·경비 산출기·안전 체크를 한 앱에 — 적어 넣은 값은 이 기기에만 저장",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EADFC9",
+  "theme_color": "#1E5A46",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
