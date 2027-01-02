@@ -294,20 +294,20 @@
   .sheet {
     width: 100%; max-width: 600px; max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
     background: var(--card); border-radius: 24px 24px 0 0;
-    padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+    padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
     box-shadow: var(--sheet-shadow);
-    display: flex; flex-direction: column; gap: 14px;
+    display: flex; flex-direction: column; gap: 6px;
   }
   .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .sheet-title-wrap { min-width: 0; }
   .sheet-date { font-size: 21px; font-weight: 800; line-height: 1.2; }
-  .sheet-sub { font-size: 13.5px; font-weight: 600; color: var(--quiet); margin-top: 3px; line-height: 1.3; }
-  .label { font-size: 13.5px; font-weight: 800; color: var(--quiet); margin-bottom: 7px; }
-  /* 근무 변경 4×2 (주간·야간·심야·휴무 / 비번·주자·야자·기본값) — 320px에서도 높이 46px·가로 넘침 0 */
-  .shift-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .sheet-sub { font-size: 13.5px; font-weight: 600; color: var(--quiet); margin-top: 2px; line-height: 1.3; }
+  .label { font-size: 13.5px; font-weight: 800; color: var(--quiet); margin-bottom: 3px; }
+  /* 근무 변경 4×2 (주간·야간·심야·휴무 / 비번·주자·야자·기본값) — 320px에서도 높이 40px·가로 넘침 0 */
+  .shift-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .opt-btn {
     appearance: none; border: 0; background: var(--fill); color: var(--text);
-    height: 46px; min-width: 0; padding: 0 2px; border-radius: 13px;
+    height: 40px; min-width: 0; padding: 0 2px; border-radius: 12px;
     font-size: 17px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; cursor: pointer;
     transition: transform 110ms ease-out;
   }
@@ -322,25 +322,25 @@
   .opt-btn .sw.juja { color: var(--c-juja); }
   .opt-btn .sw.yaja { color: var(--c-yaja); }
   .opt-btn.selected .sw { color: inherit; }
-  .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .toggle-btn {
     appearance: none; border: 0; background: var(--fill); color: var(--text);
-    height: 46px; border-radius: 13px; font-size: 16px; font-weight: 700; cursor: pointer;
+    height: 40px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
     transition: transform 110ms ease-out;
   }
   .toggle-btn.on { background: var(--c-vac); color: #052E16; }
   .toggle-btn.line-on { background: var(--c-day); color: #082F49; }
   .memo-input {
     appearance: none; width: 100%; border: 0; background: var(--fill); color: var(--text);
-    height: 48px; border-radius: 13px; padding: 0 13px; font-size: 16px; font-family: inherit;
+    height: 40px; border-radius: 12px; padding: 0 13px; font-size: 16px; font-family: inherit;
     font-weight: 600; outline: none;
   }
   .memo-input:focus { box-shadow: 0 0 0 2px var(--today-ring); }
   .memo-input::placeholder { color: var(--faint); }
-  .kind-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 7px; }
+  .kind-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
   .kind-btn {
     appearance: none; border: 0; background: var(--fill); color: var(--text);
-    height: 38px; border-radius: 11px; font-size: 13.5px; font-weight: 800;
+    height: 32px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
   }
   .kind-btn .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--quiet); flex: 0 0 auto; }
@@ -348,9 +348,26 @@
   .kind-btn[data-kind="bday"] .dot { background: var(--c-bday); }
   .kind-btn[data-kind="mem"] .dot { background: var(--c-mem); }
   .kind-btn.selected { background: var(--key); color: var(--on-key); }
+  /* ── 이 날의 문장 보기 (오늘의 문장 연동, 2027-01-03 v9) ── */
+  .sentence-box { display: flex; flex-direction: column; gap: 4px; }
+  .sentence-prev {
+    font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.3;
+    background: var(--fill); border-radius: 10px; padding: 4px 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sentence-prev b { color: var(--text); font-weight: 800; }
+  .sentence-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; height: 40px; border-radius: 12px;
+    background: var(--fill); color: var(--text); border: 1.5px solid var(--today-ring);
+    font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .sentence-btn:active { transform: scale(.98); opacity: .9; }
   .sheet-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
   .btn-cancel, .btn-save {
-    appearance: none; border: 0; height: 50px; border-radius: 14px;
+    appearance: none; border: 0; height: 42px; border-radius: 13px;
     font-size: 17px; font-weight: 800; cursor: pointer;
   }
   .btn-cancel { background: var(--fill); color: var(--text); }
@@ -501,7 +518,7 @@
   <div id="hgcInstallBar" class="install-bar" hidden>
     <div class="ib-text">
       <div id="hgcInstallText">📱 홈 화면에 앱으로 설치하면 앱처럼 바로 열려요</div>
-      <div class="ib-sub">🆕 2027-01-03 업데이트 · 근무 변경에 주자·야자 추가 · 챙김이 연동</div>
+      <div class="ib-sub">🆕 2027-01-03 업데이트 · 날짜 → 오늘의 문장 연동 · 주자·야자 · 챙김이 연동</div>
     </div>
     <button type="button" id="hgcInstallBtn" class="ib-btn" hidden>📲 홈 화면에 앱 설치</button>
     <button type="button" id="hgcInstallClose" class="ib-close" aria-label="안내 닫기">✕</button>
@@ -570,6 +587,11 @@
       <div class="label">메모 · 일정</div>
       <input class="memo-input" id="memoInput" type="text" maxlength="28" autocomplete="off" placeholder="예: 여행 · 모임 · 기념일">
       <div class="kind-row" id="kindRow"></div>
+    </div>
+
+    <div class="sentence-box">
+      <div class="sentence-prev" id="sentencePrev" hidden></div>
+      <a class="sentence-btn" id="openSentence" href="../today-sentence/">🌙 이 날의 문장 보기</a>
     </div>
 
     <div class="sheet-actions">
@@ -981,6 +1003,59 @@
   /* ── 날짜 편집 시트 ───────────────────────────────────── */
   var ed = null;
 
+  /* ── 이 날의 문장 보기 (today-sentence 연동, 2027-01-03 v9) ──
+   · 버튼: ../today-sentence/?date=YYYY-MM-DD&from=shift 를 엽니다.
+   · 미리보기 1줄: 같은 주소의 today-sentence/quotes.json(문장 목록)을 읽어 그 날짜의 문장을 계산합니다.
+     오늘의 문장과 같은 규칙: floor(Date.UTC(y,m,d)/86400000) % 31 (quoteOffset 0 기준).
+     읽지 못하면(오프라인·저장소 차단 등) 이 폰에 저장된 '나의 말'만 보여 주고, 그것도 없으면 조용히 숨김. */
+  var QUOTES_URL = '../today-sentence/quotes.json';
+  var quoteList = null, quoteLoading = null;
+  function loadQuotes(cb) {
+    if (quoteList) { cb(quoteList); return; }
+    if (!window.fetch) { cb(null); return; }
+    if (!quoteLoading) {
+      quoteLoading = fetch(QUOTES_URL, { cache: 'force-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && Object.prototype.toString.call(d.quotes) === '[object Array]' && d.quotes.length) quoteList = d.quotes;
+          return quoteList;
+        })
+        .catch(function () { return null; });
+    }
+    quoteLoading.then(function (list) { cb(list || null); });
+  }
+  function quoteForDay(key) {
+    var p = parseKey(key);
+    if (!p || !quoteList || !quoteList.length) return null;
+    var days = Math.floor(Date.UTC(p.y, p.m, p.d) / 86400000);
+    var idx = ((days % quoteList.length) + quoteList.length) % quoteList.length;
+    return quoteList[idx] || null;
+  }
+  function savedLineForDay(key) {
+    try { return (localStorage.getItem('my_line_date_' + key) || '').replace(/\s+/g, ' ').trim(); }
+    catch (e) { return ''; }
+  }
+  function refreshSentencePreview() {
+    var prev = $('sentencePrev');
+    if (!ed || !prev) return;
+    var q = quoteForDay(ed.key);
+    var saved = savedLineForDay(ed.key);
+    if (q && q.q) {
+      prev.textContent = '';
+      var b = document.createElement('b');
+      b.textContent = '🌿 이 날의 문장 ';
+      prev.appendChild(b);
+      prev.appendChild(document.createTextNode('“' + q.q + '”'));
+      prev.hidden = false;
+    } else if (saved) {
+      prev.textContent = '✍️ 나의 말 · ' + saved;
+      prev.hidden = false;
+    } else {
+      prev.textContent = '';
+      prev.hidden = true;
+    }
+  }
+
   function openDay(key) {
     if (Date.now() < swipeGuardUntil) return;   /* 스와이프 직후의 클릭은 날짜 편집을 열지 않는다 */
     var p = parseKey(key);
@@ -999,7 +1074,14 @@
     $('sheetDate').textContent = ed.y + '년 ' + (ed.m + 1) + '월 ' + ed.d + '일 (' + DOW_KR[ed.dow] + ')';
     $('sheetSub').textContent = '기본 패턴: ' + baseShift(key) + (hol ? ' · ' + hol[0] : '');
     $('memoInput').value = rec.memo || '';
+    $('openSentence').href = '../today-sentence/?date=' + encodeURIComponent(key) + '&from=shift';
+    $('openSentence').setAttribute('aria-label', ed.y + '년 ' + (ed.m + 1) + '월 ' + ed.d + '일 오늘의 문장 보기');
+    $('sentencePrev').hidden = true;
+    $('sentencePrev').textContent = '';
     syncDayUI();
+    refreshSentencePreview();
+    var openKey = key;
+    loadQuotes(function () { if (ed && ed.key === openKey) refreshSentencePreview(); });
     openSheet('dayBackdrop');
   }
 
@@ -1986,10 +2068,10 @@
 <script>
 /* ── 자동 최신판 체크 (2026-12-28) ──────────────────────────────
    앱을 수정해 배포할 때는 이 APP_VER 값과 같은 폴더 version.json의 "ver"을
-   같은 새 값(예: 20270103-8)으로 함께 바꿔 주세요.
+   같은 새 값(예: 20270103-9)으로 함께 바꿔 주세요.
    · localStorage 기록·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270103-8';
+var APP_VER = '20270103-9';
 window.forceRefreshApp = function () {
   location.replace(location.pathname + '?u=' + Date.now() + (location.hash || ''));
 };

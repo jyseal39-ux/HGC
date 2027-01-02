@@ -106,6 +106,29 @@
   }
   .refresh-btn:active { background: var(--accent-soft); }
   .refresh-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* ── 근무표에서 ?date= 로 들어왔을 때만 보이는 [← 근무표로] (2027-01-03 v20270103-1) ──
+     · 날짜 줄(day-row) 안에 작은 알약으로 넣어 세로 높이를 거의 늘리지 않습니다. (320×693 한 화면 유지) ── */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 21px;
+    padding: 1px 8px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    flex: 0 0 auto;
+  }
+  .back-link:active { opacity: 0.8; }
+  .back-link:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+  .back-on .day-row { margin-bottom: 0; }
+  .back-on .wrap { gap: 5px; }
   .brand {
     display: flex;
     align-items: center;
@@ -701,6 +724,7 @@
     <div class="card">
       <div class="day-row">
         <span class="day-badge" id="dayBadge">2026-12-17 · 오늘</span>
+        <a class="back-link" id="backToShift" href="../shift-calendar/" aria-label="근무표로 돌아가기" hidden>← 근무표로</a>
         <span class="saved-mark" id="savedMark"></span>
       </div>
       <div class="nav-btns">
@@ -780,6 +804,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* 이 목록(QUOTES)을 고치면 같은 폴더의 quotes.json 도 같은 내용으로 맞춰 주세요.
+   (근무표 날짜 편집 시트의 '이 날의 문장' 1줄 미리보기가 quotes.json을 읽습니다) */
 const QUOTES = [
   { q: "내 안에는 지금 눈앞의 벽보다 훨씬 단단하고 조용한 힘이 이미 자리하고 있습니다.", n: "남의 속도에 흔들릴 때, 내가 이미 지나온 길들을 떠올려 보세요.", s: "나는 오늘 어떤 일 앞에서도 내 안의 단단한 힘을 믿는다." },
   { q: "하루를 바꾸는 건 거창한 결심이 아니라, 아침에 나에게 건네는 다정한 첫 문장입니다.", n: "시작이 무거울수록 목표를 반으로 줄이고 문장 하나만 챙겨 보세요.", s: "나는 오늘 완벽보다 시작을 고르고, 작게라도 움직인다." },
@@ -818,6 +844,28 @@ const todayDate = new Date();
 todayDate.setHours(0, 0, 0, 0);
 let selectedDate = new Date(todayDate);
 let quoteOffset = 0;
+/* ── 근무표에서 넘어오기 (2027-01-03 v20270103-1) ──
+   · ?date=YYYY-MM-DD : 그 날짜의 문장·나의 말을 바로 보여 줍니다. (없거나 잘못된 날짜면 무시)
+   · ?from=shift    : [← 근무표로] 링크를 보여 줍니다. (date만 있어도 표시)
+   · 주소에 이 값이 없으면 예전과 똑같이 동작합니다. ── */
+function parseQueryDate() {
+  var raw = '';
+  try { raw = new URLSearchParams(location.search).get('date') || ''; }
+  catch (e) {
+    var m = /[?&]date=([^&#]*)/.exec(location.search || '');
+    raw = m ? decodeURIComponent(m[1]) : '';
+  }
+  var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!mm) return null;
+  var y = +mm[1], mo = +mm[2], d = +mm[3];
+  if (!(y >= 1900 && y <= 2200)) return null;
+  var dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return dt;
+}
+var FROM_SHIFT = /(^|[?&])from=shift(&|$)/.test(location.search || '');
+var QUERY_DATE = parseQueryDate();
+if (QUERY_DATE) selectedDate = QUERY_DATE;   /* 달력 표시 달은 render()가 selectedDate를 따라 맞춥니다 */
 /* ── 기록 · 달력에서 보고 있는 달 (2027-01-01 v5) ──
    · ◀◀ ◀ ▶ ▶▶ 화살표는 이 두 값만 바꿉니다. (오늘·보내기에서 보고 있는 selectedDate는 그대로 둡니다.)
    · render()가 selectedDate의 달로 맞춰 주므로, 오늘 탭에서 날짜를 옮기거나 날짜 칸을 누르면
@@ -842,6 +890,11 @@ const calReturnRow = document.getElementById('calReturnRow');
 const calThisMonthBtn = document.getElementById('calThisMonthBtn');
 const archiveWrap = document.getElementById('archiveWrap');
 const archiveList = document.getElementById('archiveList');
+/* 근무표에서 들어온 경우에만 [← 근무표로] 링크를 보여 줍니다. */
+if (FROM_SHIFT || QUERY_DATE) {
+  document.getElementById('backToShift').hidden = false;
+  document.body.classList.add('back-on');
+}
 /* ── 2탭 전환 (오늘·보내기 / 기록·달력, 2027-01-01 v2) ──
    · 현재 탭은 이번 세션(sessionStorage)에만 기억합니다.
    · 닫았다 다시 열면 항상 [오늘 · 보내기]로 시작합니다. ── */
@@ -1262,9 +1315,14 @@ renderFavs();
 
 render();
 
-try {
-  if (sessionStorage.getItem(TAB_KEY) === 'history') switchTab('history', { silent: true });
-} catch (e) {}
+if (QUERY_DATE || FROM_SHIFT) {
+  /* 근무표에서 날짜를 골라 들어오면 항상 [오늘 · 보내기] 탭에서 그 날짜의 문장을 보여 줍니다. */
+  switchTab('today', { silent: true });
+} else {
+  try {
+    if (sessionStorage.getItem(TAB_KEY) === 'history') switchTab('history', { silent: true });
+  } catch (e) {}
+}
 </script>
 <script>
 /* ── 홈 화면 설치 안내 (2027-01-01, iOS·Android 자동 판별) ─────
@@ -1345,9 +1403,20 @@ try {
    같은 새 값(예: 20261228-2)으로 함께 바꿔 주세요.
    · localStorage 기록·사진·설정은 절대 건드리지 않습니다.
    · 오프라인·네트워크 오류는 조용히 무시합니다. ── */
-var APP_VER = '20270101-5';
+var APP_VER = '20270103-1';
+/* 새로고침해도 ?date=·?from= 같은 주소 값은 그대로 지켜 줍니다 (2027-01-03). */
+function refreshedUrl() {
+  try {
+    var qs = new URLSearchParams(location.search);
+    qs.delete('u');
+    qs.set('u', String(Date.now()));
+    return location.pathname + '?' + qs.toString() + (location.hash || '');
+  } catch (e) {
+    return location.pathname + '?u=' + Date.now() + (location.hash || '');
+  }
+}
 window.forceRefreshApp = function () {
-  location.replace(location.pathname + '?u=' + Date.now());
+  location.replace(refreshedUrl());
 };
 (function () {
   var busy = false;
@@ -1364,7 +1433,7 @@ window.forceRefreshApp = function () {
           if (sessionStorage.getItem(flag) === '1') return;
           sessionStorage.setItem(flag, '1');
         } catch (e) { return; }
-        location.replace(location.pathname + '?u=' + Date.now());
+        location.replace(refreshedUrl());
       })
       .catch(function () { busy = false; });
   }
